@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a09" />
+    <title>Super Zipcy — Reveal &amp; Verification</title>
+    <meta
+      name="description"
+      content="Reveal &amp; Verification for Super Zipcy. The public sale of 8888 works is complete, at 0.6 ETH. A reveal fee of 0.1 ETH is required to reveal your artwork and verify eligibility. This is not a second mint and not an additional purchase."
+    />
+    <link rel="canonical" href="https://superzipcy.fun/reveal/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://superzipcy.fun/reveal/" />
+    <meta property="og:site_name" content="Super Zipcy" />
+    <meta property="og:title" content="Super Zipcy — Reveal &amp; Verification" />
+    <meta
+      property="og:description"
+      content="The public sale of 8888 works is complete, at 0.6 ETH. To reveal your artwork and verify eligibility, a reveal fee of 0.1 ETH is required."
+    />
+    <meta property="og:image" content="https://superzipcy.fun/unrevealed/poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="reveal.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to reveal</a>
+    <header>
+      <a class="brand" href="/">
+        <span class="brand-kicker">Zipcy</span>
+        <span class="brand-name">Super Zipcy</span>
+      </a>
+      <nav class="top-nav" aria-label="Official">
+        <a href="/">Official site</a>
+        <a href="/unrevealed/" data-i18n="navUnrevealed">Unrevealed</a>
+        <a href="/reveal/" aria-current="page" data-i18n="navReveal">Reveal</a>
+        <details class="lang-switch">
+          <summary aria-label="Language">EN</summary>
+          <div class="lang-switch-panel" role="listbox" aria-label="Language">
+            <button type="button" data-lang="en" class="is-active">English</button>
+            <button type="button" data-lang="ko">한국어</button>
+            <button type="button" data-lang="zh-TW">繁體中文</button>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main id="main">
+      <p class="kicker" data-i18n="kicker">Reveal</p>
+      <h1 data-i18n="title">Reveal &amp; Verification</h1>
+      <div class="copy">
+        <p data-i18n="lead1"></p>
+        <p data-i18n="lead2"></p>
+        <p data-i18n="lead3"></p>
+      </div>
+
+      <p class="note" data-i18n="payNote"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-connect" data-i18n="connect">Connect wallet</button>
+        <button type="button" class="btn btn-disabled" id="btn-pay" disabled data-i18n="payDisabled">Pay 0.1 ETH — not yet enabled</button>
+        <button type="button" class="btn btn-gold" id="btn-preview" data-i18n="preview">Preview the opening ceremony</button>
+      </div>
+      <p class="wallet-line" id="wallet-line" hidden></p>
+
+      <section class="ceremony" id="ceremony" aria-live="polite">
+        <p class="status" id="status"></p>
+        <div class="stage" id="stage">
+          <canvas id="field" width="1080" height="640" aria-hidden="true"></canvas>
+          <div class="counter" id="counter">#————</div>
+        </div>
+        <p class="result" id="result" hidden></p>
+        <p class="refund" id="refund" hidden></p>
+        <button type="button" class="btn btn-ghost" id="btn-second" hidden></button>
+      </section>
+    </main>
+    <script src="reveal.js"></script>
+  </body>
+</html>
