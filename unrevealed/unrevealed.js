@@ -360,9 +360,26 @@
     ctx.stroke();
   }
 
+  function drawPetal(ctx, cx, cy, angle, inner, outer, width) {
+    const tipX = cx + Math.cos(angle) * outer;
+    const tipY = cy + Math.sin(angle) * outer;
+    const baseX = cx + Math.cos(angle) * inner;
+    const baseY = cy + Math.sin(angle) * inner;
+    const mid = (inner + outer) * 0.52;
+    const lx = cx + Math.cos(angle - width) * mid;
+    const ly = cy + Math.sin(angle - width) * mid;
+    const rx = cx + Math.cos(angle + width) * mid;
+    const ry = cy + Math.sin(angle + width) * mid;
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY);
+    ctx.quadraticCurveTo(lx, ly, tipX, tipY);
+    ctx.quadraticCurveTo(rx, ry, baseX, baseY);
+    ctx.closePath();
+  }
+
   function drawMonogram(ctx, t, cx, cy) {
-    // Sealed signet: a warm circular plate with a bezel, the square
-    // monogram pressed into the center. No new copy.
+    // Sealed signet: a warm circular plate with a bezel and an
+    // engraved rosette in the core — no letter monogram.
     const box = SEAL_BOX;
     const R = SEAL_R;
     const glow = 0.42 + breath(t) * 0.48;
@@ -448,31 +465,89 @@
     ctx.setLineDash([]);
     ctx.shadowBlur = 0;
 
-    // Square monogram set into the plate
-    const plate = ctx.createRadialGradient(cx, cy, 8, cx, cy, box * 0.72);
-    plate.addColorStop(0, "rgba(22, 17, 15, 0.55)");
-    plate.addColorStop(1, "rgba(12, 10, 9, 0.2)");
-    ctx.fillStyle = plate;
-    ctx.fillRect(cx - box / 2, cy - box / 2, box, box);
+    // Engraved rosette pressed into the core of the signet
+    const wellR = SEAL_BOX * 0.5 + 24;
+    const well = ctx.createRadialGradient(cx, cy, 8, cx, cy, wellR);
+    well.addColorStop(0, "rgba(28, 21, 18, 0.35)");
+    well.addColorStop(1, "rgba(12, 10, 9, 0.45)");
+    ctx.fillStyle = well;
+    ctx.beginPath();
+    ctx.arc(cx, cy, wellR, 0, TAU);
+    ctx.fill();
 
-    ctx.shadowColor = `rgba(231, 200, 154, ${0.7 * glow})`;
-    ctx.shadowBlur = 24 + breath(t) * 12;
-    ctx.strokeStyle = `rgba(201, 168, 117, ${0.82 + glow * 0.14})`;
-    ctx.lineWidth = 1.4;
-    ctx.strokeRect(cx - box / 2, cy - box / 2, box, box);
+    const outerPetal = wellR - 6;
+    const innerPetal = 28;
+    ctx.shadowColor = `rgba(231, 200, 154, ${0.45 * glow})`;
+    ctx.shadowBlur = 16 + breath(t) * 8;
+    for (let i = 0; i < 8; i++) {
+      const a = (i * TAU) / 8 - Math.PI / 2;
+      drawPetal(ctx, cx, cy, a, innerPetal, outerPetal, 0.3);
+      ctx.fillStyle = `rgba(231, 200, 154, ${0.14 + 0.06 * glow})`;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = `rgba(231, 200, 154, ${0.8 + glow * 0.14})`;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+    }
 
-    ctx.strokeStyle = `rgba(231, 200, 154, ${0.36 + glow * 0.14})`;
+    // Secondary foils, set in the gaps
+    for (let i = 0; i < 8; i++) {
+      const a = (i * TAU) / 8 - Math.PI / 2 + Math.PI / 8;
+      drawPetal(ctx, cx, cy, a, 24, outerPetal * 0.72, 0.18);
+      ctx.fillStyle = `rgba(201, 168, 117, ${0.09 + 0.04 * glow})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(201, 168, 117, ${0.5 + glow * 0.12})`;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = `rgba(201, 168, 117, ${0.55 + glow * 0.12})`;
+    ctx.lineWidth = 0.8;
+    strokeCircle(ctx, cx, cy, 36);
+    ctx.strokeStyle = `rgba(231, 200, 154, ${0.4 + glow * 0.12})`;
     ctx.lineWidth = 0.6;
-    ctx.shadowBlur = 0;
-    ctx.strokeRect(cx - box / 2 + 7, cy - box / 2 + 7, box - 14, box - 14);
+    strokeCircle(ctx, cx, cy, 26);
 
-    ctx.shadowColor = `rgba(244, 238, 228, ${0.28 * glow})`;
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = IVORY;
-    ctx.font = '500 118px "Cormorant Garamond", "Source Serif 4", Georgia, serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("Z", cx, cy + 6);
+    // Central boss: ringed disc with a four-lozenge star, not a letter
+    const boss = ctx.createRadialGradient(cx - 3, cy - 4, 2, cx, cy, 22);
+    boss.addColorStop(0, `rgba(244, 238, 228, ${0.22 + 0.1 * glow})`);
+    boss.addColorStop(0.55, `rgba(231, 200, 154, ${0.16 + 0.08 * glow})`);
+    boss.addColorStop(1, "rgba(28, 21, 18, 0.2)");
+    ctx.fillStyle = boss;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 22, 0, TAU);
+    ctx.fill();
+
+    ctx.shadowColor = `rgba(231, 200, 154, ${0.55 * glow})`;
+    ctx.shadowBlur = 12 + breath(t) * 8;
+    ctx.strokeStyle = `rgba(231, 200, 154, ${0.88 + glow * 0.1})`;
+    ctx.lineWidth = 1.15;
+    strokeCircle(ctx, cx, cy, 22);
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = `rgba(244, 238, 228, ${0.88 + 0.1 * glow})`;
+    ctx.strokeStyle = `rgba(231, 200, 154, ${0.7 + glow * 0.15})`;
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (i * TAU) / 8 - Math.PI / 2;
+      const r = i % 2 === 0 ? 13.5 : 6.5;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = `rgba(28, 21, 18, ${0.55})`;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3.2, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = `rgba(231, 200, 154, ${0.75 + glow * 0.15})`;
+    ctx.lineWidth = 0.7;
+    strokeCircle(ctx, cx, cy, 3.2);
     ctx.restore();
   }
 
