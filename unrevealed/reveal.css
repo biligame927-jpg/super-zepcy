@@ -217,18 +217,25 @@ main {
   overflow: hidden;
 }
 
-#reveal #field {
+#reveal #field,
+#reveal #burst {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   background: transparent;
+  pointer-events: none;
+}
+
+#reveal #burst {
+  z-index: 1;
 }
 
 #reveal .counter {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;

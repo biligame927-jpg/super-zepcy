@@ -39,8 +39,6 @@
       payPendingWallet: "Confirm in your wallet…",
       payConfirming: "Waiting for confirmation…",
       revealNow: "Reveal your number",
-      preview: "Preview the opening ceremony",
-      previewStatus: "Preview of the opening ceremony.",
       paidStatus: "Payment confirmed.",
       revealing: "Revealing your number…",
       yourNumber: "Your number is {n}",
@@ -59,7 +57,7 @@
       holdsTwo: "This wallet holds Super Zipcy {n} and {m}. You may reveal each number once.",
       second: "Reveal your second number",
       already: "{n} has already been revealed on this device.",
-      needWallet: "Connect an Ethereum wallet to verify eligibility, or preview the ceremony without an official number.",
+      needWallet: "Connect an Ethereum wallet to verify eligibility.",
       wrongChain: "Please switch this wallet to Ethereum Mainnet.",
       connectFailed: "The wallet could not be connected.",
     },
@@ -82,8 +80,6 @@
       payPendingWallet: "지갑에서 확인해 주세요…",
       payConfirming: "지불 확인을 기다리는 중입니다…",
       revealNow: "번호 공개하기",
-      preview: "공개 의식 미리보기",
-      previewStatus: "공개 의식 미리보기입니다.",
       paidStatus: "지불이 확인되었습니다.",
       revealing: "번호를 공개하는 중입니다…",
       yourNumber: "당신의 번호는 {n}",
@@ -100,7 +96,7 @@
       holdsTwo: "이 지갑은 Super Zipcy {n}과 {m}을(를) 보유하고 있습니다. 각 번호는 한 번씩 공개할 수 있습니다.",
       second: "두 번째 번호 공개",
       already: "{n}은(는) 이 기기에서 이미 공개되었습니다.",
-      needWallet: "자격을 확인하려면 이더리움 지갑을 연결하세요. 공식 번호 없이 의식만 미리 볼 수도 있습니다.",
+      needWallet: "자격을 확인하려면 이더리움 지갑을 연결하세요.",
       wrongChain: "지갑을 이더리움 메인넷으로 전환해 주세요.",
       connectFailed: "지갑을 연결할 수 없습니다.",
     },
@@ -123,8 +119,6 @@
       payPendingWallet: "請在錢包中確認…",
       payConfirming: "正在等待支付確認…",
       revealNow: "揭曉你的編號",
-      preview: "預覽開圖儀式",
-      previewStatus: "開圖儀式預覽。",
       paidStatus: "支付已確認。",
       revealing: "正在揭曉你的編號…",
       yourNumber: "你的編號是 {n}",
@@ -140,7 +134,7 @@
       holdsTwo: "此錢包持有 Super Zipcy {n} 與 {m}。每個編號可揭曉一次。",
       second: "揭曉你的第二個編號",
       already: "{n} 已在此裝置上揭曉。",
-      needWallet: "請連接以太坊錢包以確認資格，或先預覽不含官方編號的儀式。",
+      needWallet: "請連接以太坊錢包以確認資格。",
       wrongChain: "請將錢包切換至以太坊主網。",
       connectFailed: "無法連接錢包。",
     },
@@ -743,11 +737,143 @@
     return new Promise((r) => setTimeout(r, ms));
   }
 
+  let burstRaf = 0;
+  function sizeBurstCanvas() {
+    const canvas = els.burst;
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    return { canvas, w, h, dpr };
+  }
+
+  function burstOfficialReveal() {
+    const sized = sizeBurstCanvas();
+    if (!sized) return;
+    const { canvas, w, h, dpr } = sized;
+    const ctx = canvas.getContext("2d");
+    if (burstRaf) cancelAnimationFrame(burstRaf);
+    ctx.clearRect(0, 0, w, h);
+
+    const reduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = performance.now();
+
+    if (reduced) {
+      const tick = (now) => {
+        const t = (now - start) / 900;
+        ctx.clearRect(0, 0, w, h);
+        if (t >= 1) return;
+        const a = t < 0.25 ? t / 0.25 : 1 - (t - 0.25) / 0.75;
+        const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.min(w, h) * 0.42);
+        g.addColorStop(0, "rgba(231, 200, 154, 0)");
+        g.addColorStop(0.55, "rgba(231, 200, 154, " + (0.22 * Math.max(0, a)) + ")");
+        g.addColorStop(1, "rgba(231, 200, 154, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        burstRaf = requestAnimationFrame(tick);
+      };
+      burstRaf = requestAnimationFrame(tick);
+      return;
+    }
+
+    const colors = ["#e7c89a", "#c9a875", "#f4eee4", "#d4b484", "#b89560", "#efe6d6"];
+    const scale = Math.min(w, h);
+    const particles = [];
+    const cannons = [
+      { x: 0.08 * w, y: 0.9 * h, dir: -Math.PI / 2 + 0.48 },
+      { x: 0.92 * w, y: 0.9 * h, dir: -Math.PI / 2 - 0.48 },
+    ];
+    for (const cannon of cannons) {
+      for (let i = 0; i < 52; i++) {
+        const spread = (Math.random() - 0.5) * 1.05;
+        const ang = cannon.dir + spread;
+        const speed = (0.42 + Math.random() * 0.95) * scale * 0.012;
+        const roll = Math.random();
+        const kind = roll < 0.48 ? "ribbon" : roll < 0.82 ? "petal" : "spark";
+        particles.push({
+          x: cannon.x + (Math.random() - 0.5) * 8 * dpr,
+          y: cannon.y + (Math.random() - 0.5) * 6 * dpr,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.2,
+          life: 1,
+          decay: 0.0048 + Math.random() * 0.0065,
+          kind,
+          color: colors[(Math.random() * colors.length) | 0],
+          len: kind === "ribbon" ? (12 + Math.random() * 24) * dpr : kind === "petal" ? (7 + Math.random() * 10) * dpr : (1.4 + Math.random() * 2) * dpr,
+          thick: kind === "ribbon" ? (1.1 + Math.random() * 1.7) * dpr : kind === "petal" ? (4 + Math.random() * 6) * dpr : (1.4 + Math.random() * 2) * dpr,
+          alpha: 0.72 + Math.random() * 0.28,
+        });
+      }
+    }
+
+    const tick = (now) => {
+      const elapsed = now - start;
+      ctx.clearRect(0, 0, w, h);
+      // Brief muzzle bloom at the cannons, then fade.
+      if (elapsed < 280) {
+        const flash = 1 - elapsed / 280;
+        for (const cannon of cannons) {
+          const g = ctx.createRadialGradient(cannon.x, cannon.y, 0, cannon.x, cannon.y, 70 * dpr);
+          g.addColorStop(0, "rgba(244, 238, 228, " + 0.45 * flash + ")");
+          g.addColorStop(0.4, "rgba(231, 200, 154, " + 0.22 * flash + ")");
+          g.addColorStop(1, "rgba(231, 200, 154, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cannon.x, cannon.y, 70 * dpr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      let alive = false;
+      for (const p of particles) {
+        p.vy += 0.032 * dpr;
+        p.vx *= 0.991;
+        p.vy *= 0.994;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life -= p.decay;
+        if (p.life <= 0) continue;
+        alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life) * p.alpha;
+        ctx.fillStyle = p.color;
+        if (p.kind === "ribbon") {
+          ctx.fillRect(-p.len / 2, -p.thick / 2, p.len, p.thick);
+        } else if (p.kind === "petal") {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.len / 2);
+          ctx.quadraticCurveTo(p.thick / 2, 0, 0, p.len / 2);
+          ctx.quadraticCurveTo(-p.thick / 2, 0, 0, -p.len / 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.len, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      if (alive && elapsed < 4200) burstRaf = requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, w, h);
+    };
+    burstRaf = requestAnimationFrame(tick);
+  }
+
   async function runCeremony({ paid }) {
     if (state.running) return;
     const c = t();
-    // Official assignment only after a verified on-chain payment on this wallet.
+    // Official ceremony only after a verified on-chain payment on this wallet.
     const confirmed = !!paid && !!state.paid;
+    if (!confirmed) return;
     const landTarget = nextOfficialTarget();
     state.running = true;
     updatePayButton();
@@ -755,7 +881,7 @@
     els.result.classList.remove("is-note");
     els.refund.hidden = true;
     els.btnSecond.hidden = true;
-    els.status.textContent = confirmed ? c.paidStatus : c.previewStatus;
+    els.status.textContent = c.paidStatus;
     setCounter(null, false);
     await delay(900);
     els.status.textContent = c.revealing;
@@ -775,6 +901,7 @@
     if (landTarget) {
       setCounter(landTarget, true);
       if (confirmed) {
+        burstOfficialReveal();
         els.status.textContent = "";
         els.result.hidden = false;
         els.result.classList.remove("is-note");
@@ -791,7 +918,10 @@
           els.btnSecond.textContent = c.second;
         }
       } else {
-        els.status.textContent = c.previewStatus;
+        setCounter(null, false);
+        els.counter.textContent = "#————";
+        els.counter.classList.remove("is-ticking");
+        els.status.textContent = "";
         els.result.hidden = true;
         els.refund.hidden = true;
       }
@@ -827,13 +957,16 @@
     els.walletLine = document.getElementById("wallet-line");
     els.btnConnect = document.getElementById("btn-connect");
     els.btnPay = document.getElementById("btn-pay");
-    els.btnPreview = document.getElementById("btn-preview");
     els.btnSecond = document.getElementById("btn-second");
     els.status = document.getElementById("status");
     els.counter = document.getElementById("counter");
     els.result = document.getElementById("result");
     els.refund = document.getElementById("refund");
     els.field = document.getElementById("field");
+    els.burst = document.getElementById("burst");
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+      window.__szOfficialBurst = burstOfficialReveal;
+    }
 
     setLocale(detectLocale());
     setupField();
@@ -850,7 +983,6 @@
       });
     });
     els.btnConnect.addEventListener("click", connect);
-    els.btnPreview.addEventListener("click", () => runCeremony({ paid: false }));
     els.btnSecond.addEventListener("click", () => { if (state.paid) runCeremony({ paid: true }); });
     els.btnPay.addEventListener("click", payOrReveal);
 
