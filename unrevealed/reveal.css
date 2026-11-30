@@ -1,101 +1,15 @@
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../unrevealed/fonts/cormorant-garamond-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../unrevealed/fonts/cormorant-garamond-italic-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../unrevealed/fonts/source-serif-4-500.woff2") format("woff2");
-}
+/* Reveal & Verification block on the official Unrevealed page. */
 
 :root {
-  --ink: #0c0a09;
-  --ink-soft: #120e0d;
-  --ivory: #f4eee4;
-  --ivory-soft: #e8dfd2;
-  --parchment: #9a8b7c;
-  --champagne: #e7c89a;
-  --gold: #c9a875;
-  --gold-line: rgba(231, 200, 154, 0.18);
-  --font-display: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
   --font-numeral: "Source Serif 4", "Cormorant Garamond", Georgia, serif;
 }
 
-* { box-sizing: border-box; }
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: var(--ink);
-  color: var(--ivory);
-  font-family: system-ui, "Segoe UI", "Helvetica Neue", sans-serif;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-body {
-  min-height: 100svh;
-  background:
-    radial-gradient(70% 50% at 50% 0%, rgba(231, 200, 154, 0.07), transparent 62%),
-    var(--ink);
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -5rem;
-  z-index: 100;
-  padding: 0.55rem 0.9rem;
-  background: var(--champagne);
-  color: #1a1612;
-  font-size: 0.85rem;
-  border-radius: 0.35rem;
-  text-decoration: none;
-}
-.skip-link:focus { top: 1rem; }
-
 header {
   width: min(92vw, 880px);
-  margin: 0 auto;
-  padding: 1.35rem 0 0.5rem;
-  display: flex;
-  justify-content: space-between;
   align-items: flex-end;
   gap: 1rem;
 }
-.brand {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-}
-.brand-kicker {
-  font-family: var(--font-display);
-  font-size: 0.625rem;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: var(--champagne);
-  line-height: 1;
-  margin-bottom: 0.28rem;
-}
-.brand-name {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.65rem;
-  line-height: 1;
-  color: var(--ivory);
-}
+
 .top-nav {
   display: flex;
   align-items: center;
@@ -103,6 +17,7 @@ header {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
 .top-nav a {
   font-size: 0.72rem;
   letter-spacing: 0.16em;
@@ -112,6 +27,7 @@ header {
   padding-bottom: 0.15rem;
   border-bottom: 1px solid transparent;
 }
+
 .top-nav a:hover,
 .top-nav a[aria-current="page"] {
   color: var(--ivory);
@@ -163,11 +79,37 @@ header {
 .lang-switch-panel button:hover { color: var(--ivory); }
 
 main {
-  width: min(92vw, 880px);
-  margin: 0 auto;
-  padding: 2.2rem 0 4.5rem;
+  justify-content: flex-start;
+  padding: 1rem 1.25rem 4.5rem;
+  gap: 0;
 }
-.kicker {
+
+.artwork-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  width: 100%;
+  padding: 0.85rem 0 2.4rem;
+}
+
+#reveal {
+  width: min(92vw, 880px);
+  scroll-margin-top: 1.5rem;
+  padding: 2.6rem 0 0;
+  margin: 0 auto;
+  border-top: 1px solid var(--gold-line);
+}
+
+#reveal .num {
+  font-family: var(--font-numeral);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+
+#reveal .kicker {
   font-family: var(--font-display);
   font-size: 0.68rem;
   letter-spacing: 0.38em;
@@ -175,7 +117,8 @@ main {
   color: var(--champagne);
   margin: 0 0 0.55rem;
 }
-h1 {
+
+#reveal h2 {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2.1rem, 5vw, 3.1rem);
@@ -183,21 +126,16 @@ h1 {
   line-height: 1.1;
   margin: 0 0 1.5rem;
 }
-.num {
-  font-family: var(--font-numeral);
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "lnum" 1, "tnum" 1;
-  letter-spacing: 0.03em;
-  font-weight: 600;
-}
-.copy p {
+
+#reveal .copy p {
   font-size: 0.98rem;
   line-height: 1.75;
   color: var(--ivory-soft);
   margin: 0 0 1rem;
   max-width: 42rem;
 }
-.note {
+
+#reveal .note {
   margin: 1.4rem 0 1.3rem;
   font-size: 0.82rem;
   line-height: 1.65;
@@ -205,13 +143,15 @@ h1 {
   color: var(--parchment);
   max-width: 40rem;
 }
-.actions {
+
+#reveal .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   margin-bottom: 0.85rem;
 }
-.btn {
+
+#reveal .btn {
   appearance: none;
   border-radius: 999px;
   padding: 0.62rem 1.15rem;
@@ -220,38 +160,45 @@ h1 {
   letter-spacing: 0.08em;
   cursor: pointer;
 }
-.btn-gold {
+
+#reveal .btn-gold {
   border: 1px solid rgba(231, 200, 154, 0.45);
   background: rgba(231, 200, 154, 0.12);
   color: var(--ivory);
 }
-.btn-gold:hover { background: rgba(231, 200, 154, 0.2); }
-.btn-ghost {
+
+#reveal .btn-gold:hover { background: rgba(231, 200, 154, 0.2); }
+
+#reveal .btn-ghost {
   border: 1px solid var(--gold-line);
   background: transparent;
   color: var(--ivory-soft);
 }
-.btn-ghost:hover { color: var(--ivory); }
-.btn-disabled,
-.btn:disabled {
+
+#reveal .btn-ghost:hover { color: var(--ivory); }
+
+#reveal .btn-disabled,
+#reveal .btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
   border: 1px solid var(--gold-line);
   background: transparent;
   color: var(--parchment);
 }
-.wallet-line {
+
+#reveal .wallet-line {
   margin: 0 0 1.6rem;
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   color: var(--parchment);
 }
 
-.ceremony {
+#reveal .ceremony {
   margin-top: 1.5rem;
   padding-top: 0.5rem;
 }
-.status {
+
+#reveal .status {
   min-height: 1.4em;
   text-align: center;
   font-size: 0.86rem;
@@ -259,7 +206,8 @@ h1 {
   color: var(--champagne);
   margin: 0 0 0.8rem;
 }
-.stage {
+
+#reveal .ceremony-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -268,14 +216,17 @@ h1 {
   border: 1px solid var(--gold-line);
   overflow: hidden;
 }
-#field {
+
+#reveal #field {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  background: transparent;
 }
-.counter {
+
+#reveal .counter {
   position: absolute;
   inset: 0;
   display: flex;
@@ -292,13 +243,15 @@ h1 {
   pointer-events: none;
   transition: opacity 0.18s ease, filter 0.18s ease;
 }
-.counter.is-ticking { opacity: 0.82; filter: blur(0.3px); }
-.counter.is-landed {
+
+#reveal .counter.is-ticking { opacity: 0.82; filter: blur(0.3px); }
+#reveal .counter.is-landed {
   opacity: 1;
   filter: none;
   color: var(--champagne);
 }
-.result {
+
+#reveal .result {
   margin: 1.35rem 0 0.5rem;
   text-align: center;
   font-family: var(--font-display);
@@ -307,14 +260,13 @@ h1 {
   letter-spacing: 0.04em;
   color: var(--ivory);
 }
-.result .num {
-  font-family: var(--font-numeral);
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "lnum" 1, "tnum" 1;
+
+#reveal .result .num {
   color: var(--champagne);
   letter-spacing: 0.06em;
 }
-.refund {
+
+#reveal .refund {
   margin: 0 auto;
   max-width: 32rem;
   text-align: center;
@@ -322,9 +274,11 @@ h1 {
   line-height: 1.65;
   color: var(--parchment);
 }
-#btn-second { display: block; margin: 1.1rem auto 0; }
-#btn-second[hidden] { display: none; }
-.result.is-note {
+
+#reveal #btn-second { display: block; margin: 1.1rem auto 0; }
+#reveal #btn-second[hidden] { display: none; }
+
+#reveal .result.is-note {
   font-family: system-ui, "Segoe UI", "Helvetica Neue", sans-serif;
   font-size: 0.92rem;
   letter-spacing: 0.03em;
@@ -332,8 +286,15 @@ h1 {
   font-weight: 400;
 }
 
+body.is-export #reveal,
+body.is-export .top-nav {
+  display: none;
+}
+
 @media (max-width: 640px) {
-  header { align-items: flex-start; flex-direction: column; }
-  .brand-name { font-size: 1.4rem; }
-  .stage { aspect-ratio: 1 / 1; }
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #reveal .ceremony-stage { aspect-ratio: 1 / 1; }
 }

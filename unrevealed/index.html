@@ -227,6 +227,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="reveal.css" />
   </head>
   <body>
     <a class="skip-link" href="#stage">Skip to unrevealed artwork</a>
@@ -235,14 +236,56 @@
         <span class="brand-kicker">Zipcy</span>
         <span class="brand-name">Super Zipcy</span>
       </a>
-      <a class="home-link" href="/">Official site</a>
+      <nav class="top-nav" aria-label="Official">
+        <a href="/">Official site</a>
+        <a href="/unrevealed/" aria-current="page" data-i18n="navUnrevealed">Unrevealed</a>
+        <a href="#reveal" data-i18n="navReveal">Reveal</a>
+        <details class="lang-switch">
+          <summary aria-label="Language">EN</summary>
+          <div class="lang-switch-panel" role="listbox" aria-label="Language">
+            <button type="button" data-lang="en" class="is-active">English</button>
+            <button type="button" data-lang="ko">한국어</button>
+            <button type="button" data-lang="zh-TW">繁體中文</button>
+          </div>
+        </details>
+      </nav>
     </header>
     <main>
-      <div class="stage" id="stage">
-        <canvas id="unrevealed" width="1080" height="1080" aria-label="Super Zipcy unrevealed sealed token"></canvas>
+      <div class="artwork-block">
+        <div class="stage" id="stage">
+          <canvas id="unrevealed" width="1080" height="1080" aria-label="Super Zipcy unrevealed sealed token"></canvas>
+        </div>
+        <p class="caption">A sealed token. The reveal date has not been announced.</p>
       </div>
-      <p class="caption">A sealed token. The reveal date has not been announced.</p>
+
+      <section id="reveal" aria-labelledby="reveal-title">
+        <p class="kicker" data-i18n="kicker">Reveal</p>
+        <h2 id="reveal-title" data-i18n="title">Reveal &amp; Verification</h2>
+        <div class="copy">
+          <p data-i18n="lead1"></p>
+          <p data-i18n="lead2"></p>
+          <p data-i18n="lead3"></p>
+        </div>
+        <p class="note" data-i18n="payNote"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btn-connect" data-i18n="connect">Connect wallet</button>
+          <button type="button" class="btn btn-disabled" id="btn-pay" disabled>Pay 0.1 ETH</button>
+          <button type="button" class="btn btn-gold" id="btn-preview" data-i18n="preview">Preview the opening ceremony</button>
+        </div>
+        <p class="wallet-line" id="wallet-line" hidden></p>
+        <div class="ceremony" id="ceremony" aria-live="polite">
+          <p class="status" id="status"></p>
+          <div class="ceremony-stage" id="ceremony-stage">
+            <canvas id="field" width="1080" height="640" aria-hidden="true"></canvas>
+            <div class="counter" id="counter">#————</div>
+          </div>
+          <p class="result" id="result" hidden></p>
+          <p class="refund" id="refund" hidden></p>
+          <button type="button" class="btn btn-ghost" id="btn-second" hidden></button>
+        </div>
+      </section>
     </main>
     <script src="unrevealed.js"></script>
+    <script src="reveal.js"></script>
   </body>
 </html>

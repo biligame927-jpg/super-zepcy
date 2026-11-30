@@ -68,11 +68,11 @@
     const mobile = document.querySelector(".mobile-menu-panel");
     const footer = document.querySelector("nav.footer-nav");
     upsertLink(header, "unrevealed", "/unrevealed/", "nav-link", 'a.nav-link[href="#faq"]', "details.mobile-menu");
-    upsertLink(header, "reveal", "/reveal/", "nav-link", "a[data-unrevealed-nav]", "details.mobile-menu");
+    upsertLink(header, "reveal", "/unrevealed/#reveal", "nav-link", "a[data-unrevealed-nav]", "details.mobile-menu");
     upsertLink(mobile, "unrevealed", "/unrevealed/", "", 'a[href="#faq"]', null);
-    upsertLink(mobile, "reveal", "/reveal/", "", "a[data-unrevealed-nav]", null);
+    upsertLink(mobile, "reveal", "/unrevealed/#reveal", "", "a[data-unrevealed-nav]", null);
     upsertLink(footer, "unrevealed", "/unrevealed/", "", 'a[href="#faq"]', 'a[href="#top"]');
-    upsertLink(footer, "reveal", "/reveal/", "", "a[data-unrevealed-nav]", 'a[href="#top"]');
+    upsertLink(footer, "reveal", "/unrevealed/#reveal", "", "a[data-unrevealed-nav]", 'a[href="#top"]');
   }
 
   function ensureSection() {
@@ -90,7 +90,7 @@
         '<p class="story-lead" data-reveal-p1></p>' +
         '<p class="story-artist" data-reveal-p2></p>' +
         '<p class="story-artist" data-reveal-p3></p>' +
-        '<p style="margin-top:1.25rem"><a class="nav-link" href="/reveal/" data-reveal-cta style="display:inline-block;border:1px solid rgba(231,200,154,0.28);border-radius:999px;padding:0.5rem 1rem"></a></p>' +
+        '<p style="margin-top:1.25rem"><a class="nav-link" href="/unrevealed/#reveal" data-reveal-cta style="display:inline-block;border:1px solid rgba(231,200,154,0.28);border-radius:999px;padding:0.5rem 1rem"></a></p>' +
         "</div>";
       footer.parentNode.insertBefore(section, footer);
     }

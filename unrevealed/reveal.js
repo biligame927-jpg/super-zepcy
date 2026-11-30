@@ -209,7 +209,7 @@
     } catch (_) {}
     const c = t();
     document.documentElement.lang = c.htmlLang;
-    document.title = "Super Zipcy — " + c.title;
+    document.title = "Super Zipcy — Unrevealed";
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
       if (!c[key]) return;
@@ -837,6 +837,11 @@
 
     setLocale(detectLocale());
     setupField();
+    if (location.hash === "#reveal") {
+      requestAnimationFrame(() => {
+        document.getElementById("reveal")?.scrollIntoView({ block: "start" });
+      });
+    }
 
     document.querySelectorAll(".lang-switch-panel button").forEach((btn) => {
       btn.addEventListener("click", () => {
