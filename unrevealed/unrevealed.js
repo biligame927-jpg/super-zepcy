@@ -3,6 +3,8 @@
   const SIZE = 1080;
   const DURATION = 8000;
   const TAU = Math.PI * 2;
+  const SEAL_R = 282;
+  const SEAL_BOX = 210;
 
   const INK = "#0c0a09";
   const INK_SOFT = "#120e0d";
@@ -323,7 +325,7 @@
 
     // Corner ticks, like a museum plate
     ctx.strokeStyle = "rgba(231, 200, 154, 0.85)";
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.6;
     const tick = 28;
     const pad = 14;
     const corners = [
@@ -352,39 +354,125 @@
     ctx.restore();
   }
 
+  function strokeCircle(ctx, cx, cy, r) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
+    ctx.stroke();
+  }
+
   function drawMonogram(ctx, t, cx, cy) {
-    const box = 108;
-    const glow = 0.4 + breath(t) * 0.45;
+    // Sealed signet: a warm circular plate with a bezel, the square
+    // monogram pressed into the center. No new copy.
+    const box = SEAL_BOX;
+    const R = SEAL_R;
+    const glow = 0.42 + breath(t) * 0.48;
 
     ctx.save();
-    const aura = ctx.createRadialGradient(cx, cy, 10, cx, cy, 210);
-    aura.addColorStop(0, `rgba(231, 200, 154, ${0.16 * glow})`);
-    aura.addColorStop(0.45, `rgba(201, 168, 117, ${0.07 * glow})`);
-    aura.addColorStop(1, "rgba(231, 200, 154, 0)");
-    ctx.fillStyle = aura;
+
+    const core = ctx.createRadialGradient(cx, cy, 16, cx, cy, R * 1.75);
+    core.addColorStop(0, `rgba(231, 200, 154, ${0.3 * glow})`);
+    core.addColorStop(0.34, `rgba(198, 150, 145, ${0.16 * glow})`);
+    core.addColorStop(0.64, `rgba(201, 168, 117, ${0.08 * glow})`);
+    core.addColorStop(1, "rgba(231, 200, 154, 0)");
+    ctx.fillStyle = core;
     ctx.beginPath();
-    ctx.arc(cx, cy, 210, 0, TAU);
+    ctx.arc(cx, cy, R * 1.75, 0, TAU);
     ctx.fill();
 
+    // Physical seal body — a darkened champagne plate, not a hollow ring
+    const disc = ctx.createRadialGradient(cx - 8, cy - 14, 8, cx, cy, R);
+    disc.addColorStop(0, "rgba(72, 54, 44, 0.9)");
+    disc.addColorStop(0.28, "rgba(48, 36, 30, 0.92)");
+    disc.addColorStop(0.7, "rgba(28, 21, 18, 0.9)");
+    disc.addColorStop(1, "rgba(16, 12, 11, 0.55)");
+    ctx.fillStyle = disc;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R - 1, 0, TAU);
+    ctx.fill();
+
+    // Soft engraved wash in the annulus around the square
+    const wash = ctx.createRadialGradient(cx, cy, box * 0.42, cx, cy, R - 8);
+    wash.addColorStop(0, "rgba(18, 14, 12, 0)");
+    wash.addColorStop(0.45, `rgba(231, 200, 154, ${0.05 + 0.03 * glow})`);
+    wash.addColorStop(1, `rgba(201, 168, 117, ${0.08 + 0.04 * glow})`);
+    ctx.fillStyle = wash;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R - 2, 0, TAU);
+    ctx.fill();
+
+    ctx.shadowColor = `rgba(231, 200, 154, ${0.62 * glow})`;
+    ctx.shadowBlur = 18 + breath(t) * 10;
+    ctx.strokeStyle = `rgba(201, 168, 117, ${0.86 + glow * 0.12})`;
+    ctx.lineWidth = 1.7;
+    strokeCircle(ctx, cx, cy, R);
+
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = `rgba(231, 200, 154, ${0.42 + glow * 0.14})`;
+    ctx.lineWidth = 0.9;
+    strokeCircle(ctx, cx, cy, R - 16);
+
+    // Quiet inner bezel just outside the square
+    ctx.strokeStyle = `rgba(201, 168, 117, ${0.4 + glow * 0.12})`;
+    ctx.lineWidth = 0.9;
+    strokeCircle(ctx, cx, cy, SEAL_BOX * 0.5 + 28);
+
+    // Short hallmark ticks on the bezel only — not a crosshair
+    ctx.strokeStyle = `rgba(231, 200, 154, ${0.82 + glow * 0.12})`;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * TAU) / 4 - Math.PI / 2;
+      ctx.moveTo(cx + Math.cos(a) * (R - 20), cy + Math.sin(a) * (R - 20));
+      ctx.lineTo(cx + Math.cos(a) * (R - 4), cy + Math.sin(a) * (R - 4));
+    }
+    ctx.stroke();
+
+    // Four tiny diagonal studs, like a pressed-seal setting
+    ctx.fillStyle = `rgba(231, 200, 154, ${0.55 + glow * 0.2})`;
+    for (let i = 0; i < 4; i++) {
+      const a = (i * TAU) / 4 + Math.PI / 4;
+      const rr = (SEAL_BOX * 0.5 + 28 + (R - 16)) / 2;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 2.4, 0, TAU);
+      ctx.fill();
+    }
+
+    const peri = TAU * R;
+    ctx.shadowColor = "rgba(231, 200, 154, 0.8)";
+    ctx.shadowBlur = 8;
+    ctx.strokeStyle = "rgba(244, 238, 228, 0.68)";
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash([peri * 0.08, peri * 0.92]);
+    ctx.lineDashOffset = -t * peri;
+    strokeCircle(ctx, cx, cy, R);
+    ctx.setLineDash([]);
+    ctx.shadowBlur = 0;
+
+    // Square monogram set into the plate
+    const plate = ctx.createRadialGradient(cx, cy, 8, cx, cy, box * 0.72);
+    plate.addColorStop(0, "rgba(22, 17, 15, 0.55)");
+    plate.addColorStop(1, "rgba(12, 10, 9, 0.2)");
+    ctx.fillStyle = plate;
+    ctx.fillRect(cx - box / 2, cy - box / 2, box, box);
+
     ctx.shadowColor = `rgba(231, 200, 154, ${0.7 * glow})`;
-    ctx.shadowBlur = 32 + breath(t) * 18;
-    ctx.strokeStyle = `rgba(201, 168, 117, ${0.72 + glow * 0.2})`;
-    ctx.lineWidth = 1.15;
+    ctx.shadowBlur = 24 + breath(t) * 12;
+    ctx.strokeStyle = `rgba(201, 168, 117, ${0.82 + glow * 0.14})`;
+    ctx.lineWidth = 1.4;
     ctx.strokeRect(cx - box / 2, cy - box / 2, box, box);
 
-    ctx.strokeStyle = `rgba(231, 200, 154, ${0.28 + glow * 0.15})`;
+    ctx.strokeStyle = `rgba(231, 200, 154, ${0.36 + glow * 0.14})`;
     ctx.lineWidth = 0.6;
     ctx.shadowBlur = 0;
-    ctx.strokeRect(cx - box / 2 + 5, cy - box / 2 + 5, box - 10, box - 10);
+    ctx.strokeRect(cx - box / 2 + 7, cy - box / 2 + 7, box - 14, box - 14);
 
-    ctx.shadowColor = `rgba(244, 238, 228, ${0.25 * glow})`;
+    ctx.shadowColor = `rgba(244, 238, 228, ${0.28 * glow})`;
     ctx.shadowBlur = 18;
     ctx.fillStyle = IVORY;
-    ctx.font = '500 64px "Cormorant Garamond", "Source Serif 4", Georgia, serif';
+    ctx.font = '500 118px "Cormorant Garamond", "Source Serif 4", Georgia, serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    // Optical vertical center for the letter Z in this cut
-    ctx.fillText("Z", cx, cy + 3);
+    ctx.fillText("Z", cx, cy + 6);
     ctx.restore();
   }
 
@@ -394,16 +482,16 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = `rgba(231, 200, 154, ${0.86 * fade})`;
-    ctx.font = '500 15px "Cormorant Garamond", Georgia, serif';
-    tracked(ctx, "ZIPCY", cx, topY, 6.4);
+    ctx.font = '500 17px "Cormorant Garamond", Georgia, serif';
+    tracked(ctx, "ZIPCY", cx, topY, 7.2);
 
     ctx.fillStyle = `rgba(231, 200, 154, ${0.9 * fade})`;
-    ctx.font = '500 18px "Cormorant Garamond", Georgia, serif';
-    tracked(ctx, "UNREVEALED", cx, bottomY, 6.8);
+    ctx.font = '500 20px "Cormorant Garamond", Georgia, serif';
+    tracked(ctx, "UNREVEALED", cx, bottomY, 7.4);
 
     ctx.fillStyle = `rgba(244, 238, 228, ${0.92 * fade})`;
-    ctx.font = 'italic 500 36px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText("Super Zipcy", cx, bottomY + 42);
+    ctx.font = 'italic 500 38px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText("Super Zipcy", cx, bottomY + 44);
     ctx.restore();
   }
 
@@ -454,9 +542,9 @@
     drawParticles(ctx, t, x, y, w, h);
     drawFrame(ctx, t, x, y, w, h);
     const cx = x + w / 2;
-    const monogramY = y + h * 0.46;
+    const monogramY = y + h * 0.475;
     drawMonogram(ctx, t, cx, monogramY);
-    drawType(ctx, t, cx, y + 56, y + h - 108);
+    drawType(ctx, t, cx, monogramY - SEAL_R - 42, monogramY + SEAL_R + 32);
     drawGrain(ctx, t);
     drawOuterVignette(ctx);
   }
