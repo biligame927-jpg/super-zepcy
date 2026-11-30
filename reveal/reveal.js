@@ -2,10 +2,15 @@
 (() => {
   const STORAGE_KEY = "super-zepcy-lang";
   const CONTRACT = "0x8614e3B270Dd28350Db02Db4821eD7F038eF51dD";
+  const FEE_RECIPIENT = "0x130411E25DAF961e4Ba6b26678A1aFac393Ad688";
+  const FEE_WEI = 100000000000000000n;
+  const FEE_VALUE_HEX = "0x16345785d8a0000";
   const CHAIN_ID_HEX = "0x1";
   const MAX = 8888;
   const TRANSFER_TOPIC =
     "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+  const PAYMENT_STORE = "super-zipcy-reveal-fee-txs";
+  const BLOCKSCOUT = "https://eth.blockscout.com/api/v2";
   const RPCS = [
     "https://mainnet.gateway.tenderly.co",
     "https://ethereum.publicnode.com",
@@ -26,12 +31,14 @@
         "The public sale of 8888 works is complete, at 0.6 ETH. To reveal your artwork and verify eligibility, a reveal fee of 0.1 ETH is required. This is not a second mint and not an additional purchase.",
       lead2: "On December 25, this 0.1 ETH will be returned to the same wallet together with the airdrop.",
       lead3: "When payment succeeds, your number will be revealed — one of 8888.",
-      payNote:
-        "Official collection of the 0.1 ETH reveal fee is not enabled yet. The Super Zepcy contract has no payable function for this fee, and no official recipient has been designated for it. This page will not send ETH or pretend that a payment went through. You can preview the opening ceremony below. If this wallet holds Super Zipcy token(s), the motion will land on your real token number(s). If a token ID cannot be read, no official number will be assigned.",
+      payNote: "Connect a wallet that holds Super Zipcy to pay the 0.1 ETH reveal fee and reveal your number.",
       connect: "Connect wallet",
       connected: "Connected {addr}",
       switchChain: "Switch to Ethereum Mainnet",
-      payDisabled: "Pay 0.1 ETH — not yet enabled",
+      pay: "Pay 0.1 ETH",
+      payPendingWallet: "Confirm in your wallet…",
+      payConfirming: "Waiting for confirmation…",
+      revealNow: "Reveal your number",
       preview: "Preview the opening ceremony",
       previewStatus: "Preview of the opening ceremony.",
       paidStatus: "Payment confirmed.",
@@ -43,11 +50,16 @@
         "No Super Zipcy token was found in this wallet, so an official number cannot be shown.",
       unreadId:
         "This wallet appears to hold Super Zipcy token(s), but the token ID could not be read. An official number will not be invented.",
+      notEligible: "Only wallets that already hold Super Zipcy are eligible to pay the reveal fee.",
+      alreadyPaid: "A 0.1 ETH reveal fee from this wallet has already been confirmed. You may reveal your number.",
+      paymentCancelled: "The payment was not completed.",
+      paymentFailed: "The payment could not be confirmed. No official number will be shown.",
+      checking: "Checking eligibility…",
       holdsOne: "This wallet holds Super Zipcy {n}. The ceremony will land on your token number.",
       holdsTwo: "This wallet holds Super Zipcy {n} and {m}. You may reveal each number once.",
       second: "Reveal your second number",
       already: "{n} has already been revealed on this device.",
-      needWallet: "Connect an Ethereum wallet to look up a held token, or preview the ceremony without an official number.",
+      needWallet: "Connect an Ethereum wallet to verify eligibility, or preview the ceremony without an official number.",
       wrongChain: "Please switch this wallet to Ethereum Mainnet.",
       connectFailed: "The wallet could not be connected.",
     },
@@ -62,12 +74,14 @@
         "8888점의 작품은 모두 민팅이 완료되었으며, 공개 판매 가격은 0.6 ETH입니다. 작품을 공개하고 보유 자격을 확인하려면 0.1 ETH의 리빌 수수료가 필요합니다. 이 수수료는 재민팅이 아니며, 추가 구매도 아닙니다.",
       lead2: "이 0.1 ETH는 12월 25일 에어드롭과 함께 원래 지갑으로 반환됩니다.",
       lead3: "지불이 완료되면 당신의 번호(1–8888 중 하나)가 공개됩니다.",
-      payNote:
-        "0.1 ETH 리빌 수수료의 공식 수납은 아직 활성화되지 않았습니다. Super Zepcy 계약에는 이 수수료를 받는 payable 함수가 없고, 공식 수령 주소도 지정되지 않았습니다. 이 페이지는 ETH를 전송하거나 지불이 완료된 것처럼 표시하지 않습니다. 아래에서 공개 의식을 미리 볼 수 있습니다. 이 지갑이 Super Zipcy 토큰을 보유하고 있다면, 애니메이션은 실제 토큰 번호에 멈춥니다. 토큰 ID를 읽을 수 없으면 공식 번호를 임의로 부여하지 않습니다.",
+      payNote: "Super Zipcy를 보유한 지갑을 연결하여 0.1 ETH 리빌 수수료를 지불하고 번호를 공개하세요.",
       connect: "지갑 연결",
       connected: "연결됨 {addr}",
       switchChain: "이더리움 메인넷으로 전환",
-      payDisabled: "0.1 ETH 지불 — 아직 활성화되지 않음",
+      pay: "0.1 ETH 지불",
+      payPendingWallet: "지갑에서 확인해 주세요…",
+      payConfirming: "지불 확인을 기다리는 중입니다…",
+      revealNow: "번호 공개하기",
       preview: "공개 의식 미리보기",
       previewStatus: "공개 의식 미리보기입니다.",
       paidStatus: "지불이 확인되었습니다.",
@@ -77,11 +91,16 @@
       noToken: "이 지갑에서 Super Zipcy 토큰을 찾을 수 없어 공식 번호를 표시할 수 없습니다.",
       unreadId:
         "이 지갑이 Super Zipcy 토큰을 보유한 것으로 보이지만, 토큰 ID를 읽을 수 없습니다. 공식 번호를 임의로 만들지 않습니다.",
+      notEligible: "Super Zipcy를 보유한 지갑만 리빌 수수료를 지불할 수 있습니다.",
+      alreadyPaid: "이 지갑에서 보낸 0.1 ETH 리빌 수수료가 이미 확인되었습니다. 번호를 공개할 수 있습니다.",
+      paymentCancelled: "지불이 완료되지 않았습니다.",
+      paymentFailed: "지불을 확인할 수 없습니다. 공식 번호는 표시되지 않습니다.",
+      checking: "자격을 확인하는 중입니다…",
       holdsOne: "이 지갑은 Super Zipcy {n}을(를) 보유하고 있습니다. 의식은 해당 번호에 멈춥니다.",
       holdsTwo: "이 지갑은 Super Zipcy {n}과 {m}을(를) 보유하고 있습니다. 각 번호는 한 번씩 공개할 수 있습니다.",
       second: "두 번째 번호 공개",
       already: "{n}은(는) 이 기기에서 이미 공개되었습니다.",
-      needWallet: "보유 토큰을 확인하려면 이더리움 지갑을 연결하세요. 공식 번호 없이 의식만 미리 볼 수도 있습니다.",
+      needWallet: "자격을 확인하려면 이더리움 지갑을 연결하세요. 공식 번호 없이 의식만 미리 볼 수도 있습니다.",
       wrongChain: "지갑을 이더리움 메인넷으로 전환해 주세요.",
       connectFailed: "지갑을 연결할 수 없습니다.",
     },
@@ -96,12 +115,14 @@
         "8888 件作品已全部鑄造完成，公開銷售價格為 0.6 ETH。為開啟你的作品並驗證持有資格，需支付 0.1 ETH 開圖費用。此費用不是再次鑄造，也不是額外購買。",
       lead2: "這 0.1 ETH 將於 12 月 25 日與空投一併退回至原錢包。",
       lead3: "支付成功後，將揭曉你的編號（1–8888 之一）。",
-      payNote:
-        "0.1 ETH 開圖費用的正式收款尚未啟用。Super Zepcy 合約沒有收取此費用的 payable 函數，官方也尚未指定收款地址。本頁不會發送 ETH，也不會假裝支付已完成。你可以預覽下方的開圖儀式。若此錢包持有 Super Zipcy 代幣，動畫會落在你的真實編號上。若無法讀取代幣編號，不會編造官方編號。",
+      payNote: "請連接持有 Super Zipcy 的錢包，支付 0.1 ETH 開圖費用並揭曉編號。",
       connect: "連接錢包",
       connected: "已連接 {addr}",
       switchChain: "切換至以太坊主網",
-      payDisabled: "支付 0.1 ETH — 尚未啟用",
+      pay: "支付 0.1 ETH",
+      payPendingWallet: "請在錢包中確認…",
+      payConfirming: "正在等待支付確認…",
+      revealNow: "揭曉你的編號",
       preview: "預覽開圖儀式",
       previewStatus: "開圖儀式預覽。",
       paidStatus: "支付已確認。",
@@ -110,11 +131,16 @@
       refund: "你的 0.1 ETH 開圖費用將於 12 月 25 日與空投一併退回此錢包。",
       noToken: "此錢包中未找到 Super Zipcy 代幣，因此無法顯示官方編號。",
       unreadId: "此錢包似乎持有 Super Zipcy 代幣，但無法讀取代幣編號。不會編造官方編號。",
+      notEligible: "僅已持有 Super Zipcy 的錢包可支付開圖費用。",
+      alreadyPaid: "此錢包的 0.1 ETH 開圖費用已確認。你可以揭曉編號。",
+      paymentCancelled: "支付未完成。",
+      paymentFailed: "無法確認支付，因此不會顯示官方編號。",
+      checking: "正在確認資格…",
       holdsOne: "此錢包持有 Super Zipcy {n}。儀式將落在你的代幣編號上。",
       holdsTwo: "此錢包持有 Super Zipcy {n} 與 {m}。每個編號可揭曉一次。",
       second: "揭曉你的第二個編號",
       already: "{n} 已在此裝置上揭曉。",
-      needWallet: "請連接以太坊錢包以查詢持有的代幣，或先預覽不含官方編號的儀式。",
+      needWallet: "請連接以太坊錢包以確認資格，或先預覽不含官方編號的儀式。",
       wrongChain: "請將錢包切換至以太坊主網。",
       connectFailed: "無法連接錢包。",
     },
@@ -124,15 +150,17 @@
     locale: "en",
     account: null,
     chainOk: false,
-    ids: null, // null = not looked up, [] = none, [n,…] = real ids
+    ids: null,
     lookupError: false,
     revealed: new Set(),
     running: false,
     paid: false,
+    paidTx: null,
+    paying: null,
+    checking: false,
   };
 
   const els = {};
-
 
   function decorateNums(text) {
     return text
@@ -155,6 +183,9 @@
   }
   function shortAddr(a) {
     return a.slice(0, 6) + "…" + a.slice(-4);
+  }
+  function isEligible() {
+    return !!(state.account && state.chainOk && state.ids && state.ids.length > 0);
   }
 
   function detectLocale() {
@@ -182,7 +213,7 @@
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
       if (!c[key]) return;
-      if (key.startsWith("lead")) node.innerHTML = decorateNums(c[key]);
+      if (key.startsWith("lead") || key === "payNote") node.innerHTML = decorateNums(c[key]);
       else node.textContent = c[key];
     });
     const sum = document.querySelector(".lang-switch summary");
@@ -191,38 +222,57 @@
       btn.classList.toggle("is-active", btn.getAttribute("data-lang") === state.locale);
     });
     paintWalletLine();
+    updatePayButton();
   }
 
   function paintWalletLine() {
     const line = els.walletLine;
     if (!line) return;
     const c = t();
+    line.hidden = false;
+    if (state.checking) {
+      line.textContent = c.checking;
+      return;
+    }
     if (!state.account) {
-      line.hidden = false;
       line.textContent = c.needWallet;
       return;
     }
     if (!state.chainOk) {
-      line.hidden = false;
       line.textContent = c.wrongChain;
       return;
     }
-    line.hidden = false;
     const prefix = fmt(c.connected, { addr: shortAddr(state.account) });
-    if (state.ids == null) {
-      line.textContent = prefix;
-      return;
-    }
-    if (state.lookupError && (!state.ids || state.ids.length === 0)) {
-      line.textContent = prefix + " — " + c.unreadId;
-      return;
-    }
-    if (state.ids.length === 0) line.textContent = prefix + " — " + c.noToken;
-    else if (state.ids.length === 1)
-      line.textContent = prefix + " — " + fmt(c.holdsOne, { n: pad(state.ids[0]) });
-    else
-      line.textContent =
-        prefix + " — " + fmt(c.holdsTwo, { n: pad(state.ids[0]), m: pad(state.ids[1]) });
+    let detail = "";
+    if (state.ids == null) detail = "";
+    else if (state.lookupError && (!state.ids || state.ids.length === 0)) detail = c.unreadId;
+    else if (state.ids.length === 0) detail = c.notEligible;
+    else if (state.ids.length === 1) detail = fmt(c.holdsOne, { n: pad(state.ids[0]) });
+    else detail = fmt(c.holdsTwo, { n: pad(state.ids[0]), m: pad(state.ids[1]) });
+    if (state.paid && isEligible()) detail = detail ? detail + " " + c.alreadyPaid : c.alreadyPaid;
+    line.textContent = detail ? prefix + " — " + detail : prefix;
+  }
+
+  function updatePayButton() {
+    const btn = els.btnPay;
+    if (!btn) return;
+    const c = t();
+    let label = c.pay;
+    let enabled = false;
+    if (state.paying === "wallet") label = c.payPendingWallet;
+    else if (state.paying === "confirming") label = c.payConfirming;
+    else if (state.checking) label = c.pay;
+    else if (state.paid && isEligible()) {
+      label = c.revealNow;
+      enabled = !state.running;
+    } else if (isEligible() && !state.paid && !state.running) {
+      label = c.pay;
+      enabled = true;
+    } else label = c.pay;
+    btn.textContent = label;
+    btn.disabled = !enabled;
+    btn.classList.toggle("btn-gold", enabled);
+    btn.classList.toggle("btn-disabled", !enabled);
   }
 
   async function rpc(method, params) {
@@ -250,30 +300,29 @@
   function encodeAddr(addr) {
     return "0x" + addr.slice(2).toLowerCase().padStart(64, "0");
   }
-  function sel(sig) {
-    // precomputed keccak selectors
-    return {
-      balanceOf: "0x70a08231",
-      ownerOf: "0x6352211e",
-    }[sig];
-  }
   async function ethCall(data) {
     const result = await rpc("eth_call", [{ to: CONTRACT, data }, "latest"]);
     return BigInt(result);
   }
   async function balanceOf(owner) {
-    const data = sel("balanceOf") + encodeAddr(owner).slice(2);
+    const data = "0x70a08231" + encodeAddr(owner).slice(2);
     return Number(await ethCall(data));
   }
   async function ownerOf(id) {
-    const data = sel("ownerOf") + BigInt(id).toString(16).padStart(64, "0");
     try {
-      const raw = await rpc("eth_call", [{ to: CONTRACT, data: "0x6352211e" + BigInt(id).toString(16).padStart(64, "0") }, "latest"]);
+      const raw = await rpc("eth_call", [
+        { to: CONTRACT, data: "0x6352211e" + BigInt(id).toString(16).padStart(64, "0") },
+        "latest",
+      ]);
       if (!raw || raw === "0x") return null;
       return "0x" + raw.slice(-40);
     } catch (_) {
       return null;
     }
+  }
+  async function totalSupply() {
+    const raw = await rpc("eth_call", [{ to: CONTRACT, data: "0x18160ddd" }, "latest"]);
+    return Number(BigInt(raw));
   }
 
   async function tokensOf(owner) {
@@ -289,7 +338,6 @@
         { address: CONTRACT, fromBlock, toBlock: "latest", topics: [TRANSFER_TOPIC, null, topicTo] },
       ]);
     } catch (_) {
-      // try smaller windows
       const span = 40000;
       for (let end = latest; end > latest - 250000; end -= span) {
         const start = Math.max(0, end - span + 1);
@@ -318,14 +366,26 @@
       const current = await ownerOf(id);
       if (current && current.toLowerCase() === owner.toLowerCase()) owned.push(id);
     }
-    owned.sort((a, b) => a - b);
     if (owned.length === 0 && bal > 0) {
+      try {
+        const supply = await totalSupply();
+        if (supply > 0 && supply <= 128) {
+          for (let id = 1; id <= supply; id++) {
+            const current = await ownerOf(id);
+            if (current && current.toLowerCase() === owner.toLowerCase()) owned.push(id);
+          }
+        }
+      } catch (_) {}
+    }
+    owned.sort((a, b) => a - b);
+    const unique = [...new Set(owned)];
+    if (unique.length === 0 && bal > 0) {
       const err = new Error("unread");
       err.unread = true;
       err.balance = bal;
       throw err;
     }
-    return owned.slice(0, 2);
+    return unique.slice(0, 2);
   }
 
   async function refreshTokens() {
@@ -333,6 +393,7 @@
     state.lookupError = false;
     if (!state.account || !state.chainOk) {
       paintWalletLine();
+      updatePayButton();
       return;
     }
     try {
@@ -342,6 +403,146 @@
       state.lookupError = true;
     }
     paintWalletLine();
+    updatePayButton();
+  }
+
+  function readPaymentStore() {
+    try {
+      return JSON.parse(localStorage.getItem(PAYMENT_STORE) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+  function rememberPayment(addr, hash) {
+    try {
+      const store = readPaymentStore();
+      store[addr.toLowerCase()] = hash;
+      localStorage.setItem(PAYMENT_STORE, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  function isPlainInput(input) {
+    return !input || input === "0x" || input === "0x0" || input === "0x00";
+  }
+
+  async function verifyPaymentTx(hash, from) {
+    if (!hash || !from) return false;
+    try {
+      const tx = await rpc("eth_getTransactionByHash", [hash]);
+      if (!tx) return false;
+      if ((tx.from || "").toLowerCase() !== from.toLowerCase()) return false;
+      if ((tx.to || "").toLowerCase() !== FEE_RECIPIENT.toLowerCase()) return false;
+      if (BigInt(tx.value || "0x0") !== FEE_WEI) return false;
+      if (!isPlainInput(tx.input)) return false;
+      const receipt = await rpc("eth_getTransactionReceipt", [hash]);
+      if (!receipt || !receipt.blockNumber) return false;
+      if (String(receipt.status).toLowerCase() !== "0x1") return false;
+      if ((receipt.from || "").toLowerCase() !== from.toLowerCase()) return false;
+      if ((receipt.to || "").toLowerCase() !== FEE_RECIPIENT.toLowerCase()) return false;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function blockscoutNextUrl(baseUrl, params) {
+    if (!params) return null;
+    try {
+      const url = new URL(baseUrl);
+      Object.entries(params).forEach(([key, value]) => {
+        if (value == null) return;
+        url.searchParams.set(key, typeof value === "object" ? JSON.stringify(value) : String(value));
+      });
+      return url.toString();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function collectBlockscoutCandidates(items, from) {
+    const found = [];
+    for (const tx of items || []) {
+      const txFrom = (tx.from && tx.from.hash) || "";
+      const txTo = (tx.to && tx.to.hash) || "";
+      let value;
+      try {
+        value = BigInt(tx.value || "0");
+      } catch (_) {
+        continue;
+      }
+      const okStatus = tx.status === "ok" || tx.result === "success";
+      if (
+        okStatus &&
+        tx.hash &&
+        txFrom.toLowerCase() === from.toLowerCase() &&
+        txTo.toLowerCase() === FEE_RECIPIENT.toLowerCase() &&
+        value === FEE_WEI &&
+        isPlainInput(tx.raw_input) &&
+        (tx.confirmations || 0) >= 1
+      ) {
+        found.push(tx.hash);
+      }
+    }
+    return found;
+  }
+
+  async function scanBlockscout(from) {
+    const starts = [
+      BLOCKSCOUT + "/addresses/" + from + "/transactions?filter=from",
+      BLOCKSCOUT + "/addresses/" + FEE_RECIPIENT + "/transactions?filter=to",
+    ];
+    const candidates = new Set();
+    for (const startUrl of starts) {
+      let url = startUrl;
+      for (let page = 0; page < 6 && url; page++) {
+        try {
+          const res = await fetch(url, { headers: { accept: "application/json" } });
+          if (!res.ok) break;
+          const data = await res.json();
+          for (const hash of collectBlockscoutCandidates(data.items, from)) candidates.add(hash);
+          url = data.next_page_params ? blockscoutNextUrl(startUrl, data.next_page_params) : null;
+        } catch (_) {
+          break;
+        }
+      }
+    }
+    return [...candidates];
+  }
+
+  async function refreshPayment() {
+    state.paid = false;
+    state.paidTx = null;
+    if (!state.account || !state.chainOk) return;
+    const stored = readPaymentStore()[state.account.toLowerCase()];
+    if (stored && (await verifyPaymentTx(stored, state.account))) {
+      state.paid = true;
+      state.paidTx = stored;
+      return;
+    }
+    const candidates = await scanBlockscout(state.account);
+    for (const hash of candidates) {
+      if (await verifyPaymentTx(hash, state.account)) {
+        state.paid = true;
+        state.paidTx = hash;
+        rememberPayment(state.account, hash);
+        return;
+      }
+    }
+  }
+
+  async function waitAndVerify(hash, from) {
+    const deadline = Date.now() + 6 * 60 * 1000;
+    while (Date.now() < deadline) {
+      if (await verifyPaymentTx(hash, from)) return true;
+      try {
+        const receipt = await rpc("eth_getTransactionReceipt", [hash]);
+        if (receipt && receipt.blockNumber && String(receipt.status).toLowerCase() !== "0x1") {
+          return false;
+        }
+      } catch (_) {}
+      await delay(2500);
+    }
+    return verifyPaymentTx(hash, from);
   }
 
   function getEthereum() {
@@ -354,6 +555,7 @@
     if (!eth) {
       els.walletLine.hidden = false;
       els.walletLine.textContent = c.connectFailed + " " + c.needWallet;
+      updatePayButton();
       return;
     }
     try {
@@ -369,10 +571,110 @@
         } catch (_) {}
       }
       els.btnConnect.textContent = state.account ? fmt(c.connected, { addr: shortAddr(state.account) }) : c.connect;
+      state.checking = true;
+      state.paid = false;
+      state.paidTx = null;
+      paintWalletLine();
+      updatePayButton();
       await refreshTokens();
+      await refreshPayment();
+      state.checking = false;
+      paintWalletLine();
+      updatePayButton();
     } catch (_) {
+      state.checking = false;
       els.walletLine.hidden = false;
       els.walletLine.textContent = c.connectFailed;
+      updatePayButton();
+    }
+  }
+
+  function wasRejected(err) {
+    const code = err && (err.code || err.error?.code);
+    const msg = String((err && (err.message || err.error?.message)) || "").toLowerCase();
+    return code === 4001 || code === "ACTION_REJECTED" || msg.includes("rejected") || msg.includes("denied") || msg.includes("cancelled") || msg.includes("canceled");
+  }
+
+  async function payOrReveal() {
+    const c = t();
+    if (state.running || state.paying) return;
+    if (state.paid && isEligible()) {
+      await runCeremony({ paid: true });
+      return;
+    }
+    const eth = getEthereum();
+    if (!eth || !state.account) return;
+    try {
+      const chain = await eth.request({ method: "eth_chainId" });
+      state.chainOk = String(chain).toLowerCase() === CHAIN_ID_HEX;
+    } catch (_) {
+      state.chainOk = false;
+    }
+    if (!state.chainOk) {
+      els.walletLine.hidden = false;
+      els.walletLine.textContent = c.wrongChain;
+      updatePayButton();
+      return;
+    }
+    state.checking = true;
+    paintWalletLine();
+    updatePayButton();
+    await refreshTokens();
+    await refreshPayment();
+    state.checking = false;
+    paintWalletLine();
+    updatePayButton();
+    if (state.paid && isEligible()) {
+      await runCeremony({ paid: true });
+      return;
+    }
+    if (!isEligible()) {
+      els.walletLine.hidden = false;
+      paintWalletLine();
+      if (state.lookupError) els.walletLine.textContent = fmt(c.connected, { addr: shortAddr(state.account) }) + " — " + c.unreadId;
+      else if (!state.ids || state.ids.length === 0) {
+        els.walletLine.textContent = fmt(c.connected, { addr: shortAddr(state.account) }) + " — " + c.notEligible;
+      }
+      updatePayButton();
+      return;
+    }
+
+    state.paying = "wallet";
+    updatePayButton();
+    try {
+      const hash = await eth.request({
+        method: "eth_sendTransaction",
+        params: [
+          {
+            from: state.account,
+            to: FEE_RECIPIENT,
+            value: FEE_VALUE_HEX,
+            chainId: CHAIN_ID_HEX,
+          },
+        ],
+      });
+      state.paying = "confirming";
+      updatePayButton();
+      const ok = await waitAndVerify(hash, state.account);
+      if (!ok) {
+        state.paying = null;
+        updatePayButton();
+        els.walletLine.hidden = false;
+        els.walletLine.textContent = c.paymentFailed;
+        return;
+      }
+      state.paid = true;
+      state.paidTx = hash;
+      rememberPayment(state.account, hash);
+      state.paying = null;
+      paintWalletLine();
+      updatePayButton();
+      await runCeremony({ paid: true });
+    } catch (err) {
+      state.paying = null;
+      updatePayButton();
+      els.walletLine.hidden = false;
+      els.walletLine.textContent = wasRejected(err) ? c.paymentCancelled : c.paymentFailed;
     }
   }
 
@@ -386,7 +688,6 @@
     return pending[0] || null;
   }
 
-  // Background field of drifting numbers
   let fieldRaf = 0;
   let sprites = [];
   function setupField() {
@@ -445,58 +746,81 @@
   async function runCeremony({ paid }) {
     if (state.running) return;
     const c = t();
-    const target = nextOfficialTarget();
+    // Official assignment only after a verified on-chain payment on this wallet.
+    const confirmed = !!paid && !!state.paid;
+    const landTarget = nextOfficialTarget();
     state.running = true;
-    state.paid = !!paid;
+    updatePayButton();
     els.result.hidden = true;
+    els.result.classList.remove("is-note");
     els.refund.hidden = true;
     els.btnSecond.hidden = true;
-    els.status.textContent = paid ? c.paidStatus : c.previewStatus;
+    els.status.textContent = confirmed ? c.paidStatus : c.previewStatus;
     setCounter(null, false);
     await delay(900);
     els.status.textContent = c.revealing;
 
-    // Random draw that eases to a halt. If we have a real ID, it must land there.
     const steps = 48;
     for (let i = 0; i < steps; i++) {
       const p = i / (steps - 1);
       const wait = 28 + Math.pow(p, 2.1) * 420;
       let n = randInt();
-      if (target && i === steps - 1) n = target;
-      else if (target && i > steps - 4 && Math.random() < 0.35) n = target; // near-miss tease, still ends on target
-      if (i === steps - 1 && target) n = target;
+      if (landTarget && i === steps - 1) n = landTarget;
+      else if (landTarget && i > steps - 4 && Math.random() < 0.35) n = landTarget;
+      if (i === steps - 1 && landTarget) n = landTarget;
       setCounter(n, false);
       await delay(wait);
     }
 
-    if (target) {
-      setCounter(target, true);
-      els.status.textContent = "";
-      els.result.hidden = false;
-      els.result.innerHTML = c.yourNumber.replace(
-        "{n}",
-        '<span class="num">' + pad(target) + "</span>",
-      );
-      if (paid) {
+    if (landTarget) {
+      setCounter(landTarget, true);
+      if (confirmed) {
+        els.status.textContent = "";
+        els.result.hidden = false;
+        els.result.classList.remove("is-note");
+        els.result.innerHTML = c.yourNumber.replace(
+          "{n}",
+          '<span class="num">' + pad(landTarget) + "</span>",
+        );
         els.refund.hidden = false;
         els.refund.textContent = c.refund;
-      }
-      state.revealed.add(target);
-      const more = nextOfficialTarget();
-      if (more) {
-        els.btnSecond.hidden = false;
-        els.btnSecond.textContent = c.second;
+        state.revealed.add(landTarget);
+        const more = nextOfficialTarget();
+        if (more) {
+          els.btnSecond.hidden = false;
+          els.btnSecond.textContent = c.second;
+        }
+      } else {
+        els.status.textContent = c.previewStatus;
+        els.result.hidden = true;
+        els.refund.hidden = true;
       }
     } else {
       setCounter(null, false);
       els.counter.textContent = "#————";
       els.counter.classList.remove("is-ticking");
-      els.status.textContent = "";
+      els.status.textContent = confirmed ? c.paidStatus : "";
       els.result.hidden = false;
       els.result.classList.add("is-note");
       els.result.textContent = state.lookupError ? c.unreadId : c.noToken;
+      if (confirmed) {
+        els.refund.hidden = false;
+        els.refund.textContent = c.refund;
+      }
     }
     state.running = false;
+    updatePayButton();
+  }
+
+  function resetAccount(account) {
+    state.account = account || null;
+    state.ids = null;
+    state.lookupError = false;
+    state.revealed = new Set();
+    state.paid = false;
+    state.paidTx = null;
+    state.paying = null;
+    state.checking = false;
   }
 
   function init() {
@@ -522,23 +846,24 @@
     });
     els.btnConnect.addEventListener("click", connect);
     els.btnPreview.addEventListener("click", () => runCeremony({ paid: false }));
-    els.btnSecond.addEventListener("click", () => runCeremony({ paid: state.paid }));
-    // Pay is intentionally inert: no official payable path.
-    els.btnPay.addEventListener("click", (e) => e.preventDefault());
+    els.btnSecond.addEventListener("click", () => { if (state.paid) runCeremony({ paid: true }); });
+    els.btnPay.addEventListener("click", payOrReveal);
 
     const eth = getEthereum();
     if (eth && eth.on) {
       eth.on("accountsChanged", (acc) => {
-        state.account = acc && acc[0] ? acc[0] : null;
-        state.revealed = new Set();
+        const next = acc && acc[0] ? acc[0] : null;
+        resetAccount(next);
         if (state.account) connect();
         else {
-          state.ids = null;
           els.btnConnect.textContent = t().connect;
           paintWalletLine();
+          updatePayButton();
         }
       });
-      eth.on("chainChanged", () => connect());
+      eth.on("chainChanged", () => {
+        if (state.account) connect();
+      });
     }
   }
 
