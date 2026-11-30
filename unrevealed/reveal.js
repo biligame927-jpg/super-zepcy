@@ -58,6 +58,7 @@
       second: "Reveal your second number",
       already: "{n} has already been revealed on this device.",
       needWallet: "Connect an Ethereum wallet to verify eligibility.",
+      holdersNote: "A private group for Super Zipcy holders will open on December 15.",
       wrongChain: "Please switch this wallet to Ethereum Mainnet.",
       connectFailed: "The wallet could not be connected.",
     },
@@ -97,6 +98,7 @@
       second: "두 번째 번호 공개",
       already: "{n}은(는) 이 기기에서 이미 공개되었습니다.",
       needWallet: "자격을 확인하려면 이더리움 지갑을 연결하세요.",
+      holdersNote: "Super Zipcy 보유자를 위한 비공개 그룹이 12월 15일 열립니다.",
       wrongChain: "지갑을 이더리움 메인넷으로 전환해 주세요.",
       connectFailed: "지갑을 연결할 수 없습니다.",
     },
@@ -135,6 +137,7 @@
       second: "揭曉你的第二個編號",
       already: "{n} 已在此裝置上揭曉。",
       needWallet: "請連接以太坊錢包以確認資格。",
+      holdersNote: "Super Zipcy 持有者私人群組將於 12 月 15 日開啟。",
       wrongChain: "請將錢包切換至以太坊主網。",
       connectFailed: "無法連接錢包。",
     },
@@ -162,8 +165,11 @@
       .replace(/0\.6 ETH/g, '<span class="num">0.6 ETH</span>')
       .replace(/8888/g, '<span class="num">8888</span>')
       .replace(/December 25/g, '<span class="num">December 25</span>')
+      .replace(/December 15/g, '<span class="num">December 15</span>')
       .replace(/12월 25일/g, '<span class="num">12월 25일</span>')
-      .replace(/12 月 25 日/g, '<span class="num">12 月 25 日</span>');
+      .replace(/12월 15일/g, '<span class="num">12월 15일</span>')
+      .replace(/12 月 25 日/g, '<span class="num">12 月 25 日</span>')
+      .replace(/12 月 15 日/g, '<span class="num">12 月 15 日</span>');
   }
 
   function t() {
@@ -207,7 +213,7 @@
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
       if (!c[key]) return;
-      if (key.startsWith("lead") || key === "payNote") node.innerHTML = decorateNums(c[key]);
+      if (key.startsWith("lead") || key === "payNote" || key === "holdersNote") node.innerHTML = decorateNums(c[key]);
       else node.textContent = c[key];
     });
     const sum = document.querySelector(".lang-switch summary");
