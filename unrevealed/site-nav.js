@@ -51,7 +51,27 @@
   };
 
   function lang() {
-    return document.documentElement.lang || "en";
+    const locale = (document.documentElement.getAttribute("data-locale") || "").trim();
+    if (locale === "zh-TW" || locale === "zh-Hant" || locale === "zh-HK") return "zh-Hant";
+    if (locale === "ko" || locale === "en") return locale;
+
+    try {
+      const stored = window.localStorage.getItem("super-zepcy-lang");
+      if (stored === "zh-TW" || stored === "zh-Hant") return "zh-Hant";
+      if (stored === "ko" || stored === "en") return stored;
+    } catch (e) {}
+
+    const htmlLang = (document.documentElement.getAttribute("lang") || document.documentElement.lang || "")
+      .trim()
+      .toLowerCase();
+    if (htmlLang.startsWith("zh")) return "zh-Hant";
+    if (htmlLang.startsWith("ko")) return "ko";
+
+    const summary = document.querySelector(".lang-switch summary");
+    const label = ((summary && summary.textContent) || "").trim();
+    if (label.indexOf("繁") !== -1) return "zh-Hant";
+    if (label.indexOf("한국") !== -1) return "ko";
+    return "en";
   }
   function copy() {
     return COPY[lang()] || COPY.en;
@@ -102,10 +122,12 @@
       a.setAttribute("data-open-mint-cta", "1");
       a.href = "/open/";
       a.className = "btn-gold";
-      a.style.display = "block";
-      a.style.textAlign = "center";
+      a.style.display = "inline-flex";
       a.style.marginTop = "0.85rem";
       a.style.textDecoration = "none";
+      a.style.fontFamily = "inherit";
+      a.style.color = "#1a1612";
+      a.style.boxSizing = "border-box";
       const sold = card.querySelector("button.btn-gold");
       if (sold && sold.parentNode) sold.after(a);
       else card.appendChild(a);
@@ -203,6 +225,22 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
   window.addEventListener("load", apply);
   const obs = new MutationObserver(apply);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "data-locale"] });
+  if (document.body) {
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!e.target.closest(".lang-switch")) return;
+      requestAnimationFrame(apply);
+      setTimeout(apply, 0);
+      setTimeout(apply, 80);
+      setTimeout(apply, 200);
+    },
+    true
+  );
+  window.addEventListener("storage", (e) => {
+    if (e.key === "super-zepcy-lang") apply();
+  });
 })();
