@@ -79,7 +79,7 @@
           radial-gradient(120% 90% at 50% 100%, rgba(18, 14, 13, 1), var(--ink) 58%);
       }
     </style>
-    <link rel="stylesheet" href="open.css?v=20261201c" />
+    <link rel="stylesheet" href="open.css?v=20261201d" />
   </head>
   <body>
     <header>
@@ -103,12 +103,32 @@
       </nav>
     </header>
     <main>
-      <section id="open" aria-labelledby="open-title">
+      <section id="open" class="is-waiting" aria-labelledby="open-title">
         <p class="kicker" data-i18n="kicker">Artwork</p>
         <h1 id="open-title" data-i18n="title">Open Artwork</h1>
         <div class="copy">
           <p data-i18n="lead1"></p>
           <p data-i18n="lead2"></p>
+        </div>
+        <div class="countdown" id="countdown" hidden>
+          <p class="countdown-label" data-i18n="countLabel">Artwork reveal</p>
+          <div class="countdown-clock" aria-live="polite">
+            <div class="unit">
+              <span id="cd-h">00</span>
+              <small data-i18n="hours">Hours</small>
+            </div>
+            <span class="sep" aria-hidden="true">:</span>
+            <div class="unit">
+              <span id="cd-m">00</span>
+              <small data-i18n="minutes">Minutes</small>
+            </div>
+            <span class="sep" aria-hidden="true">:</span>
+            <div class="unit">
+              <span id="cd-s">00</span>
+              <small data-i18n="seconds">Seconds</small>
+            </div>
+          </div>
+          <p class="countdown-note" data-i18n="countNote"></p>
         </div>
         <div class="actions">
           <button type="button" class="btn btn-ghost" id="btn-connect" data-i18n="connect">Connect wallet</button>
@@ -147,6 +167,6 @@
         </article>
       </section>
     </main>
-    <script src="open.js?v=20261201c"></script>
+    <script src="open.js?v=20261201d"></script>
   </body>
 </html>

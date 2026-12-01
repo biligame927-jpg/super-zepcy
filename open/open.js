@@ -5,6 +5,7 @@
   const CHAIN_ID_HEX = "0x1";
   const MAX = 8888;
   const ART_MAX = 10;
+  const REVEAL_AT = new Date("2026-12-01T23:30:00+08:00").getTime();
   const TRANSFER_TOPIC =
     "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
   const RPCS = [
@@ -26,6 +27,13 @@
       navOpen: "Open artwork",
       lead1: "Connect the wallet that holds your Super Zipcy. The artwork that opens is the one that matches your own token number — for example, #1 opens work #1.",
       lead2: "This page opens the artwork itself. The number ceremony is on a separate page.",
+      waitLead1: "The official artwork reveal is tonight at 23:30, Hong Kong time.",
+      waitLead2: "When the countdown ends, connect the wallet that holds your Super Zipcy. Your artwork opens according to your own token number.",
+      countLabel: "Reveals tonight",
+      countNote: "Opens at 23:30 on 1 December 2026, Hong Kong time.",
+      hours: "Hours",
+      minutes: "Minutes",
+      seconds: "Seconds",
       connect: "Connect wallet",
       connected: "Connected {addr}",
       openBtn: "Open artwork",
@@ -53,6 +61,13 @@
       navOpen: "작품 공개",
       lead1: "Super Zipcy를 보유한 지갑을 연결하세요. 공개되는 작품은 당신의 토큰 번호와 같습니다. 예를 들어 #1은 1번 작품을 엽니다.",
       lead2: "이 페이지는 작품 자체를 공개합니다. 번호 공개 의식은 별도의 페이지에 있습니다.",
+      waitLead1: "공식 작품 공개는 오늘 밤 23:30, 홍콩 시간입니다.",
+      waitLead2: "카운트다운이 끝나면 Super Zipcy를 보유한 지갑을 연결하세요. 작품은 당신의 토큰 번호에 따라 열립니다.",
+      countLabel: "오늘 밤 공개",
+      countNote: "2026년 12월 1일 23:30, 홍콩 시간에 공개됩니다.",
+      hours: "시간",
+      minutes: "분",
+      seconds: "초",
       connect: "지갑 연결",
       connected: "연결됨 {addr}",
       openBtn: "작품 열기",
@@ -80,6 +95,13 @@
       navOpen: "開圖",
       lead1: "請連接持有 Super Zipcy 的錢包。開啟的作品對應你自己的編號，例如 1 號就開啟 1 號作品。",
       lead2: "此頁用於開啟作品本身。揭曉編號的儀式在另一頁。",
+      waitLead1: "官方開圖將於今晚 23:30（香港時間）揭曉。",
+      waitLead2: "倒計時結束後，請連接持有 Super Zipcy 的錢包。作品將依你自己的編號開啟。",
+      countLabel: "今晚揭曉",
+      countNote: "2026年12月1日 23:30（香港時間）開放開圖。",
+      hours: "時",
+      minutes: "分",
+      seconds: "秒",
       connect: "連接錢包",
       connected: "已連接 {addr}",
       openBtn: "開圖",
@@ -109,6 +131,7 @@
     opening: false,
     opened: new Set(),
     works: {},
+    live: false,
   };
   const els = {};
   let fxRaf = 0;
@@ -161,12 +184,66 @@
     document.querySelectorAll(".lang-switch-panel button").forEach((btn) => {
       btn.classList.toggle("is-active", btn.getAttribute("data-lang") === state.locale);
     });
+    paintLeads();
     paintWalletLine();
     updateOpenButton();
     if (state.opened.size) {
       const last = [...state.opened].pop();
       if (last) fillDossier(last);
     }
+  }
+
+  function isRevealOpen() {
+    return Date.now() >= REVEAL_AT;
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function paintLeads() {
+    const c = t();
+    const lead1 = document.querySelector("[data-i18n='lead1']");
+    const lead2 = document.querySelector("[data-i18n='lead2']");
+    if (lead1) lead1.textContent = state.live ? c.lead1 : c.waitLead1;
+    if (lead2) lead2.textContent = state.live ? c.lead2 : c.waitLead2;
+  }
+
+  function paintCountdown() {
+    const ms = Math.max(0, REVEAL_AT - Date.now());
+    const total = Math.floor(ms / 1000);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    if (els.cdH) els.cdH.textContent = pad2(h);
+    if (els.cdM) els.cdM.textContent = pad2(m);
+    if (els.cdS) els.cdS.textContent = pad2(s);
+  }
+
+  function setRevealState(live) {
+    const wasLive = state.live;
+    state.live = !!live;
+    if (els.section) {
+      els.section.classList.toggle("is-waiting", !state.live);
+      els.section.classList.toggle("is-live", state.live);
+    }
+    if (els.countdown) els.countdown.hidden = state.live;
+    paintLeads();
+    if (!state.live) paintCountdown();
+    paintWalletLine();
+    updateOpenButton();
+    if (state.live && !wasLive && els.section) {
+      els.section.scrollIntoView({ block: "start" });
+    }
+  }
+
+  function tickCountdown() {
+    if (isRevealOpen()) {
+      if (!state.live) setRevealState(true);
+      return;
+    }
+    if (state.live) setRevealState(false);
+    paintCountdown();
   }
 
   function paintWalletLine() {
@@ -204,7 +281,7 @@
     let enabled = false;
     if (state.opening) {
       label = c.opening;
-    } else if (state.account && state.chainOk && target) {
+    } else if (state.live && state.account && state.chainOk && target) {
       enabled = true;
       if (state.opened.size) label = c.openSecond;
     }
@@ -350,6 +427,7 @@
   }
 
   async function connect() {
+    if (!isRevealOpen()) return;
     const c = t();
     const eth = getEthereum();
     if (!eth) {
@@ -532,7 +610,7 @@
   }
 
   async function openArtwork() {
-    if (state.opening) return;
+    if (state.opening || !isRevealOpen()) return;
     const c = t();
     const target = nextTarget();
     if (!target) return;
@@ -580,6 +658,11 @@
   }
 
   function init() {
+    els.section = document.getElementById("open");
+    els.countdown = document.getElementById("countdown");
+    els.cdH = document.getElementById("cd-h");
+    els.cdM = document.getElementById("cd-m");
+    els.cdS = document.getElementById("cd-s");
     els.walletLine = document.getElementById("wallet-line");
     els.btnConnect = document.getElementById("btn-connect");
     els.btnOpen = document.getElementById("btn-open");
@@ -595,6 +678,9 @@
     els.traits = document.getElementById("traits");
 
     setLocale(detectLocale());
+    setRevealState(isRevealOpen());
+    tickCountdown();
+    setInterval(tickCountdown, 250);
     loadWorks();
     if (els.sealed) els.sealed.play().catch(() => {});
 
