@@ -1,0 +1,630 @@
+/* Official Super Zipcy artwork reveal. Separate from the number ceremony. */
+(() => {
+  const STORAGE_KEY = "super-zepcy-lang";
+  const CONTRACT = "0x8614e3B270Dd28350Db02Db4821eD7F038eF51dD";
+  const CHAIN_ID_HEX = "0x1";
+  const MAX = 8888;
+  const ART_MAX = 10;
+  const TRANSFER_TOPIC =
+    "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+  const RPCS = [
+    "https://mainnet.gateway.tenderly.co",
+    "https://ethereum.publicnode.com",
+    "https://cloudflare-eth.com",
+    "https://rpc.ankr.com/eth",
+    "https://1rpc.io/eth",
+  ];
+
+  const COPY = {
+    en: {
+      htmlLang: "en",
+      short: "EN",
+      title: "Open Artwork",
+      kicker: "Artwork",
+      navUnrevealed: "Unrevealed",
+      navNumber: "Reveal number",
+      navOpen: "Open artwork",
+      lead1: "Connect the wallet that holds your Super Zipcy. The artwork that opens is the one that matches your own token number — for example, #1 opens work #1.",
+      lead2: "This page opens the artwork itself. The number ceremony is on a separate page.",
+      connect: "Connect wallet",
+      connected: "Connected {addr}",
+      openBtn: "Open artwork",
+      opening: "Opening your artwork…",
+      opened: "Your artwork is open.",
+      openSecond: "Open your second artwork",
+      checking: "Checking eligibility…",
+      holdsOne: "This wallet holds Super Zipcy {n}.",
+      holdsTwo: "This wallet holds Super Zipcy {n} and {m}.",
+      noToken: "No Super Zipcy token was found in this wallet, so the artwork cannot be opened.",
+      unreadId: "This wallet appears to hold Super Zipcy token(s), but the token ID could not be read.",
+      notReady: "Artwork for Super Zipcy {n} is not ready to open yet.",
+      needWallet: "Connect an Ethereum wallet that holds Super Zipcy.",
+      wrongChain: "Please switch this wallet to Ethereum Mainnet.",
+      connectFailed: "The wallet could not be connected.",
+      traitsTitle: "Attributes",
+      pageTitle: "Super Zipcy — Open Artwork",
+    },
+    ko: {
+      htmlLang: "ko",
+      short: "한국어",
+      title: "작품 공개",
+      kicker: "작품",
+      navUnrevealed: "미공개",
+      navNumber: "번호 공개",
+      navOpen: "작품 공개",
+      lead1: "Super Zipcy를 보유한 지갑을 연결하세요. 공개되는 작품은 당신의 토큰 번호와 같습니다. 예를 들어 #1은 1번 작품을 엽니다.",
+      lead2: "이 페이지는 작품 자체를 공개합니다. 번호 공개 의식은 별도의 페이지에 있습니다.",
+      connect: "지갑 연결",
+      connected: "연결됨 {addr}",
+      openBtn: "작품 열기",
+      opening: "작품을 여는 중…",
+      opened: "작품이 공개되었습니다.",
+      openSecond: "두 번째 작품 열기",
+      checking: "자격 확인 중…",
+      holdsOne: "이 지갑은 Super Zipcy {n}을(를) 보유하고 있습니다.",
+      holdsTwo: "이 지갑은 Super Zipcy {n}과(와) {m}을(를) 보유하고 있습니다.",
+      noToken: "이 지갑에서 Super Zipcy 토큰을 찾을 수 없어 작품을 열 수 없습니다.",
+      unreadId: "이 지갑이 Super Zipcy를 보유한 것으로 보이지만, 토큰 번호를 읽지 못했습니다.",
+      notReady: "Super Zipcy {n}의 작품은 아직 공개할 수 없습니다.",
+      needWallet: "Super Zipcy를 보유한 이더리움 지갑을 연결하세요.",
+      wrongChain: "지갑을 이더리움 메인넷으로 전환해 주세요.",
+      connectFailed: "지갑을 연결할 수 없습니다.",
+      traitsTitle: "속성",
+      pageTitle: "Super Zipcy — 작품 공개",
+    },
+    "zh-TW": {
+      htmlLang: "zh-Hant",
+      short: "繁體中文",
+      title: "開圖",
+      kicker: "作品",
+      navUnrevealed: "尚未開圖",
+      navNumber: "揭曉編號",
+      navOpen: "開圖",
+      lead1: "請連接持有 Super Zipcy 的錢包。開啟的作品對應你自己的編號，例如 1 號就開啟 1 號作品。",
+      lead2: "此頁用於開啟作品本身。揭曉編號的儀式在另一頁。",
+      connect: "連接錢包",
+      connected: "已連接 {addr}",
+      openBtn: "開圖",
+      opening: "正在開圖…",
+      opened: "作品已開啟。",
+      openSecond: "開啟第二件作品",
+      checking: "正在確認資格…",
+      holdsOne: "此錢包持有 Super Zipcy {n}。",
+      holdsTwo: "此錢包持有 Super Zipcy {n} 與 {m}。",
+      noToken: "此錢包未持有 Super Zipcy，無法開圖。",
+      unreadId: "此錢包似乎持有 Super Zipcy，但無法讀取編號。",
+      notReady: "Super Zipcy {n} 的作品尚未準備好開圖。",
+      needWallet: "請連接持有 Super Zipcy 的以太坊錢包。",
+      wrongChain: "請將錢包切換至以太坊主網。",
+      connectFailed: "錢包無法連接。",
+      traitsTitle: "屬性",
+      pageTitle: "Super Zipcy — 開圖",
+    },
+  };
+
+  const state = {
+    locale: "en",
+    account: null,
+    chainOk: false,
+    ids: null,
+    lookupError: false,
+    checking: false,
+    opening: false,
+    opened: new Set(),
+    works: {},
+  };
+  const els = {};
+  let fxRaf = 0;
+
+  function t() {
+    return COPY[state.locale] || COPY.en;
+  }
+  function fmt(s, map) {
+    return s.replace(/\{(\w+)\}/g, (_, k) => (map[k] != null ? map[k] : ""));
+  }
+  function pad(n) {
+    return "#" + String(n).padStart(4, "0");
+  }
+  function shortAddr(a) {
+    return a.slice(0, 6) + "…" + a.slice(-4);
+  }
+  function nextTarget() {
+    if (!state.ids) return null;
+    return state.ids.find((id) => !state.opened.has(id)) || null;
+  }
+
+  function detectLocale() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (COPY[saved]) return saved;
+    } catch (_) {}
+    const langs = navigator.languages || [navigator.language || "en"];
+    for (const lang of langs) {
+      const l = String(lang).toLowerCase();
+      if (l.startsWith("ko")) return "ko";
+      if (l.startsWith("zh")) return "zh-TW";
+    }
+    return "en";
+  }
+
+  function setLocale(next) {
+    state.locale = COPY[next] ? next : "en";
+    try {
+      localStorage.setItem(STORAGE_KEY, state.locale);
+    } catch (_) {}
+    const c = t();
+    document.documentElement.lang = c.htmlLang;
+    document.title = c.pageTitle;
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const key = node.getAttribute("data-i18n");
+      if (c[key]) node.textContent = c[key];
+    });
+    const sum = document.querySelector(".lang-switch summary");
+    if (sum) sum.textContent = c.short;
+    document.querySelectorAll(".lang-switch-panel button").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-lang") === state.locale);
+    });
+    paintWalletLine();
+    updateOpenButton();
+    if (state.opened.size) {
+      const last = [...state.opened].pop();
+      if (last) fillDossier(last);
+    }
+  }
+
+  function paintWalletLine() {
+    const c = t();
+    const line = els.walletLine;
+    if (!line) return;
+    line.hidden = false;
+    if (state.checking) {
+      line.textContent = c.checking;
+      return;
+    }
+    if (!state.account) {
+      line.textContent = c.needWallet;
+      return;
+    }
+    if (!state.chainOk) {
+      line.textContent = c.wrongChain;
+      return;
+    }
+    const prefix = fmt(c.connected, { addr: shortAddr(state.account) });
+    let detail = "";
+    if (state.lookupError) detail = c.unreadId;
+    else if (state.ids && state.ids.length === 0) detail = c.noToken;
+    else if (state.ids && state.ids.length === 1) detail = fmt(c.holdsOne, { n: pad(state.ids[0]) });
+    else if (state.ids && state.ids.length > 1) detail = fmt(c.holdsTwo, { n: pad(state.ids[0]), m: pad(state.ids[1]) });
+    line.textContent = detail ? prefix + " — " + detail : prefix;
+  }
+
+  function updateOpenButton() {
+    const btn = els.btnOpen;
+    if (!btn) return;
+    const c = t();
+    const target = nextTarget();
+    let label = state.opened.size ? c.openSecond : c.openBtn;
+    let enabled = false;
+    if (state.opening) {
+      label = c.opening;
+    } else if (state.account && state.chainOk && target) {
+      enabled = true;
+      if (state.opened.size) label = c.openSecond;
+    }
+    btn.textContent = label;
+    btn.disabled = !enabled;
+    btn.classList.toggle("btn-gold", enabled);
+    btn.classList.toggle("btn-disabled", !enabled);
+    if (!c.openBtn) return;
+  }
+
+  async function rpc(method, params) {
+    let last;
+    for (const url of RPCS) {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+        });
+        const json = await res.json();
+        if (json.error) {
+          last = json.error;
+          continue;
+        }
+        return json.result;
+      } catch (err) {
+        last = err;
+      }
+    }
+    throw last || new Error("rpc failed");
+  }
+
+  function encodeAddr(addr) {
+    return "0x" + addr.slice(2).toLowerCase().padStart(64, "0");
+  }
+  async function ethCall(data) {
+    const result = await rpc("eth_call", [{ to: CONTRACT, data }, "latest"]);
+    return BigInt(result);
+  }
+  async function balanceOf(owner) {
+    const data = "0x70a08231" + encodeAddr(owner).slice(2);
+    return Number(await ethCall(data));
+  }
+  async function ownerOf(id) {
+    try {
+      const raw = await rpc("eth_call", [
+        { to: CONTRACT, data: "0x6352211e" + BigInt(id).toString(16).padStart(64, "0") },
+        "latest",
+      ]);
+      if (!raw || raw === "0x") return null;
+      return "0x" + raw.slice(-40);
+    } catch (_) {
+      return null;
+    }
+  }
+  async function totalSupply() {
+    const raw = await rpc("eth_call", [{ to: CONTRACT, data: "0x18160ddd" }, "latest"]);
+    return Number(BigInt(raw));
+  }
+
+  async function tokensOf(owner) {
+    const bal = await balanceOf(owner);
+    if (bal === 0) return [];
+    const latestHex = await rpc("eth_blockNumber", []);
+    const latest = parseInt(latestHex, 16);
+    const fromBlock = "0x" + Math.max(0, latest - 250000).toString(16);
+    const topicTo = encodeAddr(owner);
+    let logs = [];
+    try {
+      logs = await rpc("eth_getLogs", [
+        { address: CONTRACT, fromBlock, toBlock: "latest", topics: [TRANSFER_TOPIC, null, topicTo] },
+      ]);
+    } catch (_) {
+      const span = 40000;
+      for (let end = latest; end > latest - 250000; end -= span) {
+        const start = Math.max(0, end - span + 1);
+        try {
+          const part = await rpc("eth_getLogs", [
+            {
+              address: CONTRACT,
+              fromBlock: "0x" + start.toString(16),
+              toBlock: "0x" + end.toString(16),
+              topics: [TRANSFER_TOPIC, null, topicTo],
+            },
+          ]);
+          logs = logs.concat(part || []);
+        } catch (_) {}
+      }
+    }
+    const ids = new Set();
+    for (const log of logs || []) {
+      const topic = log.topics && log.topics[3];
+      if (!topic) continue;
+      const id = Number(BigInt(topic));
+      if (id >= 1 && id <= MAX) ids.add(id);
+    }
+    const owned = [];
+    for (const id of ids) {
+      const current = await ownerOf(id);
+      if (current && current.toLowerCase() === owner.toLowerCase()) owned.push(id);
+    }
+    if (owned.length === 0 && bal > 0) {
+      try {
+        const supply = await totalSupply();
+        if (supply > 0 && supply <= 128) {
+          for (let id = 1; id <= supply; id++) {
+            const current = await ownerOf(id);
+            if (current && current.toLowerCase() === owner.toLowerCase()) owned.push(id);
+          }
+        }
+      } catch (_) {}
+    }
+    owned.sort((a, b) => a - b);
+    const unique = [...new Set(owned)];
+    if (unique.length === 0 && bal > 0) {
+      const err = new Error("unread");
+      err.unread = true;
+      throw err;
+    }
+    return unique.slice(0, 2);
+  }
+
+  async function refreshTokens() {
+    state.ids = null;
+    state.lookupError = false;
+    if (!state.account || !state.chainOk) {
+      paintWalletLine();
+      updateOpenButton();
+      return;
+    }
+    try {
+      state.ids = await tokensOf(state.account);
+    } catch (_) {
+      state.ids = [];
+      state.lookupError = true;
+    }
+    paintWalletLine();
+    updateOpenButton();
+  }
+
+  function getEthereum() {
+    return window.ethereum;
+  }
+
+  async function connect() {
+    const c = t();
+    const eth = getEthereum();
+    if (!eth) {
+      els.walletLine.hidden = false;
+      els.walletLine.textContent = c.connectFailed + " " + c.needWallet;
+      updateOpenButton();
+      return;
+    }
+    try {
+      const acc = await eth.request({ method: "eth_requestAccounts" });
+      state.account = acc && acc[0] ? acc[0] : null;
+      const chain = await eth.request({ method: "eth_chainId" });
+      state.chainOk = String(chain).toLowerCase() === CHAIN_ID_HEX;
+      if (state.account && !state.chainOk) {
+        try {
+          await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_ID_HEX }] });
+          const again = await eth.request({ method: "eth_chainId" });
+          state.chainOk = String(again).toLowerCase() === CHAIN_ID_HEX;
+        } catch (_) {}
+      }
+      els.btnConnect.textContent = state.account ? fmt(c.connected, { addr: shortAddr(state.account) }) : c.connect;
+      state.checking = true;
+      paintWalletLine();
+      updateOpenButton();
+      await refreshTokens();
+      state.checking = false;
+      paintWalletLine();
+      updateOpenButton();
+    } catch (_) {
+      state.checking = false;
+      els.walletLine.hidden = false;
+      els.walletLine.textContent = c.connectFailed;
+      updateOpenButton();
+    }
+  }
+
+  function resetAccount(account) {
+    state.account = account || null;
+    state.ids = null;
+    state.lookupError = false;
+    state.opening = false;
+    state.opened = new Set();
+    hideWork();
+  }
+
+  function artworkUrl(n) {
+    const id = Number(n);
+    if (!Number.isInteger(id) || id < 1 || id > ART_MAX) return null;
+    return "art/" + id + ".jpg";
+  }
+
+  function hideWork() {
+    els.stage.classList.remove("is-opening", "is-opened");
+    els.work.hidden = true;
+    els.work.removeAttribute("src");
+    els.work.alt = "";
+    els.dossier.hidden = true;
+    els.status.textContent = "";
+    if (els.sealed && els.sealed.paused) els.sealed.play().catch(() => {});
+  }
+
+  function fillDossier(n) {
+    const c = t();
+    const work = state.works[String(n)] || {};
+    els.dossierNum.textContent = pad(n);
+    els.dossierName.textContent = work.name || "Super Zipcy " + pad(n);
+    els.dossierDesc.textContent = work.description || "";
+    const body = els.traits.querySelector("tbody");
+    body.innerHTML = "";
+    (work.attributes || []).forEach((attr) => {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = attr.trait_type;
+      const td = document.createElement("td");
+      td.textContent = attr.value;
+      tr.appendChild(th);
+      tr.appendChild(td);
+      body.appendChild(tr);
+    });
+    const cap = els.traits.querySelector("caption");
+    if (cap) cap.textContent = c.traitsTitle;
+    els.dossier.hidden = false;
+  }
+
+  function preload(n) {
+    return new Promise((resolve, reject) => {
+      const url = artworkUrl(n);
+      if (!url) {
+        reject(new Error("no art"));
+        return;
+      }
+      const im = new Image();
+      im.onload = () => resolve(url);
+      im.onerror = () => reject(new Error("load"));
+      im.src = url;
+    });
+  }
+
+  function playEffect() {
+    const canvas = els.fx;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    canvas.width = w;
+    canvas.height = h;
+    const cx = w / 2;
+    const cy = h / 2;
+    const colors = ["#e7c89a", "#f4eee4", "#c9a875", "#fff4d8", "#d4b483"];
+    const parts = [];
+    for (let i = 0; i < 90; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const speed = (1.6 + Math.random() * 4.8) * dpr;
+      parts.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * speed,
+        vy: Math.sin(ang) * speed - 0.6 * dpr,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.18,
+        life: 1,
+        decay: 0.007 + Math.random() * 0.01,
+        len: (6 + Math.random() * 16) * dpr,
+        thick: (1.2 + Math.random() * 2.4) * dpr,
+        alpha: 0.55 + Math.random() * 0.45,
+        color: colors[i % colors.length],
+        kind: i % 5 === 0 ? "petal" : i % 3 === 0 ? "dot" : "ribbon",
+      });
+    }
+    const start = performance.now();
+    cancelAnimationFrame(fxRaf);
+    const tick = (now) => {
+      const elapsed = now - start;
+      ctx.clearRect(0, 0, w, h);
+      let ring = Math.min(1, elapsed / 900);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 40 * dpr + ring * Math.max(w, h) * 0.55, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(231,200,154," + (0.55 * (1 - ring)) + ")";
+      ctx.lineWidth = 3 * dpr * (1 - ring * 0.5);
+      ctx.stroke();
+      let alive = false;
+      for (const p of parts) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035 * dpr;
+        p.rot += p.vr;
+        p.life -= p.decay;
+        if (p.life <= 0) continue;
+        alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life) * p.alpha;
+        ctx.fillStyle = p.color;
+        if (p.kind === "ribbon") ctx.fillRect(-p.len / 2, -p.thick / 2, p.len, p.thick);
+        else if (p.kind === "petal") {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.len / 2);
+          ctx.quadraticCurveTo(p.thick / 2, 0, 0, p.len / 2);
+          ctx.quadraticCurveTo(-p.thick / 2, 0, 0, -p.len / 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.len * 0.28, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      if (alive && elapsed < 2800) fxRaf = requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, w, h);
+    };
+    fxRaf = requestAnimationFrame(tick);
+  }
+
+  function delay(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
+  async function openArtwork() {
+    if (state.opening) return;
+    const c = t();
+    const target = nextTarget();
+    if (!target) return;
+    if (!artworkUrl(target)) {
+      els.status.textContent = fmt(c.notReady, { n: pad(target) });
+      return;
+    }
+    state.opening = true;
+    updateOpenButton();
+    els.dossier.hidden = true;
+    els.stage.classList.remove("is-opened");
+    els.status.textContent = c.opening;
+    try {
+      const url = await preload(target);
+      els.work.src = url;
+      els.work.alt = (state.works[String(target)] || {}).name || "Super Zipcy " + pad(target);
+      els.work.hidden = false;
+      els.stage.classList.add("is-opening");
+      playEffect();
+      await delay(900);
+      els.stage.classList.add("is-opened");
+      await delay(700);
+      fillDossier(target);
+      state.opened.add(target);
+      els.status.textContent = c.opened;
+    } catch (_) {
+      els.status.textContent = fmt(c.notReady, { n: pad(target) });
+      els.stage.classList.remove("is-opening", "is-opened");
+    }
+    state.opening = false;
+    updateOpenButton();
+  }
+
+  async function loadWorks() {
+    try {
+      const res = await fetch("works.json?v=20261201");
+      if (!res.ok) return;
+      state.works = await res.json();
+    } catch (_) {
+      state.works = {};
+    }
+  }
+
+  function init() {
+    els.walletLine = document.getElementById("wallet-line");
+    els.btnConnect = document.getElementById("btn-connect");
+    els.btnOpen = document.getElementById("btn-open");
+    els.status = document.getElementById("status");
+    els.stage = document.getElementById("stage");
+    els.sealed = document.getElementById("sealed");
+    els.work = document.getElementById("work");
+    els.fx = document.getElementById("fx");
+    els.dossier = document.getElementById("dossier");
+    els.dossierNum = document.getElementById("dossier-num");
+    els.dossierName = document.getElementById("dossier-name");
+    els.dossierDesc = document.getElementById("dossier-desc");
+    els.traits = document.getElementById("traits");
+
+    setLocale(detectLocale());
+    loadWorks();
+    if (els.sealed) els.sealed.play().catch(() => {});
+
+    document.querySelectorAll(".lang-switch-panel button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setLocale(btn.getAttribute("data-lang"));
+        document.querySelector(".lang-switch")?.removeAttribute("open");
+      });
+    });
+    els.btnConnect.addEventListener("click", connect);
+    els.btnOpen.addEventListener("click", openArtwork);
+
+    const eth = getEthereum();
+    if (eth && eth.on) {
+      eth.on("accountsChanged", (acc) => {
+        const next = acc && acc[0] ? acc[0] : null;
+        resetAccount(next);
+        if (state.account) connect();
+        else {
+          els.btnConnect.textContent = t().connect;
+          paintWalletLine();
+          updateOpenButton();
+        }
+      });
+      eth.on("chainChanged", () => {
+        if (state.account) connect();
+      });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

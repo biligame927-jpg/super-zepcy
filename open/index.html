@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a09" />
+    <title>Super Zipcy — Open Artwork</title>
+    <meta
+      name="description"
+      content="Open your Super Zipcy artwork on the official site. Your work is revealed by your own token number."
+    />
+    <link rel="canonical" href="https://superzipcy.fun/open/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://superzipcy.fun/open/" />
+    <meta property="og:site_name" content="Super Zipcy" />
+    <meta property="og:title" content="Super Zipcy — Open Artwork" />
+    <meta
+      property="og:description"
+      content="Open your Super Zipcy artwork on the official site."
+    />
+    <meta property="og:image" content="https://superzipcy.fun/unrevealed/poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Super Zipcy — Open Artwork" />
+    <meta name="twitter:image" content="https://superzipcy.fun/unrevealed/poster.jpg" />
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url("/unrevealed/fonts/cormorant-garamond-500.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: italic;
+        font-weight: 500;
+        font-display: block;
+        src: url("/unrevealed/fonts/cormorant-garamond-italic-500.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Source Serif 4";
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url("/unrevealed/fonts/source-serif-4-500.woff2") format("woff2");
+      }
+      :root {
+        --ink: #0c0a09;
+        --ink-soft: #120e0d;
+        --ivory: #f4eee4;
+        --ivory-soft: #e8dfd2;
+        --parchment: #9a8b7c;
+        --champagne: #e7c89a;
+        --gold: #c9a875;
+        --gold-line: rgba(231, 200, 154, 0.18);
+        --font-display: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
+        --font-numeral: "Source Serif 4", "Cormorant Garamond", Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: var(--ink);
+        color: var(--ivory);
+        font-family: system-ui, "Segoe UI", "Helvetica Neue", sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background:
+          radial-gradient(60% 50% at 50% 46%, rgba(231, 200, 154, 0.08), rgba(12, 10, 9, 0) 70%),
+          radial-gradient(120% 90% at 50% 100%, rgba(18, 14, 13, 1), var(--ink) 58%);
+      }
+    </style>
+    <link rel="stylesheet" href="open.css?v=20261201" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        <span class="brand-kicker">Zipcy</span>
+        <span class="brand-name">Super Zipcy</span>
+      </a>
+      <nav class="top-nav" aria-label="Official">
+        <a href="/">Official site</a>
+        <a href="/unrevealed/" data-i18n="navUnrevealed">Unrevealed</a>
+        <a href="/unrevealed/#reveal" data-i18n="navNumber">Reveal number</a>
+        <a href="/open/" aria-current="page" data-i18n="navOpen">Open artwork</a>
+        <details class="lang-switch">
+          <summary aria-label="Language">EN</summary>
+          <div class="lang-switch-panel" role="listbox" aria-label="Language">
+            <button type="button" data-lang="en" class="is-active">English</button>
+            <button type="button" data-lang="ko">한국어</button>
+            <button type="button" data-lang="zh-TW">繁體中文</button>
+          </div>
+        </details>
+      </nav>
+    </header>
+    <main>
+      <section id="open" aria-labelledby="open-title">
+        <p class="kicker" data-i18n="kicker">Artwork</p>
+        <h1 id="open-title" data-i18n="title">Open Artwork</h1>
+        <div class="copy">
+          <p data-i18n="lead1"></p>
+          <p data-i18n="lead2"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btn-connect" data-i18n="connect">Connect wallet</button>
+          <button type="button" class="btn btn-disabled" id="btn-open" disabled data-i18n="openBtn">Open artwork</button>
+        </div>
+        <p class="wallet-line" id="wallet-line" hidden></p>
+
+        <div class="stage" id="stage" aria-live="polite">
+          <video
+            class="sealed"
+            id="sealed"
+            muted
+            loop
+            playsinline
+            autoplay
+            poster="/unrevealed/poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="/unrevealed/unrevealed.webm" type="video/webm" />
+            <source src="/unrevealed/unrevealed.mp4" type="video/mp4" />
+          </video>
+          <img class="work" id="work" alt="" hidden />
+          <canvas id="fx" width="1080" height="1080" aria-hidden="true"></canvas>
+          <div class="flash" id="flash" aria-hidden="true"></div>
+          <p class="stage-status" id="status"></p>
+        </div>
+
+        <article class="dossier" id="dossier" hidden>
+          <p class="dossier-num" id="dossier-num"></p>
+          <h2 class="dossier-name" id="dossier-name"></h2>
+          <p class="dossier-desc" id="dossier-desc"></p>
+          <table class="traits" id="traits">
+            <caption data-i18n="traitsTitle">Attributes</caption>
+            <tbody></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+    <script src="open.js?v=20261201"></script>
+  </body>
+</html>

@@ -1,0 +1,318 @@
+{
+  "1": {
+    "name": "Super Zipcy #1",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Solid Purple Texture"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Short Blue"
+      },
+      {
+        "trait_type": "Hat",
+        "value": "Geometric Pattern + Butterfly"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Green Ruffled Choker"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Silent Intense"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Illustration"
+      }
+    ]
+  },
+  "2": {
+    "name": "Super Zipcy #2",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Warm Gold & Teal"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Silver"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Large Golden Hoop Earrings"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Colorful Geometric Pattern"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Serene"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Illustration"
+      }
+    ]
+  },
+  "3": {
+    "name": "Super Zipcy #3",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Bright Pink Abstract"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Blue + Cat Ears"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Black & Pink Cropped Outfit"
+      },
+      {
+        "trait_type": "Accessory",
+        "value": "Heart Details"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Playful Calm"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Illustration"
+      }
+    ]
+  },
+  "4": {
+    "name": "Super Zipcy #4",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Dark Purple Grid"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Neon Green"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Black Face Mask"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Black Tech Jacket"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Intense Calm"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Illustration"
+      }
+    ]
+  },
+  "5": {
+    "name": "Super Zipcy #5",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Pale Mint Green Texture"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Short Platinum with Pink Streaks"
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Oversized Round Pink Tint Sunglasses"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Large Hoop Earrings"
+      },
+      {
+        "trait_type": "Top",
+        "value": "White Collar + Black Vest"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Serene Calm"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Illustration"
+      }
+    ]
+  },
+  "6": {
+    "name": "Super Zipcy #6",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Dark Purple Texture"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Long Wavy Black"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Multiple Silver Chains + Cross Pendant"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Black Leather Studded Jacket"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Calm Intense"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Fashion Illustration"
+      }
+    ]
+  },
+  "7": {
+    "name": "Super Zipcy #7",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Pale Lime Texture"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Daisy Flower Accessories"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Small Gold Earrings"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Red Zebra + Open Flannel"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Calm"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Illustration"
+      }
+    ]
+  },
+  "8": {
+    "name": "Super Zipcy #8",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Warm Gold & Teal"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Silver-White"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Large Golden Earrings"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Patterned Modern Kimono"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Serene"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Fashion"
+      }
+    ]
+  },
+  "9": {
+    "name": "Super Zipcy #9",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Rainbow Circle"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Short Teal"
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Gold Aviator Orange Lenses"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Silver Cross Earrings"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Black Turtleneck"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Calm"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Fashion Illustration"
+      }
+    ]
+  },
+  "10": {
+    "name": "Super Zipcy #10",
+    "description": "Hand-drawn fashion illustration inspired by Zipcy SuperNormal style. Detailed 2D painting aesthetic with calm intense expression and meticulous accessories.",
+    "attributes": [
+      {
+        "trait_type": "Background",
+        "value": "Soft Purple Texture"
+      },
+      {
+        "trait_type": "Hair",
+        "value": "Long Dark with Silver Streaks"
+      },
+      {
+        "trait_type": "Hat",
+        "value": "Spiked Black Cap"
+      },
+      {
+        "trait_type": "Eyewear",
+        "value": "Light Blue Angular Sunglasses"
+      },
+      {
+        "trait_type": "Jewelry",
+        "value": "Cross Earrings + Spiked Choker"
+      },
+      {
+        "trait_type": "Top",
+        "value": "Blue Jacket with Straps"
+      },
+      {
+        "trait_type": "Expression",
+        "value": "Calm Intense Gaze"
+      },
+      {
+        "trait_type": "Style",
+        "value": "Hand-drawn Illustration"
+      }
+    ]
+  }
+}
