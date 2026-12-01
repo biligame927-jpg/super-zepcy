@@ -50,6 +50,16 @@
       connectFailed: "The wallet could not be connected.",
       traitsTitle: "Attributes",
       pageTitle: "Super Zipcy — Open Artwork",
+      feesKicker: "Official fees",
+      feesTitle: "Official fees",
+      feeP1: "0.6 ETH is the public mint price, paid to receive the Super Zipcy artwork itself. This amount is not refundable.",
+      feeP2: "0.1 ETH is the number-reveal fee, used to verify holder eligibility and reveal the token number. This is not a second mint and not an additional purchase. It will be returned to the same wallet on December 25.",
+      feeP3: "0.275 ETH is the official artwork-reveal fee, used to complete the official reveal of the artwork matching your token number. This is not a second mint and not a purchase of the work. It will be returned to the same wallet on December 25, when trading opens. This is the final official fee; no further fees will be charged thereafter.",
+      cardKicker: "Utility card",
+      cardTitle: "Utility card",
+      cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. Wallets that complete the official artwork reveal will receive the utility card by airdrop on December 24 (the day before trading opens). The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
+      noticeKicker: "Official notice",
+      noticeP: "A global livestream will be held on December 26. The team will allocate 2000 ETH for a buyback, to provide greater support for the project's ongoing development.",
     },
     ko: {
       htmlLang: "ko",
@@ -84,6 +94,16 @@
       connectFailed: "지갑을 연결할 수 없습니다.",
       traitsTitle: "속성",
       pageTitle: "Super Zipcy — 작품 공개",
+      feesKicker: "공식 수수료",
+      feesTitle: "공식 수수료",
+      feeP1: "0.6 ETH는 Super Zipcy 작품 자체를 받기 위한 공개 민팅 가격이며, 이 금액은 반환되지 않습니다.",
+      feeP2: "0.1 ETH는 보유 자격을 확인하고 토큰 번호를 공개하기 위한 번호 공개 수수료입니다. 재민팅이 아니며 추가 구매도 아닙니다. 이 금액은 12월 25일 원래 지갑으로 반환됩니다.",
+      feeP3: "0.275 ETH는 토큰 번호에 해당하는 작품의 공식 공개를 완료하기 위한 공식 작품 공개 수수료입니다. 재민팅이 아니며 작품을 구매하는 금액도 아닙니다. 이 금액은 거래 개시일인 12월 25일에 원래 지갑으로 반환됩니다. 이는 마지막 공식 수수료이며, 이후 추가 수수료는 받지 않습니다.",
+      cardKicker: "유틸리티 카드",
+      cardTitle: "유틸리티 카드",
+      cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 공식 작품 공개를 완료한 지갑에는 12월 24일(거래 개시 전날) 유틸리티 카드가 에어드롭됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
+      noticeKicker: "공식 안내",
+      noticeP: "프로젝트는 12월 26일 글로벌 라이브 방송을 진행합니다. 팀은 프로젝트의 지속적인 건설을 더욱 지원하기 위해 2000 ETH를 매수(바이백)에 투입합니다.",
     },
     "zh-TW": {
       htmlLang: "zh-Hant",
@@ -118,6 +138,16 @@
       connectFailed: "錢包無法連接。",
       traitsTitle: "屬性",
       pageTitle: "Super Zipcy — 開圖",
+      feesKicker: "費用說明",
+      feesTitle: "官方費用",
+      feeP1: "0.6 ETH 為公開鑄造價格，用於獲得 Super Zipcy 作品本身，此金額不予退還。",
+      feeP2: "0.1 ETH 為揭曉編號費用，用於確認持有資格並揭曉作品編號。此費用不是再次鑄造，也不是額外購買，將於 12 月 25 日退回至同一錢包。",
+      feeP3: "0.275 ETH 為官方開圖費用，用於完成對應編號作品的官方開圖。此費用不是再次鑄造，也不是購買作品，將於 12 月 25 日開交易當日退回至同一錢包。此為最後一項官方費用，此後不再另行收取。",
+      cardKicker: "權益卡說明",
+      cardTitle: "權益卡",
+      cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。完成官方開圖的錢包，將於 12 月 24 日（開交易前一日）獲空投權益卡，作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
+      noticeKicker: "官方公告",
+      noticeP: "官方將於 12 月 26 日舉行全球直播。團隊將投入 2000 ETH 用於回購，為項目後續建設提供更大支持。",
     },
   };
 
@@ -141,6 +171,33 @@
   }
   function fmt(s, map) {
     return s.replace(/\{(\w+)\}/g, (_, k) => (map[k] != null ? map[k] : ""));
+  }
+  function decorate(text) {
+    return text
+      .replace(/0\.275 ETH/g, '<span class="num">0.275 ETH</span>')
+      .replace(/0\.1 ETH/g, '<span class="num">0.1 ETH</span>')
+      .replace(/0\.6 ETH/g, '<span class="num">0.6 ETH</span>')
+      .replace(/2000 ETH/g, '<span class="num">2000 ETH</span>')
+      .replace(/8888/g, '<span class="num">8888</span>')
+      .replace(/16:00 UTC/g, '<span class="num">16:00 UTC</span>')
+      .replace(/December 26/g, '<span class="num">December 26</span>')
+      .replace(/December 25/g, '<span class="num">December 25</span>')
+      .replace(/December 24/g, '<span class="num">December 24</span>')
+      .replace(/12월 26일/g, '<span class="num">12월 26일</span>')
+      .replace(/12월 25일/g, '<span class="num">12월 25일</span>')
+      .replace(/12월 24일/g, '<span class="num">12월 24일</span>')
+      .replace(/12 月 26 日/g, '<span class="num">12 月 26 日</span>')
+      .replace(/12 月 25 日/g, '<span class="num">12 月 25 日</span>')
+      .replace(/12 月 24 日/g, '<span class="num">12 月 24 日</span>');
+  }
+  function paintOfficialNotes() {
+    const c = t();
+    document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+      const key = node.getAttribute("data-i18n-html");
+      if (!c[key]) return;
+      const html = decorate(c[key]);
+      if (node.innerHTML !== html) node.innerHTML = html;
+    });
   }
   function pad(n) {
     return "#" + String(n).padStart(4, "0");
@@ -179,6 +236,7 @@
       const key = node.getAttribute("data-i18n");
       if (c[key]) node.textContent = c[key];
     });
+    paintOfficialNotes();
     const sum = document.querySelector(".lang-switch summary");
     if (sum) sum.textContent = c.short;
     document.querySelectorAll(".lang-switch-panel button").forEach((btn) => {
