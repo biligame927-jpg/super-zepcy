@@ -874,42 +874,6 @@
     burstRaf = requestAnimationFrame(tick);
   }
 
-
-  const ART_MAX = 10;
-
-  function artworkUrl(n) {
-    const id = Number(n);
-    if (!Number.isInteger(id) || id < 1 || id > ART_MAX) return null;
-    return "art/" + id + ".jpg";
-  }
-
-  function hideArtwork() {
-    if (!els.art) return;
-    els.art.hidden = true;
-    if (els.artImg) {
-      els.artImg.removeAttribute("src");
-      els.artImg.alt = "";
-    }
-  }
-
-  function preloadArtwork(n) {
-    const url = artworkUrl(n);
-    if (!url) return;
-    const im = new Image();
-    im.src = url;
-  }
-
-  function showArtwork(n) {
-    const url = artworkUrl(n);
-    if (!url || !els.art || !els.artImg) {
-      hideArtwork();
-      return;
-    }
-    els.artImg.src = url;
-    els.artImg.alt = "Super Zipcy #" + pad(n);
-    els.art.hidden = false;
-  }
-
   async function runCeremony({ paid }) {
     if (state.running) return;
     const c = t();
@@ -919,8 +883,6 @@
     const landTarget = nextOfficialTarget();
     state.running = true;
     updatePayButton();
-    hideArtwork();
-    if (landTarget) preloadArtwork(landTarget);
     els.result.hidden = true;
     els.result.classList.remove("is-note");
     els.refund.hidden = true;
@@ -949,7 +911,6 @@
         els.status.textContent = "";
         els.result.hidden = false;
         els.result.classList.remove("is-note");
-        showArtwork(landTarget);
         els.result.innerHTML = c.yourNumber.replace(
           "{n}",
           '<span class="num">' + pad(landTarget) + "</span>",
@@ -967,7 +928,6 @@
         els.counter.textContent = "#————";
         els.counter.classList.remove("is-ticking");
         els.status.textContent = "";
-        hideArtwork();
         els.result.hidden = true;
         els.refund.hidden = true;
       }
@@ -976,7 +936,6 @@
       els.counter.textContent = "#————";
       els.counter.classList.remove("is-ticking");
       els.status.textContent = confirmed ? c.paidStatus : "";
-      hideArtwork();
       els.result.hidden = false;
       els.result.classList.add("is-note");
       els.result.textContent = state.lookupError ? c.unreadId : c.noToken;
@@ -1009,8 +968,6 @@
     els.counter = document.getElementById("counter");
     els.result = document.getElementById("result");
     els.refund = document.getElementById("refund");
-    els.art = document.getElementById("reveal-art");
-    els.artImg = document.getElementById("reveal-art-img");
     els.field = document.getElementById("field");
     els.burst = document.getElementById("burst");
     if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {

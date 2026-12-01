@@ -327,22 +327,3 @@ body.is-export .top-nav {
   }
   #reveal .ceremony-stage { aspect-ratio: 1 / 1; }
 }
-
-#reveal .reveal-art {
-  margin: 1.4rem auto 0;
-  width: min(100%, 32rem);
-  border: 1px solid var(--gold-line);
-  background: rgba(12, 10, 9, 0.4);
-  overflow: hidden;
-}
-
-#reveal .reveal-art[hidden] {
-  display: none;
-}
-
-#reveal .reveal-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  vertical-align: middle;
-}
