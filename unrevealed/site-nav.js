@@ -9,7 +9,7 @@
       open: "Open artwork",
       openKicker: "Artwork reveal",
       openTitle: "Open your artwork",
-      openP1: "The official artwork reveal is today at 15:30 UTC (11:30 p.m. Beijing time). Connect the wallet that holds your Super Zipcy. Your artwork opens according to your own token number.",
+      openP1: "The official artwork reveal is today at 16:00 UTC. Connect the wallet that holds your Super Zipcy. Your artwork opens according to your own token number.",
       openCta: "Open artwork",
       kicker: "Reveal number",
       title: "Reveal & Verification",
@@ -24,7 +24,7 @@
       open: "작품 공개",
       openKicker: "공식 작품 공개",
       openTitle: "작품 열기",
-      openP1: "공식 작품 공개는 오늘 15:30 UTC(베이징 시간 오후 11:30)입니다. Super Zipcy를 보유한 지갑을 연결하세요. 작품은 당신의 토큰 번호에 따라 열립니다.",
+      openP1: "공식 작품 공개는 오늘 16:00 UTC입니다. Super Zipcy를 보유한 지갑을 연결하세요. 작품은 당신의 토큰 번호에 따라 열립니다.",
       openCta: "작품 공개",
       kicker: "번호 공개",
       title: "리빌 및 자격 확인",
@@ -39,7 +39,7 @@
       open: "開圖",
       openKicker: "官方開圖",
       openTitle: "開啟你的作品",
-      openP1: "官方開圖將於今日 15:30 UTC（北京時間晚上 11:30）揭曉。請連接持有 Super Zipcy 的錢包，作品將依你自己的編號開啟。",
+      openP1: "官方開圖將於今日 16:00 UTC 揭曉。請連接持有 Super Zipcy 的錢包，作品將依你自己的編號開啟。",
       openCta: "前往開圖",
       kicker: "揭曉編號",
       title: "開編號與資格驗證",
@@ -142,10 +142,7 @@
       .replace(/0\.1 ETH/g, '<span class="num">0.1 ETH</span>')
       .replace(/0\.6 ETH/g, '<span class="num">0.6 ETH</span>')
       .replace(/8888/g, '<span class="num">8888</span>')
-      .replace(/15:30 UTC/g, '<span class="num">15:30 UTC</span>')
-      .replace(/11:30 p\.m\. Beijing time/g, '<span class="num">11:30 p.m. Beijing time</span>')
-      .replace(/오후 11:30/g, '<span class="num">오후 11:30</span>')
-      .replace(/晚上 11:30/g, '<span class="num">晚上 11:30</span>')
+      .replace(/16:00 UTC/g, '<span class="num">16:00 UTC</span>')
       .replace(/December 25/g, '<span class="num">December 25</span>')
       .replace(/12월 25일/g, '<span class="num">12월 25일</span>')
       .replace(/12 月 25 日/g, '<span class="num">12 月 25 日</span>');

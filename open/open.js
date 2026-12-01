@@ -5,7 +5,7 @@
   const CHAIN_ID_HEX = "0x1";
   const MAX = 8888;
   const ART_MAX = 10;
-  const REVEAL_AT = new Date("2026-12-01T15:30:00Z").getTime();
+  const REVEAL_AT = new Date("2026-12-01T16:00:00Z").getTime();
   const TRANSFER_TOPIC =
     "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
   const RPCS = [
@@ -27,10 +27,10 @@
       navOpen: "Open artwork",
       lead1: "Connect the wallet that holds your Super Zipcy. The artwork that opens is the one that matches your own token number — for example, #1 opens work #1.",
       lead2: "This page opens the artwork itself. The number ceremony is on a separate page.",
-      waitLead1: "The official artwork reveal is today at 15:30 UTC (11:30 p.m. Beijing time).",
+      waitLead1: "The official artwork reveal is today at 16:00 UTC.",
       waitLead2: "When the countdown ends, connect the wallet that holds your Super Zipcy. Your artwork opens according to your own token number.",
       countLabel: "Reveals today",
-      countNote: "Opens at 15:30 UTC (23:30 Beijing time) on 1 December 2026.",
+      countNote: "Opens at 16:00 UTC on 1 December 2026.",
       hours: "Hours",
       minutes: "Minutes",
       seconds: "Seconds",
@@ -61,10 +61,10 @@
       navOpen: "작품 공개",
       lead1: "Super Zipcy를 보유한 지갑을 연결하세요. 공개되는 작품은 당신의 토큰 번호와 같습니다. 예를 들어 #1은 1번 작품을 엽니다.",
       lead2: "이 페이지는 작품 자체를 공개합니다. 번호 공개 의식은 별도의 페이지에 있습니다.",
-      waitLead1: "공식 작품 공개는 오늘 15:30 UTC(베이징 시간 오후 11:30)입니다.",
+      waitLead1: "공식 작품 공개는 오늘 16:00 UTC입니다.",
       waitLead2: "카운트다운이 끝나면 Super Zipcy를 보유한 지갑을 연결하세요. 작품은 당신의 토큰 번호에 따라 열립니다.",
       countLabel: "오늘 공개",
-      countNote: "2026년 12월 1일 15:30 UTC(베이징 시간 23:30)에 공개됩니다.",
+      countNote: "2026년 12월 1일 16:00 UTC에 공개됩니다.",
       hours: "시간",
       minutes: "분",
       seconds: "초",
@@ -95,10 +95,10 @@
       navOpen: "開圖",
       lead1: "請連接持有 Super Zipcy 的錢包。開啟的作品對應你自己的編號，例如 1 號就開啟 1 號作品。",
       lead2: "此頁用於開啟作品本身。揭曉編號的儀式在另一頁。",
-      waitLead1: "官方開圖將於今日 15:30 UTC（北京時間晚上 11:30）揭曉。",
+      waitLead1: "官方開圖將於今日 16:00 UTC 揭曉。",
       waitLead2: "倒計時結束後，請連接持有 Super Zipcy 的錢包。作品將依你自己的編號開啟。",
       countLabel: "今日揭曉",
-      countNote: "2026年12月1日 15:30 UTC（北京時間晚上 11:30）開放開圖。",
+      countNote: "2026年12月1日 16:00 UTC 開放開圖。",
       hours: "時",
       minutes: "分",
       seconds: "秒",
