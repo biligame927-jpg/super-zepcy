@@ -194,6 +194,7 @@
     paid: false,
     paidTx: null,
     paying: null,
+    connectAttempted: false,
     works: {},
     live: false,
   };
@@ -344,6 +345,10 @@
     const c = t();
     const line = els.walletLine;
     if (!line) return;
+    if (!isRevealOpen() && !state.account && !state.checking && !state.connectAttempted) {
+      line.hidden = true;
+      return;
+    }
     line.hidden = false;
     if (state.checking) {
       line.textContent = c.checking;
@@ -380,7 +385,7 @@
     return !!state.paid;
   }
   function canOpenArtwork() {
-    return !!(state.live && isHolder() && hasRevealedNumber() && hasPaidOpenFee() && nextTarget());
+    return !!(isRevealOpen() && state.live && isHolder() && hasRevealedNumber() && hasPaidOpenFee() && nextTarget());
   }
 
   function updatePayButton() {
@@ -392,6 +397,7 @@
     if (state.paying === "wallet") label = c.payPendingWallet;
     else if (state.paying === "confirming") label = c.payConfirming;
     else if (
+      isRevealOpen() &&
       state.live &&
       isHolder() &&
       hasRevealedNumber() &&
@@ -719,8 +725,8 @@
   }
 
   async function connect() {
-    if (!isRevealOpen()) return;
     const c = t();
+    state.connectAttempted = true;
     const eth = getEthereum();
     if (!eth) {
       els.walletLine.hidden = false;
@@ -861,6 +867,7 @@
     state.paid = false;
     state.paidTx = null;
     state.paying = null;
+    state.connectAttempted = !!account;
     hideWork();
   }
 

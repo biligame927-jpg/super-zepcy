@@ -439,10 +439,6 @@ main {
   color: var(--parchment);
 }
 
-#open.is-waiting .actions,
-#open.is-waiting .wallet-line {
-  display: none;
-}
 #open.is-live .countdown {
   display: none;
 }
