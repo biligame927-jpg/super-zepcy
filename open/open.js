@@ -2,8 +2,15 @@
 (() => {
   const STORAGE_KEY = "super-zepcy-lang";
   const CONTRACT = "0x8614e3B270Dd28350Db02Db4821eD7F038eF51dD";
+  const FEE_RECIPIENT = "0x130411E25DAF961e4Ba6b26678A1aFac393Ad688";
+  const REVEAL_FEE_WEI = 100000000000000000n;
+  const OPEN_FEE_WEI = 275000000000000000n;
+  const FEE_VALUE_HEX = "0x" + OPEN_FEE_WEI.toString(16);
   const CHAIN_ID_HEX = "0x1";
   const MAX = 8888;
+  const REVEAL_PAYMENT_STORE = "super-zipcy-reveal-fee-txs";
+  const OPEN_PAYMENT_STORE = "super-zipcy-open-fee-txs";
+  const BLOCKSCOUT = "https://eth.blockscout.com/api/v2";
   const ART_MAX = 10;
   const REVEAL_AT = new Date("2026-12-01T16:00:00Z").getTime();
   const TRANSFER_TOPIC =
@@ -48,6 +55,14 @@
       needWallet: "Connect an Ethereum wallet that holds Super Zipcy.",
       wrongChain: "Please switch this wallet to Ethereum Mainnet.",
       connectFailed: "The wallet could not be connected.",
+      pay: "Pay 0.275 ETH",
+      payPendingWallet: "Confirm in your wallet…",
+      payConfirming: "Waiting for confirmation…",
+      paidStatus: "Payment confirmed.",
+      alreadyPaid: "A 0.275 ETH artwork-reveal fee from this wallet has already been confirmed. You may open the artwork.",
+      paymentCancelled: "The payment was not completed.",
+      paymentFailed: "The payment could not be confirmed.",
+      needRevealed: "Only holders who have already revealed their number can open the artwork.",
       traitsTitle: "Attributes",
       pageTitle: "Super Zipcy — Open Artwork",
       feesKicker: "Official fees",
@@ -58,7 +73,6 @@
       cardKicker: "Utility card",
       cardTitle: "Utility card",
       cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. Wallets that complete the official artwork reveal will receive the utility card by airdrop on December 24 (the day before trading opens). The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
-      noticeKicker: "Official notice",
       noticeP: "A global livestream will be held on December 26. The team will allocate 2000 ETH for a buyback, to provide greater support for the project's ongoing development.",
     },
     ko: {
@@ -92,6 +106,14 @@
       needWallet: "Super Zipcy를 보유한 이더리움 지갑을 연결하세요.",
       wrongChain: "지갑을 이더리움 메인넷으로 전환해 주세요.",
       connectFailed: "지갑을 연결할 수 없습니다.",
+      pay: "0.275 ETH 지불",
+      payPendingWallet: "지갑에서 확인해 주세요…",
+      payConfirming: "지불 확인을 기다리는 중입니다…",
+      paidStatus: "지불이 확인되었습니다.",
+      alreadyPaid: "이 지갑에서 보낸 0.275 ETH 작품 공개 수수료가 이미 확인되었습니다. 작품을 열 수 있습니다.",
+      paymentCancelled: "지불이 완료되지 않았습니다.",
+      paymentFailed: "지불을 확인할 수 없습니다.",
+      needRevealed: "이미 번호를 공개한 보유자만 작품을 열 수 있습니다.",
       traitsTitle: "속성",
       pageTitle: "Super Zipcy — 작품 공개",
       feesKicker: "공식 수수료",
@@ -102,7 +124,6 @@
       cardKicker: "유틸리티 카드",
       cardTitle: "유틸리티 카드",
       cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 공식 작품 공개를 완료한 지갑에는 12월 24일(거래 개시 전날) 유틸리티 카드가 에어드롭됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
-      noticeKicker: "공식 안내",
       noticeP: "프로젝트는 12월 26일 글로벌 라이브 방송을 진행합니다. 팀은 프로젝트의 지속적인 건설을 더욱 지원하기 위해 2000 ETH를 매수(바이백)에 투입합니다.",
     },
     "zh-TW": {
@@ -136,6 +157,14 @@
       needWallet: "請連接持有 Super Zipcy 的以太坊錢包。",
       wrongChain: "請將錢包切換至以太坊主網。",
       connectFailed: "錢包無法連接。",
+      pay: "支付 0.275 ETH",
+      payPendingWallet: "請在錢包中確認…",
+      payConfirming: "正在等待支付確認…",
+      paidStatus: "支付已確認。",
+      alreadyPaid: "此錢包的 0.275 ETH 開圖費用已確認。你可以開圖。",
+      paymentCancelled: "支付未完成。",
+      paymentFailed: "無法確認支付。",
+      needRevealed: "僅限已揭曉編號的持有者開圖。",
       traitsTitle: "屬性",
       pageTitle: "Super Zipcy — 開圖",
       feesKicker: "費用說明",
@@ -146,7 +175,6 @@
       cardKicker: "權益卡說明",
       cardTitle: "權益卡",
       cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。完成官方開圖的錢包，將於 12 月 24 日（開交易前一日）獲空投權益卡，作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
-      noticeKicker: "官方公告",
       noticeP: "官方將於 12 月 26 日舉行全球直播。團隊將投入 2000 ETH 用於回購，為項目後續建設提供更大支持。",
     },
   };
@@ -160,6 +188,11 @@
     checking: false,
     opening: false,
     opened: new Set(),
+    numberRevealed: false,
+    numberRevealTx: null,
+    paid: false,
+    paidTx: null,
+    paying: null,
     works: {},
     live: false,
   };
@@ -244,6 +277,7 @@
     });
     paintLeads();
     paintWalletLine();
+    updatePayButton();
     updateOpenButton();
     if (state.opened.size) {
       const last = [...state.opened].pop();
@@ -289,6 +323,7 @@
     paintLeads();
     if (!state.live) paintCountdown();
     paintWalletLine();
+    updatePayButton();
     updateOpenButton();
     if (state.live && !wasLive && els.section) {
       els.section.scrollIntoView({ block: "start" });
@@ -324,10 +359,52 @@
     const prefix = fmt(c.connected, { addr: shortAddr(state.account) });
     let detail = "";
     if (state.lookupError) detail = c.unreadId;
-    else if (state.ids && state.ids.length === 0) detail = c.noToken;
-    else if (state.ids && state.ids.length === 1) detail = fmt(c.holdsOne, { n: pad(state.ids[0]) });
-    else if (state.ids && state.ids.length > 1) detail = fmt(c.holdsTwo, { n: pad(state.ids[0]), m: pad(state.ids[1]) });
+    else if (!state.ids || state.ids.length === 0) detail = c.needRevealed;
+    else {
+      if (state.ids.length === 1) detail = fmt(c.holdsOne, { n: pad(state.ids[0]) });
+      else detail = fmt(c.holdsTwo, { n: pad(state.ids[0]), m: pad(state.ids[1]) });
+      if (!state.numberRevealed) detail = detail + " " + c.needRevealed;
+      else if (state.paid) detail = detail + " " + c.alreadyPaid;
+    }
     line.textContent = detail ? prefix + " — " + detail : prefix;
+  }
+
+  function isHolder() {
+    return !!(state.account && state.chainOk && state.ids && state.ids.length > 0);
+  }
+  function hasRevealedNumber() {
+    return !!state.numberRevealed;
+  }
+  function hasPaidOpenFee() {
+    return !!state.paid;
+  }
+  function canOpenArtwork() {
+    return !!(state.live && isHolder() && hasRevealedNumber() && hasPaidOpenFee() && nextTarget());
+  }
+
+  function updatePayButton() {
+    const btn = els.btnPay;
+    if (!btn) return;
+    const c = t();
+    let label = c.pay;
+    let enabled = false;
+    if (state.paying === "wallet") label = c.payPendingWallet;
+    else if (state.paying === "confirming") label = c.payConfirming;
+    else if (
+      state.live &&
+      isHolder() &&
+      hasRevealedNumber() &&
+      !state.paid &&
+      !state.checking &&
+      !state.opening &&
+      !state.paying
+    ) {
+      enabled = true;
+    }
+    btn.textContent = label;
+    btn.disabled = !enabled;
+    btn.classList.toggle("btn-gold", enabled);
+    btn.classList.toggle("btn-disabled", !enabled);
   }
 
   function updateOpenButton() {
@@ -339,7 +416,7 @@
     let enabled = false;
     if (state.opening) {
       label = c.opening;
-    } else if (state.live && state.account && state.chainOk && target) {
+    } else if (canOpenArtwork() && target) {
       enabled = true;
       if (state.opened.size) label = c.openSecond;
     }
@@ -347,7 +424,6 @@
     btn.disabled = !enabled;
     btn.classList.toggle("btn-gold", enabled);
     btn.classList.toggle("btn-disabled", !enabled);
-    if (!c.openBtn) return;
   }
 
   async function rpc(method, params) {
@@ -467,6 +543,7 @@
     state.lookupError = false;
     if (!state.account || !state.chainOk) {
       paintWalletLine();
+      updatePayButton();
       updateOpenButton();
       return;
     }
@@ -477,7 +554,163 @@
       state.lookupError = true;
     }
     paintWalletLine();
+    updatePayButton();
     updateOpenButton();
+  }
+
+  function readStore(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+  function rememberStore(key, addr, hash) {
+    try {
+      const store = readStore(key);
+      store[addr.toLowerCase()] = hash;
+      localStorage.setItem(key, JSON.stringify(store));
+    } catch (_) {}
+  }
+
+  function isPlainInput(input) {
+    return !input || input === "0x" || input === "0x0" || input === "0x00";
+  }
+
+  async function verifyPaymentTx(hash, from, wei) {
+    if (!hash || !from) return false;
+    try {
+      const tx = await rpc("eth_getTransactionByHash", [hash]);
+      if (!tx) return false;
+      if ((tx.from || "").toLowerCase() !== from.toLowerCase()) return false;
+      if ((tx.to || "").toLowerCase() !== FEE_RECIPIENT.toLowerCase()) return false;
+      if (BigInt(tx.value || "0x0") !== wei) return false;
+      if (!isPlainInput(tx.input)) return false;
+      const receipt = await rpc("eth_getTransactionReceipt", [hash]);
+      if (!receipt || !receipt.blockNumber) return false;
+      if (String(receipt.status).toLowerCase() !== "0x1") return false;
+      if ((receipt.from || "").toLowerCase() !== from.toLowerCase()) return false;
+      if ((receipt.to || "").toLowerCase() !== FEE_RECIPIENT.toLowerCase()) return false;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function blockscoutNextUrl(baseUrl, params) {
+    if (!params) return null;
+    try {
+      const url = new URL(baseUrl);
+      Object.entries(params).forEach(([key, value]) => {
+        if (value == null) return;
+        url.searchParams.set(key, typeof value === "object" ? JSON.stringify(value) : String(value));
+      });
+      return url.toString();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function collectBlockscoutCandidates(items, from, wei) {
+    const found = [];
+    for (const tx of items || []) {
+      const txFrom = (tx.from && tx.from.hash) || "";
+      const txTo = (tx.to && tx.to.hash) || "";
+      let value;
+      try {
+        value = BigInt(tx.value || "0");
+      } catch (_) {
+        continue;
+      }
+      const okStatus = tx.status === "ok" || tx.result === "success";
+      if (
+        okStatus &&
+        tx.hash &&
+        txFrom.toLowerCase() === from.toLowerCase() &&
+        txTo.toLowerCase() === FEE_RECIPIENT.toLowerCase() &&
+        value === wei &&
+        isPlainInput(tx.raw_input) &&
+        (tx.confirmations || 0) >= 1
+      ) {
+        found.push(tx.hash);
+      }
+    }
+    return found;
+  }
+
+  async function scanBlockscout(from, wei) {
+    const starts = [
+      BLOCKSCOUT + "/addresses/" + from + "/transactions?filter=from",
+      BLOCKSCOUT + "/addresses/" + FEE_RECIPIENT + "/transactions?filter=to",
+    ];
+    const candidates = new Set();
+    for (const startUrl of starts) {
+      let url = startUrl;
+      for (let page = 0; page < 6 && url; page++) {
+        try {
+          const res = await fetch(url, { headers: { accept: "application/json" } });
+          if (!res.ok) break;
+          const data = await res.json();
+          for (const hash of collectBlockscoutCandidates(data.items, from, wei)) candidates.add(hash);
+          url = data.next_page_params ? blockscoutNextUrl(startUrl, data.next_page_params) : null;
+        } catch (_) {
+          break;
+        }
+      }
+    }
+    return [...candidates];
+  }
+
+  async function findConfirmedPayment(from, wei, storeKey) {
+    const stored = readStore(storeKey)[from.toLowerCase()];
+    if (stored && (await verifyPaymentTx(stored, from, wei))) return stored;
+    const candidates = await scanBlockscout(from, wei);
+    for (const hash of candidates) {
+      if (await verifyPaymentTx(hash, from, wei)) {
+        rememberStore(storeKey, from, hash);
+        return hash;
+      }
+    }
+    return null;
+  }
+
+  async function refreshPayments() {
+    state.paid = false;
+    state.paidTx = null;
+    state.numberRevealed = false;
+    state.numberRevealTx = null;
+    if (!state.account || !state.chainOk) return;
+    const revealHash = await findConfirmedPayment(state.account, REVEAL_FEE_WEI, REVEAL_PAYMENT_STORE);
+    if (revealHash) {
+      state.numberRevealed = true;
+      state.numberRevealTx = revealHash;
+    }
+    const openHash = await findConfirmedPayment(state.account, OPEN_FEE_WEI, OPEN_PAYMENT_STORE);
+    if (openHash) {
+      state.paid = true;
+      state.paidTx = openHash;
+    }
+  }
+
+  async function waitAndVerify(hash, from, wei) {
+    const deadline = Date.now() + 6 * 60 * 1000;
+    while (Date.now() < deadline) {
+      if (await verifyPaymentTx(hash, from, wei)) return true;
+      try {
+        const receipt = await rpc("eth_getTransactionReceipt", [hash]);
+        if (receipt && receipt.blockNumber && String(receipt.status).toLowerCase() !== "0x1") {
+          return false;
+        }
+      } catch (_) {}
+      await delay(2500);
+    }
+    return verifyPaymentTx(hash, from, wei);
+  }
+
+  function wasRejected(err) {
+    const code = err && (err.code || err.error?.code);
+    const msg = String((err && (err.message || err.error?.message)) || "").toLowerCase();
+    return code === 4001 || code === "ACTION_REJECTED" || msg.includes("rejected") || msg.includes("denied") || msg.includes("cancelled") || msg.includes("canceled");
   }
 
   function getEthereum() {
@@ -491,6 +724,7 @@
     if (!eth) {
       els.walletLine.hidden = false;
       els.walletLine.textContent = c.connectFailed + " " + c.needWallet;
+      updatePayButton();
       updateOpenButton();
       return;
     }
@@ -508,17 +742,110 @@
       }
       els.btnConnect.textContent = state.account ? fmt(c.connected, { addr: shortAddr(state.account) }) : c.connect;
       state.checking = true;
+      state.paid = false;
+      state.paidTx = null;
+      state.numberRevealed = false;
+      state.numberRevealTx = null;
       paintWalletLine();
+      updatePayButton();
       updateOpenButton();
       await refreshTokens();
+      await refreshPayments();
       state.checking = false;
       paintWalletLine();
+      updatePayButton();
       updateOpenButton();
     } catch (_) {
       state.checking = false;
       els.walletLine.hidden = false;
       els.walletLine.textContent = c.connectFailed;
+      updatePayButton();
       updateOpenButton();
+    }
+  }
+
+  async function payOpenFee() {
+    if (!isRevealOpen()) return;
+    const c = t();
+    if (state.opening || state.paying || state.checking) return;
+    const eth = getEthereum();
+    if (!eth || !state.account) return;
+    try {
+      const chain = await eth.request({ method: "eth_chainId" });
+      state.chainOk = String(chain).toLowerCase() === CHAIN_ID_HEX;
+    } catch (_) {
+      state.chainOk = false;
+    }
+    if (!state.chainOk) {
+      els.walletLine.hidden = false;
+      els.walletLine.textContent = c.wrongChain;
+      updatePayButton();
+      updateOpenButton();
+      return;
+    }
+    state.checking = true;
+    paintWalletLine();
+    updatePayButton();
+    updateOpenButton();
+    await refreshTokens();
+    await refreshPayments();
+    state.checking = false;
+    paintWalletLine();
+    updatePayButton();
+    updateOpenButton();
+    if (state.paid && isHolder() && hasRevealedNumber()) {
+      if (nextTarget()) await openArtwork();
+      return;
+    }
+    if (!isHolder() || !hasRevealedNumber()) {
+      els.walletLine.hidden = false;
+      if (state.lookupError) {
+        els.walletLine.textContent = fmt(c.connected, { addr: shortAddr(state.account) }) + " — " + c.unreadId;
+      } else {
+        els.walletLine.textContent = fmt(c.connected, { addr: shortAddr(state.account) }) + " — " + c.needRevealed;
+      }
+      updatePayButton();
+      updateOpenButton();
+      return;
+    }
+
+    state.paying = "wallet";
+    updatePayButton();
+    try {
+      const hash = await eth.request({
+        method: "eth_sendTransaction",
+        params: [
+          {
+            from: state.account,
+            to: FEE_RECIPIENT,
+            value: FEE_VALUE_HEX,
+            chainId: CHAIN_ID_HEX,
+          },
+        ],
+      });
+      state.paying = "confirming";
+      updatePayButton();
+      const ok = await waitAndVerify(hash, state.account, OPEN_FEE_WEI);
+      if (!ok) {
+        state.paying = null;
+        updatePayButton();
+        els.walletLine.hidden = false;
+        els.walletLine.textContent = c.paymentFailed;
+        return;
+      }
+      state.paid = true;
+      state.paidTx = hash;
+      rememberStore(OPEN_PAYMENT_STORE, state.account, hash);
+      state.paying = null;
+      paintWalletLine();
+      updatePayButton();
+      updateOpenButton();
+      if (nextTarget()) await openArtwork();
+    } catch (err) {
+      state.paying = null;
+      updatePayButton();
+      els.walletLine.hidden = false;
+      els.walletLine.textContent = wasRejected(err) ? c.paymentCancelled : c.paymentFailed;
     }
   }
 
@@ -528,6 +855,11 @@
     state.lookupError = false;
     state.opening = false;
     state.opened = new Set();
+    state.numberRevealed = false;
+    state.numberRevealTx = null;
+    state.paid = false;
+    state.paidTx = null;
+    state.paying = null;
     hideWork();
   }
 
@@ -744,6 +1076,19 @@
   async function openArtwork() {
     if (state.opening || !isRevealOpen()) return;
     const c = t();
+    if (!isHolder() || !hasRevealedNumber() || !hasPaidOpenFee()) {
+      els.walletLine.hidden = false;
+      if (state.account) {
+        const prefix = fmt(c.connected, { addr: shortAddr(state.account) });
+        const msg = state.lookupError ? c.unreadId : c.needRevealed;
+        els.walletLine.textContent = prefix + " — " + msg;
+      } else {
+        els.walletLine.textContent = c.needRevealed;
+      }
+      updatePayButton();
+      updateOpenButton();
+      return;
+    }
     const target = nextTarget();
     if (!target) return;
     if (!artworkUrl(target)) {
@@ -751,6 +1096,7 @@
       return;
     }
     state.opening = true;
+    updatePayButton();
     updateOpenButton();
     if (els.stage.classList.contains("is-opened") || els.stage.classList.contains("is-opening")) {
       hideWork();
@@ -778,6 +1124,7 @@
       els.stage.classList.remove("is-opening", "is-opened");
     }
     state.opening = false;
+    updatePayButton();
     updateOpenButton();
   }
 
@@ -799,6 +1146,7 @@
     els.cdS = document.getElementById("cd-s");
     els.walletLine = document.getElementById("wallet-line");
     els.btnConnect = document.getElementById("btn-connect");
+    els.btnPay = document.getElementById("btn-pay");
     els.btnOpen = document.getElementById("btn-open");
     els.status = document.getElementById("status");
     els.stage = document.getElementById("stage");
@@ -825,6 +1173,7 @@
       });
     });
     els.btnConnect.addEventListener("click", connect);
+    if (els.btnPay) els.btnPay.addEventListener("click", payOpenFee);
     bindWorkSave();
     els.btnOpen.addEventListener("click", openArtwork);
 
@@ -837,6 +1186,7 @@
         else {
           els.btnConnect.textContent = t().connect;
           paintWalletLine();
+          updatePayButton();
           updateOpenButton();
         }
       });

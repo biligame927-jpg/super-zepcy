@@ -25,7 +25,6 @@
       cardKicker: "Utility card",
       cardTitle: "Utility card",
       cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. Wallets that complete the official artwork reveal will receive the utility card by airdrop on December 24 (the day before trading opens). The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
-      noticeKicker: "Official notice",
       noticeP: "A global livestream will be held on December 26. The team will allocate 2000 ETH for a buyback, to provide greater support for the project's ongoing development.",
     },
     ko: {
@@ -50,7 +49,6 @@
       cardKicker: "유틸리티 카드",
       cardTitle: "유틸리티 카드",
       cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 공식 작품 공개를 완료한 지갑에는 12월 24일(거래 개시 전날) 유틸리티 카드가 에어드롭됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
-      noticeKicker: "공식 안내",
       noticeP: "프로젝트는 12월 26일 글로벌 라이브 방송을 진행합니다. 팀은 프로젝트의 지속적인 건설을 더욱 지원하기 위해 2000 ETH를 매수(바이백)에 투입합니다.",
     },
     "zh-Hant": {
@@ -75,7 +73,6 @@
       cardKicker: "權益卡說明",
       cardTitle: "權益卡",
       cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。完成官方開圖的錢包，將於 12 月 24 日（開交易前一日）獲空投權益卡，作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
-      noticeKicker: "官方公告",
       noticeP: "官方將於 12 月 26 日舉行全球直播。團隊將投入 2000 ETH 用於回購，為項目後續建設提供更大支持。",
     },
   };
@@ -295,8 +292,7 @@
         '<div class="story-copy" style="max-width:42rem">' +
         '<p class="story-lead" data-card-p></p>' +
         "</div>" +
-        '<p class="section-kicker" data-notice-kicker style="margin-top:3.2rem"></p>' +
-        '<div class="story-copy" style="max-width:42rem">' +
+        '<div class="story-copy" style="max-width:42rem;margin-top:3.2rem">' +
         '<p class="story-artist" data-notice-p></p>' +
         "</div>";
       const reveal = document.getElementById("reveal");
@@ -313,7 +309,8 @@
     setText(section, "[data-card-kicker]", c.cardKicker);
     setText(section, "[data-card-title]", c.cardTitle);
     setText(section, "[data-card-p]", decorate(c.cardP), true);
-    setText(section, "[data-notice-kicker]", c.noticeKicker);
+    const staleKicker = section.querySelector("[data-notice-kicker]");
+    if (staleKicker) staleKicker.remove();
     setText(section, "[data-notice-p]", decorate(c.noticeP), true);
   }
 
