@@ -25,8 +25,9 @@
       short: "EN",
       title: "Reveal & Verification",
       kicker: "Reveal",
-      navReveal: "Reveal",
+      navReveal: "Reveal number",
       navUnrevealed: "Unrevealed",
+      navOpen: "Open artwork",
       lead1:
         "The public sale of 8888 works is complete, at 0.6 ETH. To reveal your artwork and verify eligibility, a reveal fee of 0.1 ETH is required. This is not a second mint and not an additional purchase.",
       lead2: "On December 25, this 0.1 ETH will be returned to the same wallet together with the airdrop.",
@@ -67,8 +68,9 @@
       short: "한국어",
       title: "리빌 및 자격 확인",
       kicker: "리빌",
-      navReveal: "리빌",
+      navReveal: "번호 공개",
       navUnrevealed: "미공개",
+      navOpen: "작품 공개",
       lead1:
         "8888점의 작품은 모두 민팅이 완료되었으며, 공개 판매 가격은 0.6 ETH입니다. 작품을 공개하고 보유 자격을 확인하려면 0.1 ETH의 리빌 수수료가 필요합니다. 이 수수료는 재민팅이 아니며, 추가 구매도 아닙니다.",
       lead2: "이 0.1 ETH는 12월 25일 에어드롭과 함께 원래 지갑으로 반환됩니다.",
@@ -107,8 +109,9 @@
       short: "繁體",
       title: "開圖與資格驗證",
       kicker: "開圖",
-      navReveal: "開圖",
+      navReveal: "揭曉編號",
       navUnrevealed: "尚未開圖",
+      navOpen: "開圖",
       lead1:
         "8888 件作品已全部鑄造完成，公開銷售價格為 0.6 ETH。為開啟你的作品並驗證持有資格，需支付 0.1 ETH 開圖費用。此費用不是再次鑄造，也不是額外購買。",
       lead2: "這 0.1 ETH 將於 12 月 25 日與空投一併退回至原錢包。",
