@@ -10,6 +10,7 @@
   const TRANSFER_TOPIC =
     "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
   const PAYMENT_STORE = "super-zipcy-reveal-fee-txs";
+  const NUMBER_REVEAL_ENDED = true;
   const BLOCKSCOUT = "https://eth.blockscout.com/api/v2";
   const RPCS = [
     "https://mainnet.gateway.tenderly.co",
@@ -31,8 +32,9 @@
       lead1:
         "The public sale of 8888 works is complete, at 0.6 ETH. To reveal your artwork and verify eligibility, a reveal fee of 0.1 ETH is required. This is not a second mint and not an additional purchase.",
       lead2: "On December 25, this 0.1 ETH will be returned to the same wallet together with the airdrop.",
-      lead3: "When payment succeeds, your number will be revealed — one of 8888.",
-      payNote: "Connect a wallet that holds Super Zipcy to pay the 0.1 ETH reveal fee and reveal your number.",
+      lead3: "The number reveal has ended. The 0.1 ETH payment is no longer available.",
+      payNote: "Number reveal has ended. You can no longer pay 0.1 ETH to reveal a number.",
+      ended: "Ended",
       connect: "Connect wallet",
       connected: "Connected {addr}",
       switchChain: "Switch to Ethereum Mainnet",
@@ -74,8 +76,9 @@
       lead1:
         "8888점의 작품은 모두 민팅이 완료되었으며, 공개 판매 가격은 0.6 ETH입니다. 작품을 공개하고 보유 자격을 확인하려면 0.1 ETH의 리빌 수수료가 필요합니다. 이 수수료는 재민팅이 아니며, 추가 구매도 아닙니다.",
       lead2: "이 0.1 ETH는 12월 25일 에어드롭과 함께 원래 지갑으로 반환됩니다.",
-      lead3: "지불이 완료되면 당신의 번호(1–8888 중 하나)가 공개됩니다.",
-      payNote: "Super Zipcy를 보유한 지갑을 연결하여 0.1 ETH 리빌 수수료를 지불하고 번호를 공개하세요.",
+      lead3: "번호 공개가 종료되었습니다. 더 이상 0.1 ETH를 지불할 수 없습니다.",
+      payNote: "번호 공개가 종료되었습니다. 더 이상 0.1 ETH를 지불하여 번호를 공개할 수 없습니다.",
+      ended: "종료됨",
       connect: "지갑 연결",
       connected: "연결됨 {addr}",
       switchChain: "이더리움 메인넷으로 전환",
@@ -115,8 +118,9 @@
       lead1:
         "8888 件作品已全部鑄造完成，公開銷售價格為 0.6 ETH。為開啟你的作品並驗證持有資格，需支付 0.1 ETH 開圖費用。此費用不是再次鑄造，也不是額外購買。",
       lead2: "這 0.1 ETH 將於 12 月 25 日與空投一併退回至原錢包。",
-      lead3: "支付成功後，將揭曉你的編號（1–8888 之一）。",
-      payNote: "請連接持有 Super Zipcy 的錢包，支付 0.1 ETH 開圖費用並揭曉編號。",
+      lead3: "揭曉編號已結束，無法再支付 0.1 ETH。",
+      payNote: "揭曉編號已結束，無法再支付 0.1 ETH。",
+      ended: "已結束",
       connect: "連接錢包",
       connected: "已連接 {addr}",
       switchChain: "切換至以太坊主網",
@@ -260,6 +264,18 @@
     const btn = els.btnPay;
     if (!btn) return;
     const c = t();
+    if (NUMBER_REVEAL_ENDED) {
+      btn.textContent = c.ended;
+      btn.disabled = true;
+      btn.classList.remove("btn-gold");
+      btn.classList.add("btn-disabled");
+      if (els.btnConnect) {
+        els.btnConnect.hidden = true;
+        els.btnConnect.disabled = true;
+      }
+      if (els.walletLine) els.walletLine.hidden = true;
+      return;
+    }
     let label = c.pay;
     let enabled = false;
     if (state.paying === "wallet") label = c.payPendingWallet;
@@ -553,6 +569,7 @@
   }
 
   async function connect() {
+    if (NUMBER_REVEAL_ENDED) return;
     const c = t();
     const eth = getEthereum();
     if (!eth) {
@@ -599,6 +616,7 @@
   }
 
   async function payOrReveal() {
+    if (NUMBER_REVEAL_ENDED) return;
     const c = t();
     if (state.running || state.paying) return;
     if (state.paid && isEligible()) {

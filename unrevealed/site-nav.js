@@ -15,8 +15,8 @@
       title: "Reveal & Verification",
       p1: "The public sale of 8888 works is complete, at 0.6 ETH. To reveal your artwork and verify eligibility, a reveal fee of 0.1 ETH is required. This is not a second mint and not an additional purchase.",
       p2: "On December 25, this 0.1 ETH will be returned to the same wallet together with the airdrop.",
-      p3: "When payment succeeds, your number will be revealed — one of 8888.",
-      cta: "Open the reveal ceremony",
+      p3: "The number reveal has ended. The 0.1 ETH payment is no longer available.",
+      cta: "Ended",
     },
     ko: {
       unrevealed: "미공개",
@@ -30,8 +30,8 @@
       title: "리빌 및 자격 확인",
       p1: "8888점의 작품은 모두 민팅이 완료되었으며, 공개 판매 가격은 0.6 ETH입니다. 작품을 공개하고 보유 자격을 확인하려면 0.1 ETH의 리빌 수수료가 필요합니다. 이 수수료는 재민팅이 아니며, 추가 구매도 아닙니다.",
       p2: "이 0.1 ETH는 12월 25일 에어드롭과 함께 원래 지갑으로 반환됩니다.",
-      p3: "지불이 완료되면 당신의 번호(1–8888 중 하나)가 공개됩니다.",
-      cta: "리빌 의식 열기",
+      p3: "번호 공개가 종료되었습니다. 더 이상 0.1 ETH를 지불할 수 없습니다.",
+      cta: "종료됨",
     },
     "zh-Hant": {
       unrevealed: "尚未開圖",
@@ -45,8 +45,8 @@
       title: "開編號與資格驗證",
       p1: "8888 件作品已全部鑄造完成，公開銷售價格為 0.6 ETH。為揭曉你的編號並驗證持有資格，需支付 0.1 ETH 開編號費用。此費用不是再次鑄造，也不是額外購買。",
       p2: "這 0.1 ETH 將於 12 月 25 日與空投一併退回至原錢包。",
-      p3: "支付成功後，將揭曉你的編號（1–8888 之一）。",
-      cta: "前往開編號儀式",
+      p3: "揭曉編號已結束，無法再支付 0.1 ETH。",
+      cta: "已結束",
     },
   };
 
@@ -201,7 +201,7 @@
         '<p class="story-lead" data-reveal-p1></p>' +
         '<p class="story-artist" data-reveal-p2></p>' +
         '<p class="story-artist" data-reveal-p3></p>' +
-        '<p style="margin-top:1.25rem"><a class="nav-link" href="/unrevealed/#reveal" data-reveal-cta style="display:inline-block;border:1px solid rgba(231,200,154,0.28);border-radius:999px;padding:0.5rem 1rem"></a></p>' +
+        '<p style="margin-top:1.25rem"><button type="button" class="btn-gold" disabled data-reveal-cta style="width:auto;min-width:11rem;padding:0 1.2rem;cursor:not-allowed;display:inline-flex"></button></p>' +
         "</div>";
       footer.parentNode.insertBefore(section, footer);
     }
@@ -211,6 +211,17 @@
     setText(section, "[data-reveal-p1]", decorate(c.p1), true);
     setText(section, "[data-reveal-p2]", decorate(c.p2), true);
     setText(section, "[data-reveal-p3]", decorate(c.p3), true);
+    let cta = section.querySelector("[data-reveal-cta]");
+    if (cta && cta.tagName === "A") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.disabled = true;
+      btn.className = "btn-gold";
+      btn.setAttribute("data-reveal-cta", "1");
+      btn.style.cssText = "width:auto;min-width:11rem;padding:0 1.2rem;cursor:not-allowed;display:inline-flex";
+      cta.replaceWith(btn);
+      cta = btn;
+    }
     setText(section, "[data-reveal-cta]", c.cta);
   }
 
