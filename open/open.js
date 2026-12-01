@@ -480,7 +480,7 @@
   }
 
   function hideWork() {
-    els.stage.classList.remove("is-opening", "is-opened");
+    els.stage.classList.remove("is-opening", "is-opened", "is-savable");
     els.work.hidden = true;
     els.work.removeAttribute("src");
     els.work.alt = "";
@@ -609,6 +609,80 @@
     return new Promise((r) => setTimeout(r, ms));
   }
 
+
+  function isIOSTouch() {
+    const ua = navigator.userAgent || "";
+    if (/iP(hone|ad|od)/.test(ua)) return true;
+    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
+
+  function workIsOpen() {
+    return !!(
+      els.work &&
+      !els.work.hidden &&
+      els.work.src &&
+      els.stage &&
+      els.stage.classList.contains("is-opened") &&
+      !state.opening
+    );
+  }
+
+  async function saveOpenedWork() {
+    if (!workIsOpen()) return;
+    const src = els.work.currentSrc || els.work.src;
+    const id = (src.match(/(\d+)\.jpg/) || [])[1];
+    const raw = (els.work.alt || "Super Zipcy") + (id ? " " + pad(id) : "");
+    const name = raw.replace(/[^\w\u4e00-\u9fff.#-]+/g, " ").trim().replace(/\s+/g, "-") + ".jpg";
+    try {
+      const res = await fetch(src, { cache: "force-cache" });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch (_) {}
+  }
+
+  function bindWorkSave() {
+    const img = els.work;
+    if (!img || img.dataset.saveBound) return;
+    img.dataset.saveBound = "1";
+    img.setAttribute("draggable", "true");
+    let timer = null;
+    let sx = 0;
+    let sy = 0;
+    const clear = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    };
+    img.addEventListener("pointerdown", (e) => {
+      if (!workIsOpen()) return;
+      // On iPhone/iPad, keep the system “Save Image” sheet. Do not intercept.
+      if (e.pointerType === "touch" && isIOSTouch()) return;
+      sx = e.clientX;
+      sy = e.clientY;
+      clear();
+      timer = setTimeout(() => {
+        timer = null;
+        saveOpenedWork();
+      }, 550);
+    });
+    img.addEventListener("pointermove", (e) => {
+      if (!timer) return;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 12) clear();
+    });
+    img.addEventListener("pointerup", clear);
+    img.addEventListener("pointercancel", clear);
+    img.addEventListener("lostpointercapture", clear);
+  }
+
   async function openArtwork() {
     if (state.opening || !isRevealOpen()) return;
     const c = t();
@@ -639,6 +713,8 @@
       await delay(700);
       fillDossier(target);
       state.opened.add(target);
+      await delay(1200);
+      if (els.stage.classList.contains("is-opened")) els.stage.classList.add("is-savable");
     } catch (_) {
       els.status.textContent = fmt(c.notReady, { n: pad(target) });
       els.stage.classList.remove("is-opening", "is-opened");
@@ -691,6 +767,7 @@
       });
     });
     els.btnConnect.addEventListener("click", connect);
+    bindWorkSave();
     els.btnOpen.addEventListener("click", openArtwork);
 
     const eth = getEthereum();

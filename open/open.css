@@ -260,12 +260,30 @@ main {
 .stage.is-opened .sealed {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .stage.is-opened .work {
   opacity: 1;
   transform: scale(1);
   filter: none;
+}
+
+/* After the opening effect, the artwork sits on top so a long-press can save it.
+   No download control is shown; the system save sheet / file download is enough. */
+.stage.is-savable .work {
+  z-index: 6;
+  pointer-events: auto;
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+.stage.is-savable #fx,
+.stage.is-savable .flash {
+  z-index: 0;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 @keyframes open-flash {
