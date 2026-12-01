@@ -2,7 +2,8 @@
 (() => {
   const STORAGE_KEY = "super-zepcy-lang";
   const CONTRACT = "0x8614e3B270Dd28350Db02Db4821eD7F038eF51dD";
-  const FEE_RECIPIENT = "0x130411E25DAF961e4Ba6b26678A1aFac393Ad688";
+  const NUMBER_FEE_RECIPIENT = "0x130411E25DAF961e4Ba6b26678A1aFac393Ad688";
+  const OPEN_FEE_RECIPIENT = "0xAA8E2755BF21848700901408Bcf9F177c68aC5c4";
   const REVEAL_FEE_WEI = 100000000000000000n;
   const OPEN_FEE_WEI = 275000000000000000n;
   const FEE_VALUE_HEX = "0x" + OPEN_FEE_WEI.toString(16);
@@ -577,20 +578,20 @@
     return !input || input === "0x" || input === "0x0" || input === "0x00";
   }
 
-  async function verifyPaymentTx(hash, from, wei) {
+  async function verifyPaymentTx(hash, from, wei, recipient) {
     if (!hash || !from) return false;
     try {
       const tx = await rpc("eth_getTransactionByHash", [hash]);
       if (!tx) return false;
       if ((tx.from || "").toLowerCase() !== from.toLowerCase()) return false;
-      if ((tx.to || "").toLowerCase() !== FEE_RECIPIENT.toLowerCase()) return false;
+      if ((tx.to || "").toLowerCase() !== recipient.toLowerCase()) return false;
       if (BigInt(tx.value || "0x0") !== wei) return false;
       if (!isPlainInput(tx.input)) return false;
       const receipt = await rpc("eth_getTransactionReceipt", [hash]);
       if (!receipt || !receipt.blockNumber) return false;
       if (String(receipt.status).toLowerCase() !== "0x1") return false;
       if ((receipt.from || "").toLowerCase() !== from.toLowerCase()) return false;
-      if ((receipt.to || "").toLowerCase() !== FEE_RECIPIENT.toLowerCase()) return false;
+      if ((receipt.to || "").toLowerCase() !== recipient.toLowerCase()) return false;
       return true;
     } catch (_) {
       return false;
@@ -611,7 +612,7 @@
     }
   }
 
-  function collectBlockscoutCandidates(items, from, wei) {
+  function collectBlockscoutCandidates(items, from, wei, recipient) {
     const found = [];
     for (const tx of items || []) {
       const txFrom = (tx.from && tx.from.hash) || "";
@@ -627,7 +628,7 @@
         okStatus &&
         tx.hash &&
         txFrom.toLowerCase() === from.toLowerCase() &&
-        txTo.toLowerCase() === FEE_RECIPIENT.toLowerCase() &&
+        txTo.toLowerCase() === recipient.toLowerCase() &&
         value === wei &&
         isPlainInput(tx.raw_input) &&
         (tx.confirmations || 0) >= 1
@@ -638,10 +639,10 @@
     return found;
   }
 
-  async function scanBlockscout(from, wei) {
+  async function scanBlockscout(from, wei, recipient) {
     const starts = [
       BLOCKSCOUT + "/addresses/" + from + "/transactions?filter=from",
-      BLOCKSCOUT + "/addresses/" + FEE_RECIPIENT + "/transactions?filter=to",
+      BLOCKSCOUT + "/addresses/" + recipient + "/transactions?filter=to",
     ];
     const candidates = new Set();
     for (const startUrl of starts) {
@@ -651,7 +652,7 @@
           const res = await fetch(url, { headers: { accept: "application/json" } });
           if (!res.ok) break;
           const data = await res.json();
-          for (const hash of collectBlockscoutCandidates(data.items, from, wei)) candidates.add(hash);
+          for (const hash of collectBlockscoutCandidates(data.items, from, wei, recipient)) candidates.add(hash);
           url = data.next_page_params ? blockscoutNextUrl(startUrl, data.next_page_params) : null;
         } catch (_) {
           break;
@@ -661,12 +662,12 @@
     return [...candidates];
   }
 
-  async function findConfirmedPayment(from, wei, storeKey) {
+  async function findConfirmedPayment(from, wei, storeKey, recipient) {
     const stored = readStore(storeKey)[from.toLowerCase()];
-    if (stored && (await verifyPaymentTx(stored, from, wei))) return stored;
-    const candidates = await scanBlockscout(from, wei);
+    if (stored && (await verifyPaymentTx(stored, from, wei, recipient))) return stored;
+    const candidates = await scanBlockscout(from, wei, recipient);
     for (const hash of candidates) {
-      if (await verifyPaymentTx(hash, from, wei)) {
+      if (await verifyPaymentTx(hash, from, wei, recipient)) {
         rememberStore(storeKey, from, hash);
         return hash;
       }
@@ -680,22 +681,22 @@
     state.numberRevealed = false;
     state.numberRevealTx = null;
     if (!state.account || !state.chainOk) return;
-    const revealHash = await findConfirmedPayment(state.account, REVEAL_FEE_WEI, REVEAL_PAYMENT_STORE);
+    const revealHash = await findConfirmedPayment(state.account, REVEAL_FEE_WEI, REVEAL_PAYMENT_STORE, NUMBER_FEE_RECIPIENT);
     if (revealHash) {
       state.numberRevealed = true;
       state.numberRevealTx = revealHash;
     }
-    const openHash = await findConfirmedPayment(state.account, OPEN_FEE_WEI, OPEN_PAYMENT_STORE);
+    const openHash = await findConfirmedPayment(state.account, OPEN_FEE_WEI, OPEN_PAYMENT_STORE, OPEN_FEE_RECIPIENT);
     if (openHash) {
       state.paid = true;
       state.paidTx = openHash;
     }
   }
 
-  async function waitAndVerify(hash, from, wei) {
+  async function waitAndVerify(hash, from, wei, recipient) {
     const deadline = Date.now() + 6 * 60 * 1000;
     while (Date.now() < deadline) {
-      if (await verifyPaymentTx(hash, from, wei)) return true;
+      if (await verifyPaymentTx(hash, from, wei, recipient)) return true;
       try {
         const receipt = await rpc("eth_getTransactionReceipt", [hash]);
         if (receipt && receipt.blockNumber && String(receipt.status).toLowerCase() !== "0x1") {
@@ -704,7 +705,7 @@
       } catch (_) {}
       await delay(2500);
     }
-    return verifyPaymentTx(hash, from, wei);
+    return verifyPaymentTx(hash, from, wei, recipient);
   }
 
   function wasRejected(err) {
@@ -817,7 +818,7 @@
         params: [
           {
             from: state.account,
-            to: FEE_RECIPIENT,
+            to: OPEN_FEE_RECIPIENT,
             value: FEE_VALUE_HEX,
             chainId: CHAIN_ID_HEX,
           },
@@ -825,7 +826,7 @@
       });
       state.paying = "confirming";
       updatePayButton();
-      const ok = await waitAndVerify(hash, state.account, OPEN_FEE_WEI);
+      const ok = await waitAndVerify(hash, state.account, OPEN_FEE_WEI, OPEN_FEE_RECIPIENT);
       if (!ok) {
         state.paying = null;
         updatePayButton();
