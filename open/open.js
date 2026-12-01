@@ -30,7 +30,6 @@
       connected: "Connected {addr}",
       openBtn: "Open artwork",
       opening: "Opening your artwork…",
-      opened: "Your artwork is open.",
       openSecond: "Open your second artwork",
       checking: "Checking eligibility…",
       holdsOne: "This wallet holds Super Zipcy {n}.",
@@ -43,8 +42,6 @@
       connectFailed: "The wallet could not be connected.",
       traitsTitle: "Attributes",
       pageTitle: "Super Zipcy — Open Artwork",
-      previewNote: "Preview only — no wallet needed. Pick a number, then open the artwork to review the effect, description, and attributes.",
-      replay: "Watch again",
     },
     ko: {
       htmlLang: "ko",
@@ -60,7 +57,6 @@
       connected: "연결됨 {addr}",
       openBtn: "작품 열기",
       opening: "작품을 여는 중…",
-      opened: "작품이 공개되었습니다.",
       openSecond: "두 번째 작품 열기",
       checking: "자격 확인 중…",
       holdsOne: "이 지갑은 Super Zipcy {n}을(를) 보유하고 있습니다.",
@@ -73,8 +69,6 @@
       connectFailed: "지갑을 연결할 수 없습니다.",
       traitsTitle: "속성",
       pageTitle: "Super Zipcy — 작품 공개",
-      previewNote: "미리보기입니다. 지갑 연결은 필요 없습니다. 번호를 고른 뒤 작품을 열어 연출, 소개, 속성을 확인하세요.",
-      replay: "다시 보기",
     },
     "zh-TW": {
       htmlLang: "zh-Hant",
@@ -90,7 +84,6 @@
       connected: "已連接 {addr}",
       openBtn: "開圖",
       opening: "正在開圖…",
-      opened: "作品已開啟。",
       openSecond: "開啟第二件作品",
       checking: "正在確認資格…",
       holdsOne: "此錢包持有 Super Zipcy {n}。",
@@ -103,8 +96,6 @@
       connectFailed: "錢包無法連接。",
       traitsTitle: "屬性",
       pageTitle: "Super Zipcy — 開圖",
-      previewNote: "這是預覽，不必連接錢包。選一個編號後點開圖，即可查看特效、簡介和屬性表。",
-      replay: "再看一次",
     },
   };
 
@@ -118,8 +109,6 @@
     opening: false,
     opened: new Set(),
     works: {},
-    preview: false,
-    previewId: 1,
   };
   const els = {};
   let fxRaf = 0;
@@ -137,7 +126,6 @@
     return a.slice(0, 6) + "…" + a.slice(-4);
   }
   function nextTarget() {
-    if (state.preview) return state.previewId || null;
     if (!state.ids) return null;
     return state.ids.find((id) => !state.opened.has(id)) || null;
   }
@@ -185,10 +173,6 @@
     const c = t();
     const line = els.walletLine;
     if (!line) return;
-    if (state.preview) {
-      line.hidden = true;
-      return;
-    }
     line.hidden = false;
     if (state.checking) {
       line.textContent = c.checking;
@@ -220,9 +204,6 @@
     let enabled = false;
     if (state.opening) {
       label = c.opening;
-    } else if (state.preview && target) {
-      enabled = true;
-      label = state.opened.has(target) ? c.replay : c.openBtn;
     } else if (state.account && state.chainOk && target) {
       enabled = true;
       if (state.opened.size) label = c.openSecond;
@@ -576,10 +557,10 @@
       playEffect();
       await delay(900);
       els.stage.classList.add("is-opened");
+      els.status.textContent = "";
       await delay(700);
       fillDossier(target);
       state.opened.add(target);
-      els.status.textContent = c.opened;
     } catch (_) {
       els.status.textContent = fmt(c.notReady, { n: pad(target) });
       els.stage.classList.remove("is-opening", "is-opened");
@@ -598,54 +579,10 @@
     }
   }
 
-  function isPreviewMode() {
-    try {
-      const q = new URLSearchParams(location.search);
-      return q.has("preview") && q.get("preview") !== "0";
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function buildPreviewPicks() {
-    const box = els.previewPicks;
-    if (!box) return;
-    box.innerHTML = "";
-    for (let i = 1; i <= ART_MAX; i++) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = pad(i);
-      if (i === state.previewId) btn.classList.add("is-active");
-      btn.addEventListener("click", () => {
-        if (state.opening) return;
-        state.previewId = i;
-        box.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        hideWork();
-        updateOpenButton();
-      });
-      box.appendChild(btn);
-    }
-  }
-
-  function setupPreview() {
-    state.preview = isPreviewMode();
-    if (!state.preview) return;
-    document.body.classList.add("is-preview");
-    state.previewId = 1;
-    state.ids = Array.from({ length: ART_MAX }, (_, i) => i + 1);
-    if (els.previewBar) els.previewBar.hidden = false;
-    if (els.btnConnect) els.btnConnect.hidden = true;
-    buildPreviewPicks();
-    updateOpenButton();
-  }
-
   function init() {
     els.walletLine = document.getElementById("wallet-line");
     els.btnConnect = document.getElementById("btn-connect");
     els.btnOpen = document.getElementById("btn-open");
-    els.previewBar = document.getElementById("preview-bar");
-    els.previewPicks = document.getElementById("preview-picks");
     els.status = document.getElementById("status");
     els.stage = document.getElementById("stage");
     els.sealed = document.getElementById("sealed");
@@ -658,7 +595,6 @@
     els.traits = document.getElementById("traits");
 
     setLocale(detectLocale());
-    setupPreview();
     loadWorks();
     if (els.sealed) els.sealed.play().catch(() => {});
 
