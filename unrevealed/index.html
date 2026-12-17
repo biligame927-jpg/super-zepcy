@@ -227,7 +227,7 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="reveal.css" />
+    <link rel="stylesheet" href="reveal.css?v=20261218b" />
   </head>
   <body>
     <a class="skip-link" href="#stage">Skip to unrevealed artwork</a>
@@ -285,9 +285,27 @@
           <button type="button" class="btn btn-ghost" id="btn-second" hidden></button>
         </div>
       </section>
-      <p class="holders-note" data-i18n="holdersNote"></p>
+      <form class="discord-join" id="discord-join" novalidate autocomplete="off">
+        <p class="discord-join-lead" id="discord-join-lead" data-i18n="discordLead"></p>
+        <div class="discord-join-row">
+          <label class="visually-hidden" for="discord-id" data-i18n="discordLabel">Discord ID</label>
+          <input
+            id="discord-id"
+            name="discord"
+            type="text"
+            maxlength="80"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="discord-join-lead discord-join-status"
+            data-i18n-placeholder="discordPlaceholder"
+            placeholder="Your Discord ID"
+          />
+          <button type="submit" class="btn btn-gold" id="discord-submit" data-i18n="discordSubmit">Submit</button>
+        </div>
+        <p class="discord-join-status" id="discord-join-status" role="status" aria-live="polite"></p>
+      </form>
     </main>
     <script src="unrevealed.js"></script>
-    <script src="reveal.js?v=20261201i"></script>
+    <script src="reveal.js?v=20261218b"></script>
   </body>
 </html>

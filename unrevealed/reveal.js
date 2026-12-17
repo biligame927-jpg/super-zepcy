@@ -61,7 +61,15 @@
       second: "Reveal your second number",
       already: "{n} has already been revealed on this device.",
       needWallet: "Connect an Ethereum wallet to verify eligibility.",
-      holdersNote: "A private group for Super Zipcy holders will open on December 15.",
+      discordLead: "Holders: enter your Discord ID below. Official staff will add your Discord ID and pull you into the community.",
+      discordLabel: "Discord ID",
+      discordPlaceholder: "Your Discord ID",
+      discordSubmit: "Submit",
+      discordSending: "Submitting…",
+      discordSuccess: "Submitted. Official staff will add your Discord ID and pull you into the community.",
+      discordEmpty: "Please enter your Discord ID.",
+      discordTooLong: "Discord ID must be 80 characters or fewer.",
+      discordError: "Submission failed. Please try again.",
       wrongChain: "Please switch this wallet to Ethereum Mainnet.",
       connectFailed: "The wallet could not be connected.",
     },
@@ -103,7 +111,15 @@
       second: "두 번째 번호 공개",
       already: "{n}은(는) 이 기기에서 이미 공개되었습니다.",
       needWallet: "자격을 확인하려면 이더리움 지갑을 연결하세요.",
-      holdersNote: "Super Zipcy 보유자를 위한 비공개 그룹이 12월 15일 열립니다.",
+      discordLead: "보유자는 아래에 Discord ID를 입력해 주세요. 공식 운영진이 해당 Discord ID를 추가하고 커뮤니티로 초대합니다.",
+      discordLabel: "Discord ID",
+      discordPlaceholder: "Discord ID 입력",
+      discordSubmit: "제출",
+      discordSending: "제출 중…",
+      discordSuccess: "제출되었습니다. 공식 운영진이 Discord ID를 추가하고 커뮤니티로 초대합니다.",
+      discordEmpty: "Discord ID를 입력해 주세요.",
+      discordTooLong: "Discord ID는 80자 이하여야 합니다.",
+      discordError: "제출하지 못했습니다. 다시 시도해 주세요.",
       wrongChain: "지갑을 이더리움 메인넷으로 전환해 주세요.",
       connectFailed: "지갑을 연결할 수 없습니다.",
     },
@@ -144,7 +160,15 @@
       second: "揭曉你的第二個編號",
       already: "{n} 已在此裝置上揭曉。",
       needWallet: "請連接以太坊錢包以確認資格。",
-      holdersNote: "Super Zipcy 持有者私人群組將於 12 月 15 日開啟。",
+      discordLead: "持有者請在下方填寫你的 Discord ID。官方人員會添加你的 Discord ID，並將你拉入社區。",
+      discordLabel: "Discord ID",
+      discordPlaceholder: "你的 Discord ID",
+      discordSubmit: "提交",
+      discordSending: "提交中…",
+      discordSuccess: "已提交。官方人員會添加你的 Discord ID，並將你拉入社區。",
+      discordEmpty: "請填寫你的 Discord ID。",
+      discordTooLong: "Discord ID 不能超過 80 個字元。",
+      discordError: "提交失敗，請再試一次。",
       wrongChain: "請將錢包切換至以太坊主網。",
       connectFailed: "無法連接錢包。",
     },
@@ -220,7 +244,7 @@
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
       if (!c[key]) return;
-      if (key.startsWith("lead") || key === "payNote" || key === "holdersNote") node.innerHTML = decorateNums(c[key]);
+      if (key.startsWith("lead") || key === "payNote") node.innerHTML = decorateNums(c[key]);
       else node.textContent = c[key];
     });
     const sum = document.querySelector(".lang-switch summary");
@@ -228,6 +252,11 @@
     document.querySelectorAll(".lang-switch-panel button").forEach((btn) => {
       btn.classList.toggle("is-active", btn.getAttribute("data-lang") === state.locale);
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+      const key = node.getAttribute("data-i18n-placeholder");
+      if (c[key]) node.setAttribute("placeholder", c[key]);
+    });
+    paintDiscordStatus();
     paintWalletLine();
     updatePayButton();
   }
@@ -980,6 +1009,96 @@
     state.checking = false;
   }
 
+  /* Holders’ Discord ID submission. Posts to the private sheet endpoint; the visitor stays on this page. */
+  const DISCORD_ENDPOINT =
+    "https://script.google.com/macros/s/AKfycbzHTuzcJXYSMmOEgWbfqhjBDQnT-Bnw8BGhamhGX2CfA33ZEX0rUeAur_2hjO-kRS4Hiw/exec";
+  const DISCORD_MAX = 80;
+  let discordStatus = null; // { key, kind } or null
+  let discordBusy = false;
+
+  function paintDiscordStatus() {
+    const el = document.getElementById("discord-join-status");
+    if (!el) return;
+    const c = t();
+    el.textContent = discordStatus && c[discordStatus.key] ? c[discordStatus.key] : "";
+    el.classList.toggle("is-ok", !!discordStatus && discordStatus.kind === "ok");
+    el.classList.toggle("is-error", !!discordStatus && discordStatus.kind === "error");
+  }
+
+  function setDiscordStatus(key, kind) {
+    discordStatus = key ? { key, kind } : null;
+    paintDiscordStatus();
+  }
+
+  async function submitDiscord(event) {
+    event.preventDefault();
+    if (discordBusy) return;
+    const input = document.getElementById("discord-id");
+    const button = document.getElementById("discord-submit");
+    const value = (input.value || "").trim();
+    if (!value) {
+      setDiscordStatus("discordEmpty", "error");
+      input.focus();
+      return;
+    }
+    if (value.length > DISCORD_MAX) {
+      setDiscordStatus("discordTooLong", "error");
+      input.focus();
+      return;
+    }
+    discordBusy = true;
+    button.disabled = true;
+    input.readOnly = true;
+    setDiscordStatus("discordSending", null);
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
+    try {
+      const body = new URLSearchParams();
+      body.set("discord", value);
+      body.set("page", location.origin + location.pathname);
+      body.set("lang", state.locale);
+      const res = await fetch(DISCORD_ENDPOINT, {
+        method: "POST",
+        body,
+        redirect: "follow",
+        credentials: "omit",
+        signal: controller ? controller.signal : undefined,
+      });
+      const text = await res.text();
+      let data = null;
+      try {
+        data = JSON.parse(text);
+      } catch (_) {}
+      if (data && data.ok === true) {
+        input.value = "";
+        setDiscordStatus("discordSuccess", "ok");
+      } else if (data && data.error === "invalid") {
+        setDiscordStatus("discordEmpty", "error");
+      } else {
+        setDiscordStatus("discordError", "error");
+      }
+    } catch (_) {
+      setDiscordStatus("discordError", "error");
+    } finally {
+      if (timer) clearTimeout(timer);
+      discordBusy = false;
+      button.disabled = false;
+      input.readOnly = false;
+    }
+  }
+
+  function setupDiscordForm() {
+    const form = document.getElementById("discord-join");
+    if (!form) return;
+    form.addEventListener("submit", submitDiscord);
+    const input = document.getElementById("discord-id");
+    if (input) {
+      input.addEventListener("input", () => {
+        if (discordStatus && discordStatus.kind === "error") setDiscordStatus(null);
+      });
+    }
+  }
+
   function init() {
     els.walletLine = document.getElementById("wallet-line");
     els.btnConnect = document.getElementById("btn-connect");
@@ -997,6 +1116,7 @@
 
     setLocale(detectLocale());
     setupField();
+    setupDiscordForm();
     if (location.hash === "#reveal") {
       requestAnimationFrame(() => {
         document.getElementById("reveal")?.scrollIntoView({ block: "start" });
