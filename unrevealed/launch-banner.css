@@ -1,0 +1,123 @@
+/* Super Zipcy — homepage "Coming Soon" launch panel.
+   Injected by /unrevealed/launch-banner.js right after the hero section.
+   Self-contained: no external resources. */
+.szl{--szl-gold:#e7c89a;--szl-gold-2:#c9a875;--szl-ivory:#f4eee4;position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#1c1610 0%,#0c0a09 55%,#080706 100%);color:var(--szl-ivory);
+  padding:clamp(3.2rem,6vw,5.6rem) 1.25rem clamp(3.4rem,6vw,5.8rem);text-align:center;
+  font-family:var(--font-serif-ui,var(--font-display),"Cormorant Garamond","Noto Serif TC","Noto Serif KR",serif)}
+.szl *,.szl *::before,.szl *::after{box-sizing:border-box}
+.szl-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.szl-rays{position:absolute;left:50%;top:58%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;opacity:.55;
+  background:repeating-conic-gradient(from 0deg,rgba(231,200,154,.10) 0deg 2.2deg,transparent 2.2deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,transparent 52%);
+  mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,transparent 52%);
+  animation:szl-spin 90s linear infinite}
+.szl-halo{position:absolute;left:50%;top:58%;width:min(1100px,140vw);height:min(620px,90vw);transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(231,200,154,.30),rgba(201,168,117,.10) 55%,transparent 100%);
+  filter:blur(6px);animation:szl-breathe 5.5s ease-in-out infinite}
+.szl-canvas{position:absolute;inset:0;width:100%;height:100%}
+.szl-edge{position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(231,200,154,.0) 8%,rgba(231,200,154,.75) 50%,rgba(231,200,154,0) 92%,transparent)}
+.szl-edge-top{top:0}.szl-edge-bottom{bottom:0}
+.szl-edge::after{content:"";position:absolute;top:-1px;left:0;width:22%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,#fff6e2,transparent);filter:blur(.5px);
+  animation:szl-edge-run 7s cubic-bezier(.6,0,.3,1) infinite}
+.szl-edge-bottom::after{animation-delay:-3.5s;animation-direction:reverse}
+
+.szl-inner{position:relative;max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+
+.szl-kicker{display:flex;align-items:center;gap:.9rem;margin:0 0 clamp(1rem,2vw,1.6rem);color:var(--szl-gold);
+  font-family:var(--font-sans-ui,system-ui,sans-serif);font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;
+  opacity:0;animation:szl-fade-up 1s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.szl-kicker-line{display:block;width:clamp(28px,6vw,72px);height:1px;background:linear-gradient(90deg,transparent,var(--szl-gold))}
+.szl-kicker-line:last-child{background:linear-gradient(90deg,var(--szl-gold),transparent)}
+
+.szl-title{position:relative;margin:0;font-weight:500;line-height:1.05;font-size:clamp(2.6rem,7.2vw,5.6rem);
+  letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;
+  background:linear-gradient(100deg,#b8925a 0%,#e7c89a 28%,#fff7e6 46%,#f3dcb4 52%,#e7c89a 70%,#b8925a 100%);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(231,200,154,.28));
+  opacity:0;animation:szl-title-in 1.3s .35s cubic-bezier(.2,.7,.2,1) forwards,szl-shine 6s 2s linear infinite}
+html[lang=ko] .szl-title,html[lang=zh-Hant] .szl-title,html[lang^=zh] .szl-title{letter-spacing:.22em;text-indent:.22em;text-transform:none}
+.szl[data-szl-lang=ko] .szl-title,.szl[data-szl-lang=zh-Hant] .szl-title{letter-spacing:.22em;text-indent:.22em;text-transform:none}
+
+.szl-label{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:nowrap;white-space:nowrap;margin:clamp(1.4rem,3vw,2.4rem) 0 .2rem;
+  font-size:clamp(1rem,2.1vw,1.45rem);letter-spacing:.2em;color:#efe3cf;
+  opacity:0;animation:szl-fade-up 1s 1.05s cubic-bezier(.2,.7,.2,1) forwards}
+.szl[data-szl-lang=en] .szl-label{text-transform:uppercase;letter-spacing:.26em;font-size:clamp(.9rem,1.7vw,1.2rem)}
+.szl-label-orn{color:var(--szl-gold);font-size:.7em;opacity:.9}
+
+.szl-price{position:relative;display:flex;align-items:baseline;justify-content:center;gap:.18em;margin:.1rem 0 0;
+  line-height:.95;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;
+  font-family:var(--font-numeral),"Source Serif 4",var(--font-display),"Cormorant Garamond",serif}
+.szl-num{position:relative;display:inline-block;font-weight:500;font-size:clamp(5.6rem,19vw,14.5rem);letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff8ea 0%,#f6e2bd 30%,#e7c89a 55%,#c49a5e 82%,#f1dcb6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(231,200,154,.45)) drop-shadow(0 0 60px rgba(201,168,117,.28));
+  opacity:0;transform:scale(1.22);animation:szl-impact 1s 1.35s cubic-bezier(.16,1.1,.3,1) forwards,szl-num-glow 4s 3s ease-in-out infinite}
+.szl-eth{font-weight:500;font-size:clamp(1.6rem,4.6vw,3.6rem);letter-spacing:.12em;
+  background:linear-gradient(180deg,#fff3dc,#e7c89a 60%,#c9a875);-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;animation:szl-fade-up .9s 2.45s cubic-bezier(.2,.7,.2,1) forwards}
+/* Gold light sweep clipped to the digits themselves. */
+.szl-num::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0 40%,rgba(255,252,244,.95) 50%,transparent 60% 100%);
+  background-size:280% 100%;background-repeat:no-repeat;background-position:140% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:szl-numsweep 5.2s 3.1s cubic-bezier(.5,0,.3,1) infinite}
+
+.szl-ring{position:absolute;left:50%;top:50%;width:60%;aspect-ratio:2.4/1;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(255,240,210,.9);box-shadow:0 0 30px rgba(231,200,154,.6),inset 0 0 30px rgba(231,200,154,.35);
+  transform:translate(-50%,-50%) scale(.2);opacity:0;animation:szl-ring 1.4s 1.75s cubic-bezier(.2,.7,.2,1) forwards}
+.szl-ring-2{animation-delay:1.95s}
+.szl-flash{position:absolute;left:50%;top:50%;width:90%;aspect-ratio:2/1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,246,226,.75),rgba(231,200,154,.25) 45%,transparent 75%);
+  transform:translate(-50%,-50%) scale(.4);opacity:0;animation:szl-flash .9s 1.7s ease-out forwards}
+
+.szl-rule{display:flex;align-items:center;gap:.9rem;margin-top:clamp(1.3rem,2.6vw,2.2rem);width:min(520px,80%);
+  opacity:0;animation:szl-fade 1.2s 2.4s ease forwards}
+.szl-rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(231,200,154,.7))}
+.szl-rule span:last-child{background:linear-gradient(90deg,rgba(231,200,154,.7),transparent)}
+.szl-rule i{display:block;width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--szl-gold);box-shadow:0 0 10px rgba(231,200,154,.6)}
+
+@keyframes szl-spin{to{transform:rotate(360deg)}}
+@keyframes szl-breathe{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes szl-edge-run{0%{left:-25%}60%,100%{left:105%}}
+@keyframes szl-fade-up{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes szl-fade{to{opacity:1}}
+@keyframes szl-title-in{from{opacity:0;letter-spacing:.42em;filter:blur(8px) drop-shadow(0 0 18px rgba(231,200,154,.28))}
+  to{opacity:1;filter:blur(0) drop-shadow(0 0 18px rgba(231,200,154,.28))}}
+@keyframes szl-shine{0%{background-position:130% 0}45%,100%{background-position:-130% 0}}
+@keyframes szl-impact{0%{opacity:0;transform:scale(1.22);filter:blur(18px) drop-shadow(0 0 22px rgba(231,200,154,.45))}
+  55%{opacity:1;filter:blur(0)}
+  70%{transform:scale(.96)}
+  100%{opacity:1;transform:scale(1);filter:blur(0) drop-shadow(0 0 22px rgba(231,200,154,.45)) drop-shadow(0 0 60px rgba(201,168,117,.28))}}
+@keyframes szl-num-glow{0%,100%{filter:drop-shadow(0 0 22px rgba(231,200,154,.45)) drop-shadow(0 0 60px rgba(201,168,117,.28))}
+  50%{filter:drop-shadow(0 0 34px rgba(255,236,200,.7)) drop-shadow(0 0 90px rgba(201,168,117,.4))}}
+@keyframes szl-numsweep{0%{background-position:140% 0}40%,100%{background-position:-140% 0}}
+@keyframes szl-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}15%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
+@keyframes szl-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+
+/* Before the panel scrolls into view, hold the entrance animations. */
+.szl:not(.is-in) *,.szl:not(.is-in) *::before,.szl:not(.is-in) *::after{animation-play-state:paused!important}
+
+@media (max-width:640px){
+  .szl{padding:3rem 1rem 3.2rem}
+  .szl-kicker{font-size:.7rem;letter-spacing:.34em;gap:.7rem}
+  .szl-num{font-size:clamp(5.4rem,30vw,8.4rem)}
+  .szl-eth{font-size:1.55rem}
+  .szl-label{letter-spacing:.1em;gap:.5rem;font-size:.92rem}
+  .szl[data-szl-lang=en] .szl-label{letter-spacing:.12em;font-size:.8rem}
+  .szl-title{font-size:clamp(2.3rem,11.5vw,3.2rem);white-space:nowrap}
+  .szl[data-szl-lang=en] .szl-title{letter-spacing:.12em;text-indent:.12em}
+  .szl-rays{opacity:.45}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .szl *,.szl *::before,.szl *::after{animation:none!important;transition:none!important}
+  .szl-kicker,.szl-title,.szl-label,.szl-num,.szl-eth,.szl-rule{opacity:1;transform:none;filter:none}
+  .szl-num{filter:drop-shadow(0 0 22px rgba(231,200,154,.45))}
+  .szl-title{filter:drop-shadow(0 0 18px rgba(231,200,154,.28))}
+  .szl-ring,.szl-flash,.szl-canvas{display:none}
+  .szl-num::after{display:none}
+  .szl-edge::after{display:none}
+}
