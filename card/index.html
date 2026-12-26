@@ -72,7 +72,7 @@
           radial-gradient(120% 90% at 50% 100%, rgba(18, 14, 13, 1), var(--ink) 58%);
       }
     </style>
-    <link rel="stylesheet" href="card.css?v=20261226f" />
+    <link rel="stylesheet" href="card.css?v=20261226h" />
   </head>
   <body>
     <header>
@@ -108,15 +108,16 @@
         </div>
 
         <div class="card-countdown" id="card-countdown" data-state="waiting">
+          <div class="card-countdown-ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
           <p class="card-countdown-label" id="card-cd-label" data-i18n="cdLabel">Time until utility-card claiming opens</p>
           <div class="card-countdown-clock" id="card-cd-clock" role="timer">
             <div class="unit"><span id="card-cd-h">00</span><small data-i18n="cdHours">Hours</small></div>
-            <span class="sep" aria-hidden="true">:</span>
+            <span class="sep" aria-hidden="true"></span>
             <div class="unit"><span id="card-cd-m">00</span><small data-i18n="cdMinutes">Minutes</small></div>
-            <span class="sep" aria-hidden="true">:</span>
+            <span class="sep" aria-hidden="true"></span>
             <div class="unit"><span id="card-cd-s">00</span><small data-i18n="cdSeconds">Seconds</small></div>
           </div>
-          <p class="card-countdown-note" id="card-cd-note" data-i18n="cdNote">Claiming opens on December 26 at 21:00.</p>
+          <p class="card-countdown-note" id="card-cd-note" data-i18n="cdNote">Claiming opens on December 26 at 21:30.</p>
           <p class="card-countdown-open" id="card-cd-open" data-i18n="cdOpen" hidden>Utility-card claiming is open.</p>
         </div>
 
@@ -127,27 +128,24 @@
         <p class="wallet-line" id="wallet-line" role="status" aria-live="polite"></p>
 
         <section class="pay-panel" id="pay-panel" aria-labelledby="pay-title">
-          <p class="kicker" data-i18n="payKicker">Payment</p>
-          <h2 id="pay-title" data-i18n="payTitle">Pay 0.25 ETH to claim</h2>
-          <dl class="pay-rows">
-            <div class="pay-row">
-              <dt data-i18n="payAmountLabel">Amount</dt>
-              <dd class="pay-amount">0.25 ETH</dd>
+          <div class="pay-plaque">
+            <div class="pay-intro">
+              <p class="kicker" data-i18n="payKicker">Payment</p>
+              <h2 id="pay-title" data-i18n="payTitle">Pay 0.25 ETH to claim</h2>
+              <div class="pay-sum">
+                <p class="pay-sum-label" data-i18n="payAmountLabel">Amount</p>
+                <p class="pay-amount"><span class="pay-amount-num">0.25</span><span class="pay-amount-unit">ETH</span></p>
+                <p class="pay-network"><span data-i18n="payNetworkLabel">Network</span><span class="pay-network-dot" aria-hidden="true"></span><span data-i18n="payNetwork">Ethereum Mainnet</span></p>
+              </div>
             </div>
-            <div class="pay-row">
-              <dt data-i18n="payToLabel">Receiving address</dt>
-              <dd class="pay-address"><code id="pay-address">0x95a573C8bb7388a3DE74Ba6e394c2eFFC02D8CA1</code></dd>
+            <div class="pay-action">
+              <div class="pay-actions">
+                <button type="button" class="btn btn-pay" id="btn-pay" disabled data-i18n="pay">Pay 0.25 ETH</button>
+              </div>
+              <p class="pay-note" data-i18n="payNote">The utility card is revealed after the payment is confirmed on Ethereum Mainnet.</p>
+              <p class="pay-status" id="pay-status" role="status" aria-live="polite"></p>
             </div>
-            <div class="pay-row">
-              <dt data-i18n="payNetworkLabel">Network</dt>
-              <dd data-i18n="payNetwork">Ethereum Mainnet</dd>
-            </div>
-          </dl>
-          <p class="pay-note" data-i18n="payNote">The utility card is revealed after the payment is confirmed on Ethereum Mainnet.</p>
-          <div class="pay-actions">
-            <button type="button" class="btn btn-disabled" id="btn-pay" disabled data-i18n="pay">Pay 0.25 ETH</button>
           </div>
-          <p class="pay-status" id="pay-status" role="status" aria-live="polite"></p>
         </section>
 
         <section class="notices" id="notices" aria-labelledby="notices-title">
@@ -245,6 +243,6 @@
         <p class="back"><a href="/#official-notice" data-i18n="back">Back to the official site</a></p>
       </section>
     </main>
-    <script src="card.js?v=20261226f"></script>
+    <script src="card.js?v=20261226h"></script>
   </body>
 </html>

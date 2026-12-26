@@ -626,73 +626,157 @@ main {
   .lang-switch-panel { left: 0; right: auto; }
 }
 
-/* ---------- Payment panel ---------- */
+/* ---------- Payment plaque ----------
+   A brushed-metal certificate panel echoing the utility card: double gold
+   hairline, engraved amount, and a champagne plaque button. */
 .pay-panel {
-  width: min(100%, 42rem);
-  margin: 0.4rem 0 2.2rem;
-  padding: 1.5rem 1.6rem 1.4rem;
-  border: 1px solid rgba(231, 200, 154, 0.32);
-  border-radius: 16px;
+  position: relative;
+  width: min(100%, 46rem);
+  margin: 0.2rem 0 2.4rem;
+  padding: 7px;
+  border-radius: 20px;
   background:
-    linear-gradient(180deg, rgba(231, 200, 154, 0.07), rgba(231, 200, 154, 0.015)),
-    rgba(18, 14, 13, 0.72);
-  box-shadow: inset 0 0 0 1px rgba(231, 200, 154, 0.06);
+    linear-gradient(160deg, rgba(255, 236, 204, 0.34), rgba(201, 168, 117, 0.1) 38%, rgba(231, 200, 154, 0.22) 72%, rgba(160, 128, 82, 0.16)),
+    #0e0b0a;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(231, 200, 154, 0.16);
 }
 .pay-panel[hidden] { display: none; }
-.pay-panel .kicker { margin: 0 0 0.35rem; }
+.pay-plaque {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.6rem 2.2rem;
+  align-items: stretch;
+  padding: 1.7rem 1.8rem 1.65rem;
+  border-radius: 14px;
+  border: 1px solid rgba(231, 200, 154, 0.42);
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(231, 200, 154, 0.13), rgba(231, 200, 154, 0) 55%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      rgba(0, 0, 0, 0) 1px 3px
+    ),
+    linear-gradient(145deg, #1a1512 0%, #100d0b 48%, #161210 100%);
+  overflow: hidden;
+}
+.pay-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(201, 168, 117, 0.2);
+  border-radius: 9px;
+  pointer-events: none;
+}
+.pay-intro,
+.pay-action { position: relative; z-index: 1; }
+.pay-panel .kicker { margin: 0 0 0.45rem; }
 .pay-panel h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.5rem, 3.4vw, 1.95rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
   letter-spacing: 0.03em;
-  margin: 0 0 1.1rem;
+  line-height: 1.15;
+  margin: 0 0 1.35rem;
   color: var(--ivory);
 }
-.pay-rows { margin: 0 0 1rem; }
-.pay-row {
-  display: grid;
-  grid-template-columns: 10.5rem 1fr;
-  gap: 0.4rem 1rem;
-  align-items: baseline;
-  padding: 0.7rem 0;
-  border-top: 1px solid var(--gold-line);
-}
-.pay-row:last-child { border-bottom: 1px solid var(--gold-line); }
-.pay-row dt {
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
+.pay-sum-label {
+  margin: 0 0 0.15rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--parchment);
 }
-.pay-row dd { margin: 0; color: var(--ivory-soft); }
 .pay-amount {
-  font-family: var(--font-numeral);
-  font-size: 1.45rem;
-  letter-spacing: 0.03em;
-  color: var(--champagne) !important;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  line-height: 0.9;
 }
-.pay-address code {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 0.86rem;
+.pay-amount-num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.1rem, 7vw, 4.4rem);
   letter-spacing: 0.01em;
-  color: var(--ivory);
-  word-break: break-all;
-  user-select: all;
+  color: #f0d7ad;
+  background: linear-gradient(180deg, #fff4de 0%, #e7c89a 46%, #c9a875 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.pay-amount-unit {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+  color: var(--champagne);
+}
+.pay-network {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+.pay-network-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--champagne);
+  box-shadow: 0 0 8px rgba(231, 200, 154, 0.7);
+}
+.pay-action {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1.8rem;
+  border-left: 1px solid rgba(231, 200, 154, 0.16);
+}
+.pay-actions { display: flex; }
+.btn-pay {
+  width: 100%;
+  min-height: 3.15rem;
+  border-radius: 0.55rem;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 236, 204, 0.55);
+  color: #1a1612;
+  background: linear-gradient(180deg, #f3ddb6 0%, #e2c191 58%, #d4b07c 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.38), 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: filter 0.25s ease, transform 0.2s ease;
+}
+.btn-pay:hover:not(:disabled) { filter: brightness(1.05); }
+.btn-pay:active:not(:disabled) { transform: translateY(1px); }
+.btn-pay:disabled,
+.btn-pay.btn-disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  color: #e7c89a;
+  border: 1px solid rgba(231, 200, 154, 0.42);
+  background:
+    linear-gradient(180deg, rgba(231, 200, 154, 0.1), rgba(231, 200, 154, 0.03)),
+    rgba(12, 10, 9, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(231, 200, 154, 0.06);
 }
 .pay-note {
-  margin: 0 0 1.1rem;
-  font-size: 0.84rem;
-  line-height: 1.65;
+  margin: 0.95rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
   color: var(--parchment);
 }
-.pay-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .pay-status {
-  margin: 0.85rem 0 0;
-  min-height: 1.2em;
+  margin: 0.7rem 0 0;
   font-size: 0.8rem;
   letter-spacing: 0.03em;
   line-height: 1.6;
-  color: var(--parchment);
+  color: var(--ivory-soft);
 }
 .pay-status:empty { display: none; }
 .pay-status.is-warn { color: var(--champagne); }
@@ -713,9 +797,19 @@ main {
   color: var(--ivory-soft);
 }
 
-@media (max-width: 640px) {
-  .pay-panel { padding: 1.2rem 1.05rem 1.15rem; }
-  .pay-row { grid-template-columns: 1fr; gap: 0.2rem; }
+@media (max-width: 720px) {
+  .pay-panel { padding: 6px; border-radius: 16px; }
+  .pay-plaque {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.45rem 1.2rem 1.35rem;
+  }
+  .pay-action {
+    padding: 1.15rem 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(231, 200, 154, 0.16);
+  }
+  .pay-amount-num { font-size: clamp(3rem, 16vw, 3.8rem); }
 }
 
 
@@ -767,77 +861,113 @@ main {
   .flip-inner { transition: none; }
 }
 
-/* ---------- Claim-opening countdown (2026-12-26 21:00 Beijing time) ---------- */
+/* ---------- Claim-opening countdown ---------- */
 .card-countdown {
-  width: min(100%, 30rem);
-  margin: 0.2rem 0 1.8rem;
-  padding: 1.2rem 1.2rem 1.15rem;
-  border: 1px solid rgba(231, 200, 154, 0.3);
-  border-radius: 16px;
-  background:
-    linear-gradient(180deg, rgba(231, 200, 154, 0.07), rgba(231, 200, 154, 0.015)),
-    rgba(18, 14, 13, 0.72);
+  position: relative;
+  width: min(100%, 34rem);
+  margin: 0.4rem 0 2rem;
+  padding: 1.35rem 1.4rem 1.3rem;
   text-align: center;
+  border-radius: 4px;
+  background:
+    radial-gradient(80% 90% at 50% 0%, rgba(231, 200, 154, 0.1), rgba(231, 200, 154, 0) 62%),
+    linear-gradient(180deg, rgba(26, 21, 18, 0.92), rgba(12, 10, 9, 0.72));
+  box-shadow: inset 0 0 0 1px rgba(231, 200, 154, 0.28);
+}
+.card-countdown::before,
+.card-countdown::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(231, 200, 154, 0.55), transparent);
+  pointer-events: none;
+}
+.card-countdown::before { top: 7px; }
+.card-countdown::after { bottom: 7px; }
+.card-countdown-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0 0 0.7rem;
+}
+.card-countdown-ornament span {
+  display: block;
+  width: 3.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(231, 200, 154, 0.7));
+}
+.card-countdown-ornament span:last-child {
+  background: linear-gradient(90deg, rgba(231, 200, 154, 0.7), transparent);
+}
+.card-countdown-ornament b {
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--champagne);
+  letter-spacing: 0;
 }
 .card-countdown-label {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.76rem;
-  letter-spacing: 0.26em;
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--champagne);
 }
 .card-countdown-clock {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  gap: 0.25rem;
-  margin: 0.8rem 0 0.85rem;
+  align-items: stretch;
+  gap: 0;
+  margin: 0.95rem 0 0.9rem;
 }
 .card-countdown-clock .unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 3.8rem;
+  justify-content: flex-start;
+  min-width: 4.6rem;
+  padding: 0 0.35rem;
 }
 .card-countdown-clock .unit span {
-  font-family: var(--font-numeral);
+  font-family: var(--font-display);
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum" 1, "tnum" 1;
-  font-size: clamp(2.2rem, 8vw, 3.4rem);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   line-height: 1;
-  color: var(--champagne);
-  text-shadow: 0 0 26px rgba(231, 200, 154, 0.28);
+  color: #f3e2c4;
 }
 .card-countdown-clock .unit small {
-  margin-top: 0.45rem;
-  font-size: 0.64rem;
-  letter-spacing: 0.16em;
+  margin-top: 0.55rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--parchment);
 }
 .card-countdown-clock .sep {
-  font-family: var(--font-numeral);
-  font-size: clamp(1.9rem, 6.5vw, 2.8rem);
-  line-height: 1;
-  padding-top: 0.1rem;
-  color: var(--gold);
-  opacity: 0.7;
+  width: 1px;
+  align-self: stretch;
+  margin: 0.15rem 0.15rem 1.15rem;
+  background: linear-gradient(180deg, transparent, rgba(231, 200, 154, 0.55), transparent);
 }
 .card-countdown-note {
   margin: 0 auto;
   max-width: 26rem;
-  font-size: 0.84rem;
-  line-height: 1.65;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.55;
   letter-spacing: 0.03em;
-  color: var(--parchment);
+  color: var(--ivory-soft);
 }
 .card-countdown-open {
-  margin: 0;
+  margin: 0.15rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   letter-spacing: 0.06em;
   color: var(--champagne);
 }
@@ -845,4 +975,33 @@ main {
 .card-countdown-clock[hidden],
 .card-countdown-label[hidden],
 .card-countdown-note[hidden] { display: none; }
-.card-countdown[data-state="open"] { padding: 0.95rem 1.2rem; }
+.card-countdown[data-state="open"] { padding: 1.15rem 1.3rem 1.2rem; }
+.card-countdown[data-state="open"] .card-countdown-ornament { margin-bottom: 0.45rem; }
+
+@media (max-width: 420px) {
+  .card-countdown { padding: 1.2rem 0.7rem 1.15rem; }
+  .card-countdown-clock .unit { min-width: 3.5rem; }
+  .card-countdown-label { letter-spacing: 0.18em; }
+}
+
+/* Connect wallet: a deliberate control in the same plaque language, not a faint pill. */
+#btn-connect,
+#btn-switch {
+  border-radius: 0.45rem;
+  min-height: 2.7rem;
+  padding: 0.7rem 1.35rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  border: 1px solid rgba(231, 200, 154, 0.46);
+  color: var(--ivory);
+  background:
+    linear-gradient(180deg, rgba(231, 200, 154, 0.12), rgba(231, 200, 154, 0.03)),
+    rgba(18, 14, 13, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(231, 200, 154, 0.05);
+}
+#btn-connect:hover,
+#btn-switch:hover {
+  border-color: rgba(231, 200, 154, 0.75);
+  color: #fff6e6;
+}

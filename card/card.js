@@ -22,8 +22,8 @@
   ];
   const CLAIM_MS = 10000; // full reveal sequence; the front is fully visible at 10s
   const REDUCED_MS = 500;
-  // Utility-card claiming opens at 2026-12-26 21:00 Beijing time = 13:00 UTC. Fixed instant.
-  const CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 13, 0, 0);
+  // Utility-card claiming opens at 2026-12-26 21:30 Beijing time = 13:30 UTC. Fixed instant.
+  const CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 13, 30, 0);
 
   const COPY = {
     en: {
@@ -43,17 +43,16 @@
       payKicker: "Payment",
       payTitle: "Pay 0.25 ETH to claim",
       payAmountLabel: "Amount",
-      payToLabel: "Receiving address",
       payNetworkLabel: "Network",
       payNetwork: "Ethereum Mainnet",
       payNote: "The utility card is revealed after the payment is confirmed on Ethereum Mainnet.",
       cdLabel: "Time until utility-card claiming opens",
-      cdNote: "Claiming opens on December 26 at 21:00.",
+      cdNote: "Claiming opens on December 26 at 21:30.",
       cdOpen: "Utility-card claiming is open.",
       cdHours: "Hours",
       cdMinutes: "Minutes",
       cdSeconds: "Seconds",
-      cdLocked: "Utility-card claiming opens on December 26 at 21:00. Payment is not available before then.",
+      cdLocked: "Utility-card claiming opens on December 26 at 21:30. Payment is not available before then.",
       pay: "Pay 0.25 ETH",
       paySending: "Confirm in wallet…",
       payPendingBtn: "Payment pending…",
@@ -128,17 +127,16 @@
       payKicker: "결제",
       payTitle: "0.25 ETH를 지불하고 받기",
       payAmountLabel: "금액",
-      payToLabel: "수신 주소",
       payNetworkLabel: "네트워크",
       payNetwork: "이더리움 메인넷",
       payNote: "결제가 이더리움 메인넷에서 확인되면 유틸리티 카드가 공개됩니다.",
       cdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
-      cdNote: "12월 26일 21:00에 수령이 시작됩니다.",
+      cdNote: "12월 26일 21:30에 수령이 시작됩니다.",
       cdOpen: "유틸리티 카드 수령이 시작되었습니다.",
       cdHours: "시간",
       cdMinutes: "분",
       cdSeconds: "초",
-      cdLocked: "유틸리티 카드 수령은 12월 26일 21:00에 시작됩니다. 그 전에는 결제할 수 없습니다.",
+      cdLocked: "유틸리티 카드 수령은 12월 26일 21:30에 시작됩니다. 그 전에는 결제할 수 없습니다.",
       pay: "0.25 ETH 지불",
       paySending: "지갑에서 확인…",
       payPendingBtn: "결제 확인 대기 중…",
@@ -213,17 +211,16 @@
       payKicker: "支付",
       payTitle: "支付 0.25 ETH 領取",
       payAmountLabel: "金額",
-      payToLabel: "收款地址",
       payNetworkLabel: "網路",
       payNetwork: "以太坊主網",
       payNote: "支付在以太坊主網確認後，才會顯示權益卡。",
       cdLabel: "距離權益卡開放領取",
-      cdNote: "12 月 26 日 21:00 開始領取。",
+      cdNote: "12 月 26 日 21:30 開始領取。",
       cdOpen: "權益卡領取已開放。",
       cdHours: "時",
       cdMinutes: "分",
       cdSeconds: "秒",
-      cdLocked: "權益卡領取將於 12 月 26 日 21:00 開始，開始前無法支付。",
+      cdLocked: "權益卡領取將於 12 月 26 日 21:30 開始，開始前無法支付。",
       pay: "支付 0.25 ETH",
       paySending: "請在錢包中確認…",
       payPendingBtn: "等待支付確認…",
@@ -1017,8 +1014,6 @@
     els.cdS = document.getElementById("card-cd-s");
     els.payPanel = document.getElementById("pay-panel");
     els.payStatus = document.getElementById("pay-status");
-    els.payAddress = document.getElementById("pay-address");
-    els.payAddress.textContent = PAY_TO;
     els.walletLine = document.getElementById("wallet-line");
     els.stage = document.getElementById("stage");
     els.stageStatus = document.getElementById("stage-status");

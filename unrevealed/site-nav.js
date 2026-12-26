@@ -29,7 +29,7 @@
       cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. It can be claimed on the utility-card claim page for a payment of 0.25 ETH. The 0.25 ETH paid to claim the utility card will be refunded in full when trading opens. The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
       cardCta: "Claim the utility card",
       cardCdLabel: "Time until utility-card claiming opens",
-      cardCdNote: "Claiming opens on December 26 at 21:00.",
+      cardCdNote: "Claiming opens on December 26 at 21:30.",
       cardCdOpen: "Utility-card claiming is open.",
       cardCdH: "Hours",
       cardCdM: "Minutes",
@@ -62,7 +62,7 @@
       cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 유틸리티 카드 수령 페이지에서 0.25 ETH를 지불하고 받을 수 있습니다. 유틸리티 카드 수령을 위해 지불하신 0.25 ETH는 거래가 시작될 때 전액 반환됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
       cardCta: "유틸리티 카드 받기",
       cardCdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
-      cardCdNote: "12월 26일 21:00에 수령이 시작됩니다.",
+      cardCdNote: "12월 26일 21:30에 수령이 시작됩니다.",
       cardCdOpen: "유틸리티 카드 수령이 시작되었습니다.",
       cardCdH: "시간",
       cardCdM: "분",
@@ -95,7 +95,7 @@
       cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。可於權益卡領取頁支付 0.25 ETH 領取。領取權益卡所支付的 0.25 ETH，將於交易正式開啟時全額退還。權益卡作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
       cardCta: "領取權益卡",
       cardCdLabel: "距離權益卡開放領取",
-      cardCdNote: "12 月 26 日 21:00 開始領取。",
+      cardCdNote: "12 月 26 日 21:30 開始領取。",
       cardCdOpen: "權益卡領取已開放。",
       cardCdH: "時",
       cardCdM: "分",
@@ -307,8 +307,8 @@
     setText(section, "[data-reveal-cta]", c.cta);
   }
 
-  // 2026-12-26 21:00 Beijing time = 13:00 UTC. Fixed instant, independent of the visitor's timezone.
-  const CARD_CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 13, 0, 0);
+  // 2026-12-26 21:30 Beijing time = 13:30 UTC. Fixed instant, independent of the visitor's timezone.
+  const CARD_CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 13, 30, 0);
   let cardCdTimer = 0;
 
   function cardLink0(cardWrap) {
@@ -360,6 +360,31 @@
     setT(cd.querySelector("[data-card-cd-m-label]"), c.cardCdM);
     setT(cd.querySelector("[data-card-cd-s-label]"), c.cardCdS);
     if (!cardCdTimer) cardCdTimer = setInterval(updateCardCountdown, 1000);
+  }
+
+
+  function ensureCardCountdownStyle() {
+    if (document.querySelector("style[data-sz-card-countdown]")) return;
+    const style = document.createElement("style");
+    style.setAttribute("data-sz-card-countdown", "1");
+    style.textContent =
+      ".sz-card-countdown{position:relative;width:min(100%,34rem);margin-top:1.6rem;padding:1.35rem 1.4rem 1.3rem;text-align:center;border-radius:4px;background:radial-gradient(80% 90% at 50% 0%,rgba(231,200,154,.10),rgba(231,200,154,0) 62%),linear-gradient(180deg,rgba(26,21,18,.92),rgba(12,10,9,.72));box-shadow:inset 0 0 0 1px rgba(231,200,154,.28)}" +
+      ".sz-card-countdown::before,.sz-card-countdown::after{content:'';position:absolute;left:10px;right:10px;height:1px;background:linear-gradient(90deg,transparent,rgba(231,200,154,.55),transparent);pointer-events:none}" +
+      ".sz-card-countdown::before{top:7px}.sz-card-countdown::after{bottom:7px}" +
+      ".sz-card-countdown-ornament{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:0 0 .7rem}" +
+      ".sz-card-countdown-ornament span{display:block;width:3.4rem;height:1px;background:linear-gradient(90deg,transparent,rgba(231,200,154,.7))}" +
+      ".sz-card-countdown-ornament span:last-child{background:linear-gradient(90deg,rgba(231,200,154,.7),transparent)}" +
+      ".sz-card-countdown-ornament b{font-weight:400;font-size:.72rem;color:#e7c89a}" +
+      ".sz-card-countdown-label{margin:0;font-family:var(--font-display),'Cormorant Garamond',Georgia,serif;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:#e7c89a}" +
+      ".sz-card-countdown-clock{display:flex;justify-content:center;align-items:stretch;margin:.95rem 0 .9rem}" +
+      ".sz-card-countdown-clock .unit{display:flex;flex-direction:column;align-items:center;min-width:4.6rem;padding:0 .35rem}" +
+      ".sz-card-countdown-clock .unit span{font-family:var(--font-display),'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;font-size:clamp(2.5rem,7vw,3.5rem);font-weight:500;letter-spacing:.08em;line-height:1;color:#f3e2c4}" +
+      ".sz-card-countdown-clock .unit small{margin-top:.55rem;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#9a8b7c}" +
+      ".sz-card-countdown-clock .sep{width:1px;align-self:stretch;margin:.15rem .15rem 1.15rem;background:linear-gradient(180deg,transparent,rgba(231,200,154,.55),transparent)}" +
+      ".sz-card-countdown-note{margin:0 auto;max-width:26rem;font-family:var(--font-display),'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.55;letter-spacing:.03em;color:#e8dfd2}" +
+      ".sz-card-countdown-open{margin:.15rem 0 0;font-family:var(--font-display),'Cormorant Garamond',Georgia,serif;font-size:1.45rem;letter-spacing:.06em;color:#e7c89a}" +
+      "@media (max-width:420px){.sz-card-countdown{padding:1.2rem .7rem 1.15rem}.sz-card-countdown-clock .unit{min-width:3.5rem}.sz-card-countdown-label{letter-spacing:.18em}}";
+    (document.head || document.documentElement).appendChild(style);
   }
 
   function isOfficialHome() {
@@ -435,34 +460,35 @@
       if (cardLink.textContent !== cardText) cardLink.textContent = cardText;
       if (cardLink.getAttribute("href") !== "/card/") cardLink.setAttribute("href", "/card/");
     }
-    // Countdown to the utility-card claim opening: 2026-12-26 21:00 Beijing time (fixed instant, UTC+8).
+    // Countdown to the utility-card claim opening: 2026-12-26 21:30 Beijing time (fixed instant, UTC+8).
     if (cardWrap) {
       let cd = cardWrap.querySelector("[data-card-countdown]");
       if (!cd) {
         cd = document.createElement("div");
         cd.setAttribute("data-card-countdown", "1");
-        cd.style.cssText =
-          "margin-top:1.5rem;padding:1.1rem 1.2rem 1.15rem;border:1px solid rgba(231,200,154,0.28);border-radius:14px;background:linear-gradient(180deg,rgba(231,200,154,0.06),rgba(231,200,154,0.015));text-align:center;max-width:26rem";
+        cd.className = "sz-card-countdown";
+        const orn = document.createElement("div");
+        orn.className = "sz-card-countdown-ornament";
+        orn.setAttribute("aria-hidden", "true");
+        orn.innerHTML = "<span></span><b>✦</b><span></span>";
         const lab = document.createElement("p");
+        lab.className = "sz-card-countdown-label";
         lab.setAttribute("data-card-cd-label", "1");
-        lab.style.cssText = "margin:0;font-size:0.74rem;letter-spacing:0.2em;text-transform:uppercase;color:#e7c89a";
         const clock = document.createElement("div");
+        clock.className = "sz-card-countdown-clock";
         clock.setAttribute("data-card-cd-clock", "1");
         clock.setAttribute("role", "timer");
-        clock.style.cssText = "display:flex;justify-content:center;align-items:flex-start;gap:0.3rem;margin:0.75rem 0 0.8rem";
         const unit = (key) =>
-          '<div style="display:flex;flex-direction:column;align-items:center;min-width:3.6rem">' +
-          '<span data-card-cd-' + key + ' style="font-variant-numeric:lining-nums tabular-nums;font-size:clamp(2rem,7vw,2.9rem);font-weight:600;letter-spacing:0.06em;line-height:1;color:#e7c89a;text-shadow:0 0 24px rgba(231,200,154,0.28)">00</span>' +
-          '<small data-card-cd-' + key + '-label style="margin-top:0.45rem;font-size:0.64rem;letter-spacing:0.16em;text-transform:uppercase;color:#9a8b7c"></small>' +
-          "</div>";
-        const sep = '<span aria-hidden="true" style="font-size:clamp(1.7rem,6vw,2.4rem);line-height:1;padding-top:0.1rem;color:#c9a875;opacity:0.7">:</span>';
+          '<div class="unit"><span data-card-cd-' + key + '>00</span><small data-card-cd-' + key + '-label></small></div>';
+        const sep = '<span class="sep" aria-hidden="true"></span>';
         clock.innerHTML = unit("h") + sep + unit("m") + sep + unit("s");
         const note = document.createElement("p");
+        note.className = "sz-card-countdown-note";
         note.setAttribute("data-card-cd-note", "1");
-        note.style.cssText = "margin:0;font-size:0.84rem;line-height:1.6;letter-spacing:0.03em;color:#9a8b7c";
         const open = document.createElement("p");
+        open.className = "sz-card-countdown-open";
         open.setAttribute("data-card-cd-open", "1");
-        open.style.cssText = "margin:0;font-size:1.05rem;line-height:1.6;letter-spacing:0.04em;color:#e7c89a";
+        cd.appendChild(orn);
         cd.appendChild(lab);
         cd.appendChild(clock);
         cd.appendChild(note);
@@ -500,6 +526,7 @@
     ensureMintCta();
     ensureOpenSection();
     ensureSection();
+    ensureCardCountdownStyle();
     ensureNoticeSection();
   }
 
