@@ -28,6 +28,12 @@
       cardTitle: "Utility card",
       cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. It can be claimed on the utility-card claim page for a payment of 0.25 ETH. The 0.25 ETH paid to claim the utility card will be refunded in full when trading opens. The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
       cardCta: "Claim the utility card",
+      cardCdLabel: "Time until utility-card claiming opens",
+      cardCdNote: "Claiming opens on December 26 at 21:00.",
+      cardCdOpen: "Utility-card claiming is open.",
+      cardCdH: "Hours",
+      cardCdM: "Minutes",
+      cardCdS: "Seconds",
       noticeP: "A global livestream will be held on December 26. The team will allocate 2000 ETH for a buyback, to provide greater support for the project's ongoing development.",
     },
     ko: {
@@ -55,6 +61,12 @@
       cardTitle: "유틸리티 카드",
       cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 유틸리티 카드 수령 페이지에서 0.25 ETH를 지불하고 받을 수 있습니다. 유틸리티 카드 수령을 위해 지불하신 0.25 ETH는 거래가 시작될 때 전액 반환됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
       cardCta: "유틸리티 카드 받기",
+      cardCdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
+      cardCdNote: "12월 26일 21:00에 수령이 시작됩니다.",
+      cardCdOpen: "유틸리티 카드 수령이 시작되었습니다.",
+      cardCdH: "시간",
+      cardCdM: "분",
+      cardCdS: "초",
       noticeP: "프로젝트는 12월 26일 글로벌 라이브 방송을 진행합니다. 팀은 프로젝트의 지속적인 건설을 더욱 지원하기 위해 2000 ETH를 매수(바이백)에 투입합니다.",
     },
     "zh-Hant": {
@@ -82,6 +94,12 @@
       cardTitle: "權益卡",
       cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。可於權益卡領取頁支付 0.25 ETH 領取。領取權益卡所支付的 0.25 ETH，將於交易正式開啟時全額退還。權益卡作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
       cardCta: "領取權益卡",
+      cardCdLabel: "距離權益卡開放領取",
+      cardCdNote: "12 月 26 日 21:00 開始領取。",
+      cardCdOpen: "權益卡領取已開放。",
+      cardCdH: "時",
+      cardCdM: "分",
+      cardCdS: "秒",
       noticeP: "官方將於 12 月 26 日舉行全球直播。團隊將投入 2000 ETH 用於回購，為項目後續建設提供更大支持。",
     },
   };
@@ -289,6 +307,61 @@
     setText(section, "[data-reveal-cta]", c.cta);
   }
 
+  // 2026-12-26 21:00 Beijing time = 13:00 UTC. Fixed instant, independent of the visitor's timezone.
+  const CARD_CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 13, 0, 0);
+  let cardCdTimer = 0;
+
+  function cardLink0(cardWrap) {
+    const a = cardWrap.querySelector("a[data-card-claim]");
+    return a ? a.parentNode : null;
+  }
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function updateCardCountdown() {
+    const cd = document.querySelector("#official-notice [data-card-countdown]");
+    if (!cd) return;
+    const c = copy();
+    const left = CARD_CLAIM_OPEN_AT - Date.now();
+    const isOpen = left <= 0;
+    const lab = cd.querySelector("[data-card-cd-label]");
+    const clock = cd.querySelector("[data-card-cd-clock]");
+    const note = cd.querySelector("[data-card-cd-note]");
+    const openEl = cd.querySelector("[data-card-cd-open]");
+    const setT = (el, v) => {
+      if (el && el.textContent !== v) el.textContent = v;
+    };
+    // shown = the element's own display value ("" restores the default).
+    const setD = (el, hide, shown) => {
+      const d = hide ? "none" : shown || "";
+      if (el && el.style.display !== d) el.style.display = d;
+    };
+    setD(lab, isOpen);
+    setD(clock, isOpen, "flex");
+    setD(note, isOpen);
+    setD(openEl, !isOpen);
+    if (isOpen) {
+      setT(openEl, c.cardCdOpen);
+      if (cardCdTimer) {
+        clearInterval(cardCdTimer);
+        cardCdTimer = 0;
+      }
+      return;
+    }
+    const total = Math.ceil(left / 1000);
+    setT(lab, c.cardCdLabel);
+    setT(note, c.cardCdNote);
+    setT(cd.querySelector("[data-card-cd-h]"), pad2(Math.floor(total / 3600)));
+    setT(cd.querySelector("[data-card-cd-m]"), pad2(Math.floor((total % 3600) / 60)));
+    setT(cd.querySelector("[data-card-cd-s]"), pad2(total % 60));
+    setT(cd.querySelector("[data-card-cd-h-label]"), c.cardCdH);
+    setT(cd.querySelector("[data-card-cd-m-label]"), c.cardCdM);
+    setT(cd.querySelector("[data-card-cd-s-label]"), c.cardCdS);
+    if (!cardCdTimer) cardCdTimer = setInterval(updateCardCountdown, 1000);
+  }
+
   function isOfficialHome() {
     if (!document.querySelector("footer.site-footer")) return false;
     if (!document.querySelector(".mint-card")) return false;
@@ -361,6 +434,44 @@
       const cardText = c.cardCta + " →";
       if (cardLink.textContent !== cardText) cardLink.textContent = cardText;
       if (cardLink.getAttribute("href") !== "/card/") cardLink.setAttribute("href", "/card/");
+    }
+    // Countdown to the utility-card claim opening: 2026-12-26 21:00 Beijing time (fixed instant, UTC+8).
+    if (cardWrap) {
+      let cd = cardWrap.querySelector("[data-card-countdown]");
+      if (!cd) {
+        cd = document.createElement("div");
+        cd.setAttribute("data-card-countdown", "1");
+        cd.style.cssText =
+          "margin-top:1.5rem;padding:1.1rem 1.2rem 1.15rem;border:1px solid rgba(231,200,154,0.28);border-radius:14px;background:linear-gradient(180deg,rgba(231,200,154,0.06),rgba(231,200,154,0.015));text-align:center;max-width:26rem";
+        const lab = document.createElement("p");
+        lab.setAttribute("data-card-cd-label", "1");
+        lab.style.cssText = "margin:0;font-size:0.74rem;letter-spacing:0.2em;text-transform:uppercase;color:#e7c89a";
+        const clock = document.createElement("div");
+        clock.setAttribute("data-card-cd-clock", "1");
+        clock.setAttribute("role", "timer");
+        clock.style.cssText = "display:flex;justify-content:center;align-items:flex-start;gap:0.3rem;margin:0.75rem 0 0.8rem";
+        const unit = (key) =>
+          '<div style="display:flex;flex-direction:column;align-items:center;min-width:3.6rem">' +
+          '<span data-card-cd-' + key + ' style="font-variant-numeric:lining-nums tabular-nums;font-size:clamp(2rem,7vw,2.9rem);font-weight:600;letter-spacing:0.06em;line-height:1;color:#e7c89a;text-shadow:0 0 24px rgba(231,200,154,0.28)">00</span>' +
+          '<small data-card-cd-' + key + '-label style="margin-top:0.45rem;font-size:0.64rem;letter-spacing:0.16em;text-transform:uppercase;color:#9a8b7c"></small>' +
+          "</div>";
+        const sep = '<span aria-hidden="true" style="font-size:clamp(1.7rem,6vw,2.4rem);line-height:1;padding-top:0.1rem;color:#c9a875;opacity:0.7">:</span>';
+        clock.innerHTML = unit("h") + sep + unit("m") + sep + unit("s");
+        const note = document.createElement("p");
+        note.setAttribute("data-card-cd-note", "1");
+        note.style.cssText = "margin:0;font-size:0.84rem;line-height:1.6;letter-spacing:0.03em;color:#9a8b7c";
+        const open = document.createElement("p");
+        open.setAttribute("data-card-cd-open", "1");
+        open.style.cssText = "margin:0;font-size:1.05rem;line-height:1.6;letter-spacing:0.04em;color:#e7c89a";
+        cd.appendChild(lab);
+        cd.appendChild(clock);
+        cd.appendChild(note);
+        cd.appendChild(open);
+        const linkP = cardLink0(cardWrap);
+        if (linkP) cardWrap.insertBefore(cd, linkP);
+        else cardWrap.appendChild(cd);
+      }
+      updateCardCountdown();
     }
     const staleKicker = section.querySelector("[data-notice-kicker]");
     if (staleKicker) staleKicker.remove();

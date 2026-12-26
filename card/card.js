@@ -22,6 +22,8 @@
   ];
   const CLAIM_MS = 10000; // full reveal sequence; the front is fully visible at 10s
   const REDUCED_MS = 500;
+  // Utility-card claiming opens at 2026-12-26 21:00 Beijing time = 13:00 UTC. Fixed instant.
+  const CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 13, 0, 0);
 
   const COPY = {
     en: {
@@ -45,6 +47,13 @@
       payNetworkLabel: "Network",
       payNetwork: "Ethereum Mainnet",
       payNote: "The utility card is revealed after the payment is confirmed on Ethereum Mainnet.",
+      cdLabel: "Time until utility-card claiming opens",
+      cdNote: "Claiming opens on December 26 at 21:00.",
+      cdOpen: "Utility-card claiming is open.",
+      cdHours: "Hours",
+      cdMinutes: "Minutes",
+      cdSeconds: "Seconds",
+      cdLocked: "Utility-card claiming opens on December 26 at 21:00. Payment is not available before then.",
       pay: "Pay 0.25 ETH",
       paySending: "Confirm in wallet…",
       payPendingBtn: "Payment pending…",
@@ -123,6 +132,13 @@
       payNetworkLabel: "네트워크",
       payNetwork: "이더리움 메인넷",
       payNote: "결제가 이더리움 메인넷에서 확인되면 유틸리티 카드가 공개됩니다.",
+      cdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
+      cdNote: "12월 26일 21:00에 수령이 시작됩니다.",
+      cdOpen: "유틸리티 카드 수령이 시작되었습니다.",
+      cdHours: "시간",
+      cdMinutes: "분",
+      cdSeconds: "초",
+      cdLocked: "유틸리티 카드 수령은 12월 26일 21:00에 시작됩니다. 그 전에는 결제할 수 없습니다.",
       pay: "0.25 ETH 지불",
       paySending: "지갑에서 확인…",
       payPendingBtn: "결제 확인 대기 중…",
@@ -201,6 +217,13 @@
       payNetworkLabel: "網路",
       payNetwork: "以太坊主網",
       payNote: "支付在以太坊主網確認後，才會顯示權益卡。",
+      cdLabel: "距離權益卡開放領取",
+      cdNote: "12 月 26 日 21:00 開始領取。",
+      cdOpen: "權益卡領取已開放。",
+      cdHours: "時",
+      cdMinutes: "分",
+      cdSeconds: "秒",
+      cdLocked: "權益卡領取將於 12 月 26 日 21:00 開始，開始前無法支付。",
       pay: "支付 0.25 ETH",
       paySending: "請在錢包中確認…",
       payPendingBtn: "等待支付確認…",
@@ -277,6 +300,41 @@
   };
   const els = {};
   let claimTimer = 0;
+  let countdownTimer = 0;
+  let claimWasOpen = null;
+
+  function claimOpen() {
+    return Date.now() >= CLAIM_OPEN_AT;
+  }
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function tickCountdown() {
+    const box = els.countdown;
+    if (!box) return;
+    const left = CLAIM_OPEN_AT - Date.now();
+    const open = left <= 0;
+    box.setAttribute("data-state", open ? "open" : "waiting");
+    els.cdLabel.hidden = open;
+    els.cdClock.hidden = open;
+    els.cdNote.hidden = open;
+    els.cdOpen.hidden = !open;
+    if (!open) {
+      const total = Math.ceil(left / 1000);
+      els.cdH.textContent = pad2(Math.floor(total / 3600));
+      els.cdM.textContent = pad2(Math.floor((total % 3600) / 60));
+      els.cdS.textContent = pad2(total % 60);
+    }
+    if (claimWasOpen !== open) {
+      claimWasOpen = open;
+      // Unlock (or lock) the payment button without a reload when the state changes.
+      if (els.btnPay) renderPay();
+    }
+    if (open && countdownTimer) {
+      clearInterval(countdownTimer);
+      countdownTimer = 0;
+    }
+  }
 
   function t() {
     return COPY[state.locale] || COPY.en;
@@ -451,7 +509,7 @@
       text = fmt(c.connected, { addr: shortAddr(state.account) });
       tone = "is-ok";
     } else {
-      text = fmt(c.connected, { addr: shortAddr(state.account) }) + " — " + c.eligible;
+      text = fmt(c.connected, { addr: shortAddr(state.account) }) + (claimOpen() ? " — " + c.eligible : "");
       tone = "is-ok";
     }
     line.textContent = text;
@@ -497,8 +555,9 @@
     // Hide the payment panel once this wallet has a verified payment (card shown, or hidden because it no longer holds).
     els.payPanel.hidden = claimed || state.claiming;
     const pendingHash = readPending(state.account);
+    const beforeOpen = !claimOpen();
     const canPay =
-      isHolder() && !claimed && !state.checking && !state.claiming && !busyPaying() && !pendingHash;
+      isHolder() && !claimed && !state.checking && !state.claiming && !busyPaying() && !pendingHash && !beforeOpen;
     let label = c.pay;
     if (state.pay === "sending") label = c.paySending;
     else if (state.pay === "pending" || pendingHash) label = c.payPendingBtn;
@@ -512,6 +571,7 @@
     let tone = state.payTone || "";
     if (state.payNote) text = c[state.payNote] || "";
     else if (pendingHash && state.pay === "idle") text = c.payPendingStatus;
+    else if (beforeOpen && !claimed && state.pay === "idle") text = c.cdLocked;
     else if (!state.account && !claimed) text = c.payLocked;
     els.payStatus.textContent = text;
     els.payStatus.classList.toggle("is-warn", tone === "is-warn");
@@ -784,6 +844,11 @@
   }
 
   async function pay() {
+    if (!claimOpen()) {
+      tickCountdown();
+      renderPay();
+      return;
+    }
     if (busyPaying() || state.claiming || !isHolder() || hasClaimed(state.account) || readPending(state.account)) return;
     const eth = getEthereum();
     if (!eth) {
@@ -803,6 +868,12 @@
       if (state.chainOk) state.balance = await balanceOf(account);
     } catch (_) {}
     if (!sameAddr(state.account, account) || !isHolder()) {
+      state.pay = "idle";
+      setPayNote(null, "");
+      render();
+      return;
+    }
+    if (!claimOpen()) {
       state.pay = "idle";
       setPayNote(null, "");
       render();
@@ -936,6 +1007,14 @@
     els.btnConnect = document.getElementById("btn-connect");
     els.btnSwitch = document.getElementById("btn-switch");
     els.btnPay = document.getElementById("btn-pay");
+    els.countdown = document.getElementById("card-countdown");
+    els.cdLabel = document.getElementById("card-cd-label");
+    els.cdClock = document.getElementById("card-cd-clock");
+    els.cdNote = document.getElementById("card-cd-note");
+    els.cdOpen = document.getElementById("card-cd-open");
+    els.cdH = document.getElementById("card-cd-h");
+    els.cdM = document.getElementById("card-cd-m");
+    els.cdS = document.getElementById("card-cd-s");
     els.payPanel = document.getElementById("pay-panel");
     els.payStatus = document.getElementById("pay-status");
     els.payAddress = document.getElementById("pay-address");
@@ -1009,6 +1088,11 @@
           .catch(() => render());
       });
     }
+    tickCountdown();
+    if (!claimOpen() && !countdownTimer) countdownTimer = setInterval(tickCountdown, 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tickCountdown();
+    });
     restoreSession();
   }
 
