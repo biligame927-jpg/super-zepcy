@@ -5,6 +5,8 @@
   const COPY = {
     en: {
       unrevealed: "Unrevealed",
+      guide: "Trading guide",
+      guideLink: "How to trade on OpenSea",
       reveal: "Reveal number",
       open: "Open artwork",
       openKicker: "Artwork reveal",
@@ -29,6 +31,8 @@
     },
     ko: {
       unrevealed: "미공개",
+      guide: "거래 가이드",
+      guideLink: "OpenSea 거래 방법 보기",
       reveal: "번호 공개",
       open: "작품 공개",
       openKicker: "공식 작품 공개",
@@ -53,6 +57,8 @@
     },
     "zh-Hant": {
       unrevealed: "尚未開圖",
+      guide: "交易教程",
+      guideLink: "查看 OpenSea 交易教程",
       reveal: "揭曉編號",
       open: "開圖",
       openKicker: "官方開圖",
@@ -119,7 +125,7 @@
       else if (before && before.parentNode === container) container.insertBefore(link, before);
       else container.appendChild(link);
     }
-    const labels = { unrevealed: copy().unrevealed, reveal: copy().reveal, open: copy().open };
+    const labels = { unrevealed: copy().unrevealed, reveal: copy().reveal, open: copy().open, guide: copy().guide };
     const text = labels[key] || copy().reveal;
     if (link.textContent !== text) link.textContent = text;
     if (link.getAttribute("href") !== href) link.setAttribute("href", href);
@@ -138,6 +144,29 @@
     upsertLink(footer, "unrevealed", "/unrevealed/", "", 'a[href="#faq"]', 'a[href="#top"]');
     upsertLink(footer, "open", "/open/", "", "a[data-unrevealed-nav]", 'a[href="#top"]');
     upsertLink(footer, "reveal", "/unrevealed/#reveal", "", "a[data-open-nav]", 'a[href="#top"]');
+    upsertLink(header, "guide", "/guide/", "nav-link", "a[data-reveal-nav]", "details.mobile-menu");
+    upsertLink(mobile, "guide", "/guide/", "", "a[data-reveal-nav]", null);
+    upsertLink(footer, "guide", "/guide/", "", "a[data-reveal-nav]", 'a[href="#top"]');
+  }
+
+  // Entry on the roadmap item "Airdrop, Then Trading" (second item).
+  function ensureRoadmapGuide() {
+    const items = document.querySelectorAll("#roadmap .roadmap-list .roadmap-item");
+    if (items.length < 2) return;
+    const copyEl = items[1].querySelector(".roadmap-copy");
+    if (!copyEl) return;
+    let link = copyEl.querySelector("a[data-guide-roadmap]");
+    if (!link) {
+      link = document.createElement("a");
+      link.setAttribute("data-guide-roadmap", "1");
+      link.href = "/guide/";
+      link.style.cssText =
+        "display:inline-block;margin-top:0.7rem;color:#e7c89a;font-size:0.86rem;letter-spacing:0.04em;text-decoration:none;border-bottom:1px solid rgba(231,200,154,0.4);padding-bottom:0.1rem";
+      copyEl.appendChild(link);
+    }
+    const text = copy().guideLink + " →";
+    if (link.textContent !== text) link.textContent = text;
+    if (link.getAttribute("href") !== "/guide/") link.setAttribute("href", "/guide/");
   }
 
   function ensureMintCta() {
@@ -314,8 +343,25 @@
     setText(section, "[data-notice-p]", decorate(c.noticeP), true);
   }
 
+  // The extra header link makes the English desktop nav too wide on common
+  // laptop widths. Tighten spacing on desktop only; below 901px the menu is used.
+  function ensureNavFitStyle() {
+    if (document.querySelector("style[data-guide-nav-fit]")) return;
+    const style = document.createElement("style");
+    style.setAttribute("data-guide-nav-fit", "1");
+    style.textContent =
+      "@media (min-width: 901px){" +
+      "nav.header-nav{gap:1.05rem}" +
+      "nav.header-nav a.nav-link{letter-spacing:.11em}" +
+      ".site-header-inner{gap:1rem}" +
+      "}";
+    (document.head || document.documentElement).appendChild(style);
+  }
+
   function apply() {
+    ensureNavFitStyle();
     nav();
+    ensureRoadmapGuide();
     ensureMintCta();
     ensureOpenSection();
     ensureSection();
