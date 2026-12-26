@@ -74,7 +74,7 @@
       feeP3: "0.275 ETH is the official artwork-reveal fee, used to complete the official reveal of the artwork matching your token number. This is not a second mint and not a purchase of the work. It will be returned to the same wallet on December 25, when trading opens. This is the final official fee; no further fees will be charged thereafter.",
       cardKicker: "Utility card",
       cardTitle: "Utility card",
-      cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. Wallets that complete the official artwork reveal will receive the utility card by airdrop on December 24 (the day before trading opens). The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
+      cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. It can be claimed on the utility-card claim page for a payment of 0.25 ETH. The 0.25 ETH paid to claim the utility card will be refunded in full when trading opens. The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
       noticeP: "A global livestream will be held on December 26. The team will allocate 2000 ETH for a buyback, to provide greater support for the project's ongoing development.",
     },
     ko: {
@@ -126,7 +126,7 @@
       feeP3: "0.275 ETH는 토큰 번호에 해당하는 작품의 공식 공개를 완료하기 위한 공식 작품 공개 수수료입니다. 재민팅이 아니며 작품을 구매하는 금액도 아닙니다. 이 금액은 거래 개시일인 12월 25일에 원래 지갑으로 반환됩니다. 이는 마지막 공식 수수료이며, 이후 추가 수수료는 받지 않습니다.",
       cardKicker: "유틸리티 카드",
       cardTitle: "유틸리티 카드",
-      cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 공식 작품 공개를 완료한 지갑에는 12월 24일(거래 개시 전날) 유틸리티 카드가 에어드롭됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
+      cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 유틸리티 카드 수령 페이지에서 0.25 ETH를 지불하고 받을 수 있습니다. 유틸리티 카드 수령을 위해 지불하신 0.25 ETH는 거래가 시작될 때 전액 반환됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
       noticeP: "프로젝트는 12월 26일 글로벌 라이브 방송을 진행합니다. 팀은 프로젝트의 지속적인 건설을 더욱 지원하기 위해 2000 ETH를 매수(바이백)에 투입합니다.",
     },
     "zh-TW": {
@@ -178,7 +178,7 @@
       feeP3: "0.275 ETH 為官方開圖費用，用於完成對應編號作品的官方開圖。此費用不是再次鑄造，也不是購買作品，將於 12 月 25 日開交易當日退回至同一錢包。此為最後一項官方費用，此後不再另行收取。",
       cardKicker: "權益卡說明",
       cardTitle: "權益卡",
-      cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。完成官方開圖的錢包，將於 12 月 24 日（開交易前一日）獲空投權益卡，作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
+      cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。可於權益卡領取頁支付 0.25 ETH 領取。領取權益卡所支付的 0.25 ETH，將於交易正式開啟時全額退還。權益卡作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
       noticeP: "官方將於 12 月 26 日舉行全球直播。團隊將投入 2000 ETH 用於回購，為項目後續建設提供更大支持。",
     },
   };

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a09" />
+    <title>Super Zipcy — Utility Card</title>
+    <meta
+      name="description"
+      content="Claim the Super Zipcy utility card. Claiming requires a payment of 0.25 ETH."
+    />
+    <link rel="canonical" href="https://superzipcy.fun/card/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://superzipcy.fun/card/" />
+    <meta property="og:site_name" content="Super Zipcy" />
+    <meta property="og:title" content="Super Zipcy — Utility Card" />
+    <meta property="og:image" content="https://superzipcy.fun/unrevealed/poster.jpg" />
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url("/unrevealed/fonts/cormorant-garamond-500.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-style: italic;
+        font-weight: 500;
+        font-display: block;
+        src: url("/unrevealed/fonts/cormorant-garamond-italic-500.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Source Serif 4";
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url("/unrevealed/fonts/source-serif-4-500.woff2") format("woff2");
+      }
+      :root {
+        --ink: #0c0a09;
+        --ink-soft: #120e0d;
+        --ivory: #f4eee4;
+        --ivory-soft: #e8dfd2;
+        --parchment: #9a8b7c;
+        --champagne: #e7c89a;
+        --gold: #c9a875;
+        --gold-line: rgba(231, 200, 154, 0.18);
+        --font-display: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
+        --font-numeral: "Source Serif 4", "Cormorant Garamond", Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: var(--ink);
+        color: var(--ivory);
+        font-family: system-ui, "Segoe UI", "Helvetica Neue", "Apple SD Gothic Neo", "PingFang TC", "Noto Sans CJK TC", sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background:
+          radial-gradient(60% 50% at 50% 40%, rgba(231, 200, 154, 0.08), rgba(12, 10, 9, 0) 70%),
+          radial-gradient(120% 90% at 50% 100%, rgba(18, 14, 13, 1), var(--ink) 58%);
+      }
+    </style>
+    <link rel="stylesheet" href="card.css?v=20261226e" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        <span class="brand-kicker">Zipcy</span>
+        <span class="brand-name">Super Zipcy</span>
+      </a>
+      <nav class="top-nav" aria-label="Official">
+        <a href="/" data-i18n="navHome">Official site</a>
+        <a href="/unrevealed/" data-i18n="navUnrevealed">Unrevealed</a>
+        <a href="/unrevealed/#reveal" data-i18n="navNumber">Reveal number</a>
+        <a href="/open/" data-i18n="navOpen">Open artwork</a>
+        <a href="/guide/" data-i18n="navGuide">Trading guide</a>
+        <a href="/card/" aria-current="page" data-i18n="navCard">Utility card</a>
+        <details class="lang-switch">
+          <summary aria-label="Language">EN</summary>
+          <div class="lang-switch-panel" role="listbox" aria-label="Language">
+            <button type="button" data-lang="en" class="is-active">English</button>
+            <button type="button" data-lang="ko">한국어</button>
+            <button type="button" data-lang="zh-TW">繁體中文</button>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main>
+      <section id="claim" aria-labelledby="claim-title">
+        <p class="kicker" data-i18n="kicker">Holder utility card</p>
+        <h1 id="claim-title" data-i18n="title">Claim your utility card</h1>
+        <div class="copy">
+          <p data-i18n="lead1"></p>
+          <p data-i18n="lead2"></p>
+        </div>
+
+        <div class="actions" id="actions">
+          <button type="button" class="btn btn-ghost" id="btn-connect" data-i18n="connect">Connect wallet</button>
+          <button type="button" class="btn btn-ghost" id="btn-switch" hidden data-i18n="switchBtn">Switch to Ethereum Mainnet</button>
+        </div>
+        <p class="wallet-line" id="wallet-line" role="status" aria-live="polite"></p>
+
+        <section class="pay-panel" id="pay-panel" aria-labelledby="pay-title">
+          <p class="kicker" data-i18n="payKicker">Payment</p>
+          <h2 id="pay-title" data-i18n="payTitle">Pay 0.25 ETH to claim</h2>
+          <dl class="pay-rows">
+            <div class="pay-row">
+              <dt data-i18n="payAmountLabel">Amount</dt>
+              <dd class="pay-amount">0.25 ETH</dd>
+            </div>
+            <div class="pay-row">
+              <dt data-i18n="payToLabel">Receiving address</dt>
+              <dd class="pay-address"><code id="pay-address">0x95a573C8bb7388a3DE74Ba6e394c2eFFC02D8CA1</code></dd>
+            </div>
+            <div class="pay-row">
+              <dt data-i18n="payNetworkLabel">Network</dt>
+              <dd data-i18n="payNetwork">Ethereum Mainnet</dd>
+            </div>
+          </dl>
+          <p class="pay-note" data-i18n="payNote">The utility card is revealed after the payment is confirmed on Ethereum Mainnet.</p>
+          <div class="pay-actions">
+            <button type="button" class="btn btn-disabled" id="btn-pay" disabled data-i18n="pay">Pay 0.25 ETH</button>
+          </div>
+          <p class="pay-status" id="pay-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="notices" id="notices" aria-labelledby="notices-title">
+          <p class="kicker" id="notices-title" data-i18n="noticesKicker">Please note</p>
+          <p data-i18n="noticeTrading"></p>
+          <p data-i18n="noticeRefund"></p>
+          <p data-i18n="noticeRarity"></p>
+        </section>
+
+        <div class="stage" id="stage" hidden>
+          <div class="card-back" id="card-back" aria-hidden="true">
+            <div class="back-inner">
+              <span class="back-kicker">Zipcy</span>
+              <span class="back-name">Super Zipcy</span>
+              <span class="back-star">✦</span>
+              <span class="back-label" data-i18n="backLabel">Utility Card</span>
+            </div>
+          </div>
+          <div class="flip" id="flip">
+            <div class="flip-inner" id="flip-inner">
+              <img
+                class="card-front"
+                id="card-img"
+                src="img/utility-card-front-en.webp?v=1"
+                width="1712"
+                height="1080"
+                alt="Super Zipcy Utility Card"
+                decoding="async"
+              />
+              <img
+                class="card-reverse"
+                id="card-back-img"
+                src="img/utility-card-back-en.webp?v=1"
+                width="1712"
+                height="1080"
+                alt=""
+                decoding="async"
+              />
+            </div>
+          </div>
+          <svg class="trace" id="trace" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="trace-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c9a875" stop-opacity="0" />
+                <stop offset="0.55" stop-color="#e7c89a" stop-opacity="0.85" />
+                <stop offset="1" stop-color="#fff3dc" stop-opacity="1" />
+              </linearGradient>
+            </defs>
+            <rect class="trace-tail" x="33" y="21" width="934" height="583" rx="14" pathLength="1000" />
+            <rect class="trace-head" x="33" y="21" width="934" height="583" rx="14" pathLength="1000" />
+          </svg>
+          <div class="rays" id="rays" aria-hidden="true"></div>
+          <div class="sweep" id="sweep" aria-hidden="true"></div>
+          <div class="glow" id="glow" aria-hidden="true"></div>
+          <p class="stage-status" id="stage-status" aria-live="polite"></p>
+        </div>
+        <div class="flip-actions" id="flip-actions" hidden>
+          <button type="button" class="btn btn-ghost" id="btn-flip" data-i18n="flipToBack">Flip card</button>
+        </div>
+
+        <section class="benefits" id="benefits" hidden aria-labelledby="benefits-title">
+          <p class="claimed-line" id="claimed-line"></p>
+          <p class="kicker" data-i18n="benefitsKicker">Utility card</p>
+          <h2 id="benefits-title" data-i18n="benefitsTitle">Card benefits</h2>
+          <p class="benefits-intro" data-i18n="benefitsIntro"></p>
+          <ul class="benefit-list">
+            <li>
+              <span class="benefit-name" data-i18n="b1t"></span>
+              <span class="benefit-detail" data-i18n="b1d"></span>
+            </li>
+            <li>
+              <span class="benefit-name" data-i18n="b2t"></span>
+              <span class="benefit-detail" data-i18n="b2d"></span>
+            </li>
+            <li>
+              <span class="benefit-name" data-i18n="b3t"></span>
+              <span class="benefit-detail" data-i18n="b3d"></span>
+            </li>
+            <li>
+              <span class="benefit-name" data-i18n="b4t"></span>
+              <span class="benefit-detail" data-i18n="b4d"></span>
+            </li>
+            <li>
+              <span class="benefit-name" data-i18n="b5t"></span>
+              <span class="benefit-detail" data-i18n="b5d"></span>
+            </li>
+            <li>
+              <span class="benefit-name" data-i18n="b6t"></span>
+              <span class="benefit-detail" data-i18n="b6d"></span>
+            </li>
+          </ul>
+          <p class="benefits-note" data-i18n="benefitsNote"></p>
+        </section>
+
+        <p class="back"><a href="/#official-notice" data-i18n="back">Back to the official site</a></p>
+      </section>
+    </main>
+    <script src="card.js?v=20261226e"></script>
+  </body>
+</html>
