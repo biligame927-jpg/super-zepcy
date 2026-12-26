@@ -51,7 +51,6 @@
       cdHours: "Hours",
       cdMinutes: "Minutes",
       cdSeconds: "Seconds",
-      cdLocked: "Utility-card claiming opens on December 26 at 21:30. Payment is not available before then.",
       pay: "Pay 0.25 ETH",
       paySending: "Confirm in wallet…",
       payPendingBtn: "Payment pending…",
@@ -134,7 +133,6 @@
       cdHours: "시간",
       cdMinutes: "분",
       cdSeconds: "초",
-      cdLocked: "유틸리티 카드 수령은 12월 26일 21:30에 시작됩니다. 그 전에는 결제할 수 없습니다.",
       pay: "0.25 ETH 지불",
       paySending: "지갑에서 확인…",
       payPendingBtn: "결제 확인 대기 중…",
@@ -217,7 +215,6 @@
       cdHours: "時",
       cdMinutes: "分",
       cdSeconds: "秒",
-      cdLocked: "權益卡領取將於 12 月 26 日 21:30 開始，開始前無法支付。",
       pay: "支付 0.25 ETH",
       paySending: "請在錢包中確認…",
       payPendingBtn: "等待支付確認…",
@@ -565,7 +562,6 @@
     let tone = state.payTone || "";
     if (state.payNote) text = c[state.payNote] || "";
     else if (pendingHash && state.pay === "idle") text = c.payPendingStatus;
-    else if (beforeOpen && !claimed && state.pay === "idle") text = c.cdLocked;
     else if (!state.account && !claimed) text = c.payLocked;
     els.payStatus.textContent = text;
     els.payStatus.classList.toggle("is-warn", tone === "is-warn");
