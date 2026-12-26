@@ -22,8 +22,8 @@
   ];
   const CLAIM_MS = 10000; // full reveal sequence; the front is fully visible at 10s
   const REDUCED_MS = 500;
-  // Utility-card claiming opens at 2026-12-26 22:00 Beijing time = 14:00 UTC. Fixed instant.
-  const CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 14, 0, 0);
+  // Utility-card claiming opens at 2026-12-26 23:00 Beijing time = 15:00 UTC. Fixed instant.
+  const CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 15, 0, 0);
 
   const COPY = {
     en: {

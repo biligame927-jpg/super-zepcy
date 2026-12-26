@@ -304,8 +304,8 @@
     setText(section, "[data-reveal-cta]", c.cta);
   }
 
-  // 2026-12-26 22:00 Beijing time = 14:00 UTC. Fixed instant, independent of the visitor's timezone.
-  const CARD_CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 14, 0, 0);
+  // 2026-12-26 23:00 Beijing time = 15:00 UTC. Fixed instant, independent of the visitor's timezone.
+  const CARD_CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 15, 0, 0);
   let cardCdTimer = 0;
 
   function cardLink0(cardWrap) {
@@ -457,7 +457,7 @@
       if (cardLink.textContent !== cardText) cardLink.textContent = cardText;
       if (cardLink.getAttribute("href") !== "/card/") cardLink.setAttribute("href", "/card/");
     }
-    // Countdown to the utility-card claim opening: 2026-12-26 22:00 Beijing time (fixed instant, UTC+8).
+    // Countdown to the utility-card claim opening: 2026-12-26 23:00 Beijing time (fixed instant, UTC+8).
     if (cardWrap) {
       let cd = cardWrap.querySelector("[data-card-countdown]");
       if (!cd) {
