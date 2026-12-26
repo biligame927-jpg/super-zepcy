@@ -29,7 +29,6 @@
       cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. It can be claimed on the utility-card claim page for a payment of 0.25 ETH. The 0.25 ETH paid to claim the utility card will be refunded in full when trading opens. The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
       cardCta: "Claim the utility card",
       cardCdLabel: "Time until utility-card claiming opens",
-      cardCdNote: "Claiming opens on December 26 at 21:30.",
       cardCdOpen: "Utility-card claiming is open.",
       cardCdH: "Hours",
       cardCdM: "Minutes",
@@ -62,7 +61,6 @@
       cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 유틸리티 카드 수령 페이지에서 0.25 ETH를 지불하고 받을 수 있습니다. 유틸리티 카드 수령을 위해 지불하신 0.25 ETH는 거래가 시작될 때 전액 반환됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
       cardCta: "유틸리티 카드 받기",
       cardCdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
-      cardCdNote: "12월 26일 21:30에 수령이 시작됩니다.",
       cardCdOpen: "유틸리티 카드 수령이 시작되었습니다.",
       cardCdH: "시간",
       cardCdM: "분",
@@ -95,7 +93,6 @@
       cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。可於權益卡領取頁支付 0.25 ETH 領取。領取權益卡所支付的 0.25 ETH，將於交易正式開啟時全額退還。權益卡作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
       cardCta: "領取權益卡",
       cardCdLabel: "距離權益卡開放領取",
-      cardCdNote: "12 月 26 日 21:30 開始領取。",
       cardCdOpen: "權益卡領取已開放。",
       cardCdH: "時",
       cardCdM: "分",
@@ -482,16 +479,12 @@
           '<div class="unit"><span data-card-cd-' + key + '>00</span><small data-card-cd-' + key + '-label></small></div>';
         const sep = '<span class="sep" aria-hidden="true"></span>';
         clock.innerHTML = unit("h") + sep + unit("m") + sep + unit("s");
-        const note = document.createElement("p");
-        note.className = "sz-card-countdown-note";
-        note.setAttribute("data-card-cd-note", "1");
         const open = document.createElement("p");
         open.className = "sz-card-countdown-open";
         open.setAttribute("data-card-cd-open", "1");
         cd.appendChild(orn);
         cd.appendChild(lab);
         cd.appendChild(clock);
-        cd.appendChild(note);
         cd.appendChild(open);
         const linkP = cardLink0(cardWrap);
         if (linkP) cardWrap.insertBefore(cd, linkP);

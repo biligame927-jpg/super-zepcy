@@ -47,7 +47,6 @@
       payNetwork: "Ethereum Mainnet",
       payNote: "The utility card is revealed after the payment is confirmed on Ethereum Mainnet.",
       cdLabel: "Time until utility-card claiming opens",
-      cdNote: "Claiming opens on December 26 at 21:30.",
       cdOpen: "Utility-card claiming is open.",
       cdHours: "Hours",
       cdMinutes: "Minutes",
@@ -131,7 +130,6 @@
       payNetwork: "이더리움 메인넷",
       payNote: "결제가 이더리움 메인넷에서 확인되면 유틸리티 카드가 공개됩니다.",
       cdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
-      cdNote: "12월 26일 21:30에 수령이 시작됩니다.",
       cdOpen: "유틸리티 카드 수령이 시작되었습니다.",
       cdHours: "시간",
       cdMinutes: "분",
@@ -215,7 +213,6 @@
       payNetwork: "以太坊主網",
       payNote: "支付在以太坊主網確認後，才會顯示權益卡。",
       cdLabel: "距離權益卡開放領取",
-      cdNote: "12 月 26 日 21:30 開始領取。",
       cdOpen: "權益卡領取已開放。",
       cdHours: "時",
       cdMinutes: "分",
@@ -314,7 +311,7 @@
     box.setAttribute("data-state", open ? "open" : "waiting");
     els.cdLabel.hidden = open;
     els.cdClock.hidden = open;
-    els.cdNote.hidden = open;
+    if (els.cdNote) els.cdNote.hidden = open;
     els.cdOpen.hidden = !open;
     if (!open) {
       const total = Math.ceil(left / 1000);
