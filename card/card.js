@@ -24,6 +24,8 @@
   const REDUCED_MS = 500;
   // Utility-card claiming opens at 2026-12-26 23:00 Beijing time = 15:00 UTC. Fixed instant.
   const CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 15, 0, 0);
+  // Claiming ends at 2027-01-02 24:00 Beijing time (midnight at the end of January 2) = 2027-01-02 16:00 UTC.
+  const CLAIM_CLOSE_AT = Date.UTC(2027, 0, 2, 16, 0, 0);
 
   const COPY = {
     en: {
@@ -46,8 +48,10 @@
       payNetworkLabel: "Network",
       payNetwork: "Ethereum Mainnet",
       payNote: "The utility card is revealed after the payment is confirmed on Ethereum Mainnet.",
-      cdLabel: "Time until utility-card claiming opens",
-      cdOpen: "Utility-card claiming is open.",
+      cdLabel: "Time until utility-card claiming ends",
+      cdOpen: "Utility-card claiming has ended. Unclaimed utility cards have been destroyed.",
+      cdNote: "Claiming ends at 11:00 AM ET on January 2, 2027. Utility cards not claimed by then will be destroyed.",
+      cdDays: "Days",
       cdHours: "Hours",
       cdMinutes: "Minutes",
       cdSeconds: "Seconds",
@@ -67,6 +71,7 @@
       noticesKicker: "Please note",
       noticeTrading: "After utility-card distribution is complete, and after submitting to OpenSea for rarity assignment, we will open trading once that is done.",
       noticeRefund: "The 0.25 ETH paid to claim the utility card will be refunded in full when trading opens.",
+      noticeDeadline: "Utility-card claiming ends at 11:00 AM ET on January 2, 2027. Utility cards not claimed by then will be destroyed.",
       noticeRarity: "#1–#188 are the haute-couture NFT artworks made by Zipcy for this series and will be the highest tier. The remaining 8700 will have rarity assigned by the OpenSea team.",
       connect: "Connect wallet",
       switchBtn: "Switch to Ethereum Mainnet",
@@ -128,8 +133,10 @@
       payNetworkLabel: "네트워크",
       payNetwork: "이더리움 메인넷",
       payNote: "결제가 이더리움 메인넷에서 확인되면 유틸리티 카드가 공개됩니다.",
-      cdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
-      cdOpen: "유틸리티 카드 수령이 시작되었습니다.",
+      cdLabel: "유틸리티 카드 수령 마감까지 남은 시간",
+      cdOpen: "유틸리티 카드 수령이 마감되었습니다. 기한 내에 받지 않은 유틸리티 카드는 소각됩니다.",
+      cdNote: "수령은 미국 동부 시간 2027년 1월 2일 오전 11시에 마감됩니다. 그때까지 받지 않은 유틸리티 카드는 소각됩니다.",
+      cdDays: "일",
       cdHours: "시간",
       cdMinutes: "분",
       cdSeconds: "초",
@@ -149,6 +156,7 @@
       noticesKicker: "안내",
       noticeTrading: "유틸리티 카드 지급이 완료되고 OpenSea에 희귀도 배정을 제출한 뒤, 이 작업이 완료되면 거래를 시작할 예정입니다.",
       noticeRefund: "유틸리티 카드 수령을 위해 지불하신 0.25 ETH는 거래가 시작될 때 전액 반환됩니다.",
+      noticeDeadline: "유틸리티 카드 수령은 미국 동부 시간 2027년 1월 2일 오전 11시에 마감됩니다. 그때까지 받지 않은 유틸리티 카드는 소각됩니다.",
       noticeRarity: "#1–#188은 Zipcy가 이 시리즈를 위해 제작한 오트쿠튀르 NFT 아트 작품으로, 최고 등급이 됩니다. 나머지 8700장은 OpenSea 팀이 희귀도를 배정합니다.",
       connect: "지갑 연결",
       switchBtn: "이더리움 메인넷으로 전환",
@@ -210,8 +218,10 @@
       payNetworkLabel: "網路",
       payNetwork: "以太坊主網",
       payNote: "支付在以太坊主網確認後，才會顯示權益卡。",
-      cdLabel: "距離權益卡開放領取",
-      cdOpen: "權益卡領取已開放。",
+      cdLabel: "距離權益卡領取截止",
+      cdOpen: "權益卡領取已截止。逾期未領取的權益卡將被銷毀。",
+      cdNote: "領取將於美國東部時間 2027 年 1 月 2 日上午 11:00 截止。逾期未領取的權益卡將被銷毀。",
+      cdDays: "天",
       cdHours: "時",
       cdMinutes: "分",
       cdSeconds: "秒",
@@ -231,6 +241,7 @@
       noticesKicker: "說明",
       noticeTrading: "我們將在權益卡發放完成後，並提交 OpenSea 分配稀有度，完成後我們將開啟交易。",
       noticeRefund: "領取權益卡所支付的 0.25 ETH，將於交易正式開啟時全額退還。",
+      noticeDeadline: "權益卡領取將於美國東部時間 2027 年 1 月 2 日上午 11:00 截止。逾期未領取的權益卡將被銷毀。",
       noticeRarity: "#1–#188 是 Zipcy 在此系列做的高定版 NFT 藝術，將為最高等級；其餘 8700 張將由 OpenSea 團隊進行分配稀有度。",
       connect: "連接錢包",
       switchBtn: "切換至以太坊主網",
@@ -294,8 +305,11 @@
   let countdownTimer = 0;
   let claimWasOpen = null;
 
+  function claimEnded() {
+    return Date.now() >= CLAIM_CLOSE_AT;
+  }
   function claimOpen() {
-    return Date.now() >= CLAIM_OPEN_AT;
+    return Date.now() >= CLAIM_OPEN_AT && !claimEnded();
   }
   function pad2(n) {
     return (n < 10 ? "0" : "") + n;
@@ -303,25 +317,33 @@
   function tickCountdown() {
     const box = els.countdown;
     if (!box) return;
-    const left = CLAIM_OPEN_AT - Date.now();
-    const open = left <= 0;
-    box.setAttribute("data-state", open ? "open" : "waiting");
-    els.cdLabel.hidden = open;
-    els.cdClock.hidden = open;
-    if (els.cdNote) els.cdNote.hidden = open;
-    els.cdOpen.hidden = !open;
-    if (!open) {
-      const total = Math.ceil(left / 1000);
-      els.cdH.textContent = pad2(Math.floor(total / 3600));
+    const now = Date.now();
+    const beforeOpen = now < CLAIM_OPEN_AT;
+    const ended = now >= CLAIM_CLOSE_AT;
+    const counting = !ended;
+    const target = beforeOpen ? CLAIM_OPEN_AT : CLAIM_CLOSE_AT;
+    const left = target - now;
+    box.setAttribute("data-state", ended ? "ended" : beforeOpen ? "waiting" : "closing");
+    els.cdLabel.hidden = !counting;
+    els.cdClock.hidden = !counting;
+    if (els.cdNote) els.cdNote.hidden = beforeOpen || ended;
+    els.cdOpen.hidden = !ended;
+    if (counting) {
+      const total = Math.max(0, Math.ceil(left / 1000));
+      const days = Math.floor(total / 86400);
+      els.cdD.textContent = pad2(days);
+      els.cdH.textContent = pad2(Math.floor((total % 86400) / 3600));
       els.cdM.textContent = pad2(Math.floor((total % 3600) / 60));
       els.cdS.textContent = pad2(total % 60);
     }
+    const open = claimOpen();
     if (claimWasOpen !== open) {
       claimWasOpen = open;
       // Unlock (or lock) the payment button without a reload when the state changes.
       if (els.btnPay) renderPay();
+      if (typeof render === "function") render();
     }
-    if (open && countdownTimer) {
+    if (ended && countdownTimer) {
       clearInterval(countdownTimer);
       countdownTimer = 0;
     }
@@ -547,6 +569,7 @@
     els.payPanel.hidden = claimed || state.claiming;
     const pendingHash = readPending(state.account);
     const beforeOpen = !claimOpen();
+    const ended = claimEnded();
     const canPay =
       isHolder() && !claimed && !state.checking && !state.claiming && !busyPaying() && !pendingHash && !beforeOpen;
     let label = c.pay;
@@ -562,7 +585,9 @@
     let tone = state.payTone || "";
     if (state.payNote) text = c[state.payNote] || "";
     else if (pendingHash && state.pay === "idle") text = c.payPendingStatus;
+    else if (ended && !claimed && !pendingHash) text = c.cdOpen;
     else if (!state.account && !claimed) text = c.payLocked;
+    if (ended && !claimed && !pendingHash) tone = "is-warn";
     els.payStatus.textContent = text;
     els.payStatus.classList.toggle("is-warn", tone === "is-warn");
     els.payStatus.classList.toggle("is-ok", tone === "is-ok");
@@ -1001,6 +1026,7 @@
     els.cdLabel = document.getElementById("card-cd-label");
     els.cdClock = document.getElementById("card-cd-clock");
     els.cdNote = document.getElementById("card-cd-note");
+    els.cdD = document.getElementById("card-cd-d");
     els.cdOpen = document.getElementById("card-cd-open");
     els.cdH = document.getElementById("card-cd-h");
     els.cdM = document.getElementById("card-cd-m");
@@ -1077,7 +1103,7 @@
       });
     }
     tickCountdown();
-    if (!claimOpen() && !countdownTimer) countdownTimer = setInterval(tickCountdown, 1000);
+    if (!claimEnded() && !countdownTimer) countdownTimer = setInterval(tickCountdown, 1000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) tickCountdown();
     });

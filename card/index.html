@@ -72,7 +72,7 @@
           radial-gradient(120% 90% at 50% 100%, rgba(18, 14, 13, 1), var(--ink) 58%);
       }
     </style>
-    <link rel="stylesheet" href="card.css?v=20261226i" />
+    <link rel="stylesheet" href="card.css?v=20261230b" />
   </head>
   <body>
     <header>
@@ -109,15 +109,18 @@
 
         <div class="card-countdown" id="card-countdown" data-state="waiting">
           <div class="card-countdown-ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
-          <p class="card-countdown-label" id="card-cd-label" data-i18n="cdLabel">Time until utility-card claiming opens</p>
+          <p class="card-countdown-label" id="card-cd-label" data-i18n="cdLabel">Time until utility-card claiming ends</p>
           <div class="card-countdown-clock" id="card-cd-clock" role="timer">
+            <div class="unit"><span id="card-cd-d">00</span><small data-i18n="cdDays">Days</small></div>
+            <span class="sep" aria-hidden="true"></span>
             <div class="unit"><span id="card-cd-h">00</span><small data-i18n="cdHours">Hours</small></div>
             <span class="sep" aria-hidden="true"></span>
             <div class="unit"><span id="card-cd-m">00</span><small data-i18n="cdMinutes">Minutes</small></div>
             <span class="sep" aria-hidden="true"></span>
             <div class="unit"><span id="card-cd-s">00</span><small data-i18n="cdSeconds">Seconds</small></div>
           </div>
-          <p class="card-countdown-open" id="card-cd-open" data-i18n="cdOpen" hidden>Utility-card claiming is open.</p>
+          <p class="card-countdown-note" id="card-cd-note" data-i18n="cdNote">Claiming ends at 11:00 AM ET on January 2, 2027. Utility cards not claimed by then will be destroyed.</p>
+          <p class="card-countdown-open" id="card-cd-open" data-i18n="cdOpen" hidden>Utility-card claiming has ended. Unclaimed utility cards have been destroyed.</p>
         </div>
 
         <div class="actions" id="actions">
@@ -151,6 +154,7 @@
           <p class="kicker" id="notices-title" data-i18n="noticesKicker">Please note</p>
           <p data-i18n="noticeTrading"></p>
           <p data-i18n="noticeRefund"></p>
+          <p data-i18n="noticeDeadline"></p>
           <p data-i18n="noticeRarity"></p>
         </section>
 
@@ -242,6 +246,6 @@
         <p class="back"><a href="/#official-notice" data-i18n="back">Back to the official site</a></p>
       </section>
     </main>
-    <script src="card.js?v=20261226l"></script>
+    <script src="card.js?v=20261230b"></script>
   </body>
 </html>

@@ -975,12 +975,14 @@ main {
 .card-countdown-clock[hidden],
 .card-countdown-label[hidden],
 .card-countdown-note[hidden] { display: none; }
-.card-countdown[data-state="open"] { padding: 1.15rem 1.3rem 1.2rem; }
-.card-countdown[data-state="open"] .card-countdown-ornament { margin-bottom: 0.45rem; }
+.card-countdown[data-state="ended"] { padding: 1.15rem 1.3rem 1.2rem; }
+.card-countdown[data-state="ended"] .card-countdown-ornament { margin-bottom: 0.45rem; }
+.card-countdown[data-state="ended"] .card-countdown-open { font-size: 1.15rem; line-height: 1.45; }
 
 @media (max-width: 420px) {
   .card-countdown { padding: 1.2rem 0.7rem 1.15rem; }
-  .card-countdown-clock .unit { min-width: 3.5rem; }
+  .card-countdown-clock .unit { min-width: 2.6rem; padding: 0 0.15rem; }
+  .card-countdown-clock .unit span { font-size: clamp(1.7rem, 8vw, 2.4rem); }
   .card-countdown-label { letter-spacing: 0.18em; }
 }
 

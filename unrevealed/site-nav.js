@@ -11,7 +11,7 @@
       open: "Open artwork",
       openKicker: "Artwork reveal",
       openTitle: "Open your artwork",
-      openP1: "The official artwork reveal is today at 16:00 UTC. Connect the wallet that holds your Super Zipcy. Your artwork opens according to your own token number.",
+      openP1: "The official artwork reveal is today at 11:00 AM ET. Connect the wallet that holds your Super Zipcy. Your artwork opens according to your own token number.",
       openCta: "Open artwork",
       kicker: "Reveal number",
       title: "Reveal & Verification",
@@ -28,8 +28,10 @@
       cardTitle: "Utility card",
       cardP: "The utility card is issued separately and is not included in the mint or artwork-reveal fees above. It can be claimed on the utility-card claim page for a payment of 0.25 ETH. The 0.25 ETH paid to claim the utility card will be refunded in full when trading opens. The card serves as the credential for subsequent-round whitelist access, official merchandise priority, and official airdrops, events, and other official benefits.",
       cardCta: "Claim the utility card",
-      cardCdLabel: "Time until utility-card claiming opens",
-      cardCdOpen: "Utility-card claiming is open.",
+      cardCdLabel: "Time until utility-card claiming ends",
+      cardCdOpen: "Utility-card claiming has ended. Unclaimed utility cards have been destroyed.",
+      cardCdNote: "Claiming ends at 11:00 AM ET on January 2, 2027. Utility cards not claimed by then will be destroyed.",
+      cardCdD: "Days",
       cardCdH: "Hours",
       cardCdM: "Minutes",
       cardCdS: "Seconds",
@@ -43,7 +45,7 @@
       open: "작품 공개",
       openKicker: "공식 작품 공개",
       openTitle: "작품 열기",
-      openP1: "공식 작품 공개는 오늘 16:00 UTC입니다. Super Zipcy를 보유한 지갑을 연결하세요. 작품은 당신의 토큰 번호에 따라 열립니다.",
+      openP1: "공식 작품 공개는 오늘 미국 동부 시간 오전 11시입니다. Super Zipcy를 보유한 지갑을 연결하세요. 작품은 당신의 토큰 번호에 따라 열립니다.",
       openCta: "작품 공개",
       kicker: "번호 공개",
       title: "리빌 및 자격 확인",
@@ -60,8 +62,10 @@
       cardTitle: "유틸리티 카드",
       cardP: "유틸리티 카드는 별도로 지급되며, 위의 민팅 또는 작품 공개 수수료에 포함되지 않습니다. 유틸리티 카드 수령 페이지에서 0.25 ETH를 지불하고 받을 수 있습니다. 유틸리티 카드 수령을 위해 지불하신 0.25 ETH는 거래가 시작될 때 전액 반환됩니다. 이 카드는 이후 라운드 화이트리스트, 공식 굿즈 우선권, 그리고 공식 에어드롭·이벤트 및 기타 공식 혜택의 증빙입니다.",
       cardCta: "유틸리티 카드 받기",
-      cardCdLabel: "유틸리티 카드 수령 시작까지 남은 시간",
-      cardCdOpen: "유틸리티 카드 수령이 시작되었습니다.",
+      cardCdLabel: "유틸리티 카드 수령 마감까지 남은 시간",
+      cardCdOpen: "유틸리티 카드 수령이 마감되었습니다. 기한 내에 받지 않은 유틸리티 카드는 소각됩니다.",
+      cardCdNote: "수령은 미국 동부 시간 2027년 1월 2일 오전 11시에 마감됩니다. 그때까지 받지 않은 유틸리티 카드는 소각됩니다.",
+      cardCdD: "일",
       cardCdH: "시간",
       cardCdM: "분",
       cardCdS: "초",
@@ -75,7 +79,7 @@
       open: "開圖",
       openKicker: "官方開圖",
       openTitle: "開啟你的作品",
-      openP1: "官方開圖將於今日 16:00 UTC 揭曉。請連接持有 Super Zipcy 的錢包，作品將依你自己的編號開啟。",
+      openP1: "官方開圖將於今日美國東部時間上午 11:00 揭曉。請連接持有 Super Zipcy 的錢包，作品將依你自己的編號開啟。",
       openCta: "前往開圖",
       kicker: "揭曉編號",
       title: "開編號與資格驗證",
@@ -92,8 +96,10 @@
       cardTitle: "權益卡",
       cardP: "權益卡為另行發放的權益憑證，不計入上述鑄造或開圖費用。可於權益卡領取頁支付 0.25 ETH 領取。領取權益卡所支付的 0.25 ETH，將於交易正式開啟時全額退還。權益卡作為後續輪次白名單、官方周邊優先權，以及官方空投、活動及其他官方權益的憑證。",
       cardCta: "領取權益卡",
-      cardCdLabel: "距離權益卡開放領取",
-      cardCdOpen: "權益卡領取已開放。",
+      cardCdLabel: "距離權益卡領取截止",
+      cardCdOpen: "權益卡領取已截止。逾期未領取的權益卡將被銷毀。",
+      cardCdNote: "領取將於美國東部時間 2027 年 1 月 2 日上午 11:00 截止。逾期未領取的權益卡將被銷毀。",
+      cardCdD: "天",
       cardCdH: "時",
       cardCdM: "分",
       cardCdS: "秒",
@@ -218,7 +224,7 @@
       .replace(/0\.6 ETH/g, '<span class="num">0.6 ETH</span>')
       .replace(/2000 ETH/g, '<span class="num">2000 ETH</span>')
       .replace(/8888/g, '<span class="num">8888</span>')
-      .replace(/16:00 UTC/g, '<span class="num">16:00 UTC</span>')
+      .replace(/11:00 AM ET/g, '<span class="num">11:00 AM ET</span>')
       .replace(/December 26/g, '<span class="num">December 26</span>')
       .replace(/December 25/g, '<span class="num">December 25</span>')
       .replace(/December 24/g, '<span class="num">December 24</span>')
@@ -306,6 +312,8 @@
 
   // 2026-12-26 23:00 Beijing time = 15:00 UTC. Fixed instant, independent of the visitor's timezone.
   const CARD_CLAIM_OPEN_AT = Date.UTC(2026, 11, 26, 15, 0, 0);
+  // Claiming ends at 2027-01-03 00:00 Beijing time = 2027-01-02 11:00 AM ET = 2027-01-02 16:00 UTC.
+  const CARD_CLAIM_CLOSE_AT = Date.UTC(2027, 0, 2, 16, 0, 0);
   let cardCdTimer = 0;
 
   function cardLink0(cardWrap) {
@@ -321,8 +329,12 @@
     const cd = document.querySelector("#official-notice [data-card-countdown]");
     if (!cd) return;
     const c = copy();
-    const left = CARD_CLAIM_OPEN_AT - Date.now();
-    const isOpen = left <= 0;
+    const now = Date.now();
+    const beforeOpen = now < CARD_CLAIM_OPEN_AT;
+    const ended = now >= CARD_CLAIM_CLOSE_AT;
+    const counting = !ended;
+    const target = beforeOpen ? CARD_CLAIM_OPEN_AT : CARD_CLAIM_CLOSE_AT;
+    const left = target - now;
     const lab = cd.querySelector("[data-card-cd-label]");
     const clock = cd.querySelector("[data-card-cd-clock]");
     const note = cd.querySelector("[data-card-cd-note]");
@@ -330,16 +342,15 @@
     const setT = (el, v) => {
       if (el && el.textContent !== v) el.textContent = v;
     };
-    // shown = the element's own display value ("" restores the default).
     const setD = (el, hide, shown) => {
       const d = hide ? "none" : shown || "";
       if (el && el.style.display !== d) el.style.display = d;
     };
-    setD(lab, isOpen);
-    setD(clock, isOpen, "flex");
-    setD(note, isOpen);
-    setD(openEl, !isOpen);
-    if (isOpen) {
+    setD(lab, !counting);
+    setD(clock, !counting, "flex");
+    setD(note, beforeOpen || ended);
+    setD(openEl, !ended);
+    if (ended) {
       setT(openEl, c.cardCdOpen);
       if (cardCdTimer) {
         clearInterval(cardCdTimer);
@@ -347,18 +358,19 @@
       }
       return;
     }
-    const total = Math.ceil(left / 1000);
-    setT(lab, c.cardCdLabel);
+    const total = Math.max(0, Math.ceil(left / 1000));
+    setT(lab, beforeOpen ? c.cardCdLabel : c.cardCdLabel);
     setT(note, c.cardCdNote);
-    setT(cd.querySelector("[data-card-cd-h]"), pad2(Math.floor(total / 3600)));
+    setT(cd.querySelector("[data-card-cd-d]"), pad2(Math.floor(total / 86400)));
+    setT(cd.querySelector("[data-card-cd-h]"), pad2(Math.floor((total % 86400) / 3600)));
     setT(cd.querySelector("[data-card-cd-m]"), pad2(Math.floor((total % 3600) / 60)));
     setT(cd.querySelector("[data-card-cd-s]"), pad2(total % 60));
+    setT(cd.querySelector("[data-card-cd-d-label]"), c.cardCdD);
     setT(cd.querySelector("[data-card-cd-h-label]"), c.cardCdH);
     setT(cd.querySelector("[data-card-cd-m-label]"), c.cardCdM);
     setT(cd.querySelector("[data-card-cd-s-label]"), c.cardCdS);
     if (!cardCdTimer) cardCdTimer = setInterval(updateCardCountdown, 1000);
   }
-
 
   function ensureCardCountdownStyle() {
     if (document.querySelector("style[data-sz-card-countdown]")) return;
@@ -380,7 +392,7 @@
       ".sz-card-countdown-clock .sep{width:1px;align-self:stretch;margin:.15rem .15rem 1.15rem;background:linear-gradient(180deg,transparent,rgba(231,200,154,.55),transparent)}" +
       ".sz-card-countdown-note{margin:0 auto;max-width:26rem;font-family:var(--font-display),'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.55;letter-spacing:.03em;color:#e8dfd2}" +
       ".sz-card-countdown-open{margin:.15rem 0 0;font-family:var(--font-display),'Cormorant Garamond',Georgia,serif;font-size:1.45rem;letter-spacing:.06em;color:#e7c89a}" +
-      "@media (max-width:420px){.sz-card-countdown{padding:1.2rem .7rem 1.15rem}.sz-card-countdown-clock .unit{min-width:3.5rem}.sz-card-countdown-label{letter-spacing:.18em}}";
+      "@media (max-width:420px){.sz-card-countdown{padding:1.2rem .7rem 1.15rem}.sz-card-countdown-clock .unit{min-width:2.6rem;padding:0 .15rem}.sz-card-countdown-clock .unit span{font-size:clamp(1.7rem,8vw,2.4rem)}.sz-card-countdown-label{letter-spacing:.18em}}";
     (document.head || document.documentElement).appendChild(style);
   }
 
@@ -478,13 +490,17 @@
         const unit = (key) =>
           '<div class="unit"><span data-card-cd-' + key + '>00</span><small data-card-cd-' + key + '-label></small></div>';
         const sep = '<span class="sep" aria-hidden="true"></span>';
-        clock.innerHTML = unit("h") + sep + unit("m") + sep + unit("s");
+        clock.innerHTML = unit("d") + sep + unit("h") + sep + unit("m") + sep + unit("s");
+        const note = document.createElement("p");
+        note.className = "sz-card-countdown-note";
+        note.setAttribute("data-card-cd-note", "1");
         const open = document.createElement("p");
         open.className = "sz-card-countdown-open";
         open.setAttribute("data-card-cd-open", "1");
         cd.appendChild(orn);
         cd.appendChild(lab);
         cd.appendChild(clock);
+        cd.appendChild(note);
         cd.appendChild(open);
         const linkP = cardLink0(cardWrap);
         if (linkP) cardWrap.insertBefore(cd, linkP);
